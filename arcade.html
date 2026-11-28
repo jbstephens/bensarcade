@@ -1647,6 +1647,113 @@
   #ffPrint ul { list-style: none; padding-left: 4px; font-size: 17px; line-height: 1.6; margin: 0; }
   #ffPrint ol { font-size: 17px; line-height: 1.6; margin: 0; padding-left: 26px; }
   #ffPrint .ffpFoot { margin-top: 18px; font-size: 14px; border-top: 3px dashed #ffb74d; padding-top: 8px; display: flex; justify-content: space-between; }
+  /* ---- 🧸💌📸🌙🎂 five cozy rooms ---- */
+  .r5Room { justify-content: flex-start; padding: 3% 6% 3%; }
+  .r5Room h2 { margin: 0 0 2px; font-size: 28px; }
+  .r5Room .pageNum { z-index: 3; }
+  .r5In { width: 100%; flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; min-height: 0; }
+  .r5Row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 3px 0; }
+  .r5B { background: #fff; color: #5d4037; border-radius: 16px; padding: 6px 10px; font-size: 17px; font-weight: bold; cursor: pointer; user-select: none; box-shadow: 0 3px 0 rgba(0,0,0,.22); border: 3px solid transparent; min-width: 34px; text-align: center; }
+  .r5B:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.22); }
+  .r5B.on { border-color: #ff4081; background: #fff0f6; }
+  .r5Big { font-size: 22px; padding: 9px 22px; background: #fff176; color: #e65100; border-radius: 999px; }
+  .r5Say { min-height: 24px; font-size: 18px; font-weight: bold; margin: 2px 0; }
+  .r5F { width: 100%; height: 100%; display: block; }
+  .r5Pic { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; line-height: 1; }
+  .r5Float { position: absolute; pointer-events: none; font-size: 30px; animation: r5Up 2.2s ease-out forwards; z-index: 5; }
+  @keyframes r5Up { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-150px) scale(1.2); opacity: 0; } }
+  @keyframes r5Bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes r5Wig { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+  /* 🧸 Stuffy Hospital */
+  .r5Hosp { background: linear-gradient(#e1f5fe, #fce4ec); color: #4a148c; }
+  .r5Hosp .r5Pats .r5B { font-size: 15px; padding: 4px 8px; }
+  .r5Bed { position: relative; width: 210px; height: 190px; margin: 2px auto 0; }
+  .r5Bed svg { width: 100%; height: 100%; }
+  .r5Bed.wig svg { animation: r5Wig .5s ease-in-out 2; }
+  .r5Meter { width: 70%; height: 22px; background: #fff; border: 3px solid #f48fb1; border-radius: 12px; overflow: hidden; position: relative; margin: 2px auto; }
+  .r5Meter i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #ff80ab, #ffd54f); transition: width .5s; }
+  .r5Meter { display: flex; align-items: center; justify-content: center; }
+  .r5Meter b { position: relative; font-size: 14px; line-height: 1; }
+  .r5Tools .r5B { font-size: 15px; padding: 5px 8px; }
+  .r5Card { position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%); width: 78%; z-index: 6; background: #fffde7; border: 5px dashed #ff80ab; border-radius: 18px; padding: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.3); font-size: 22px; font-weight: bold; color: #ad1457; animation: r5Pop .5s ease-out; }
+  @keyframes r5Pop { 0% { transform: translateX(-50%) scale(.3); } 80% { transform: translateX(-50%) scale(1.05); } 100% { transform: translateX(-50%) scale(1); } }
+  /* 💌 Mail Room */
+  .r5Mail { background: linear-gradient(#fff8e1, #ffe0b2); color: #6d4c41; }
+  .r5MailWrap { display: flex; gap: 10px; width: 100%; flex: 1; min-height: 0; align-items: flex-start; }
+  .r5Box { width: 150px; flex: none; cursor: pointer; text-align: center; font-size: 15px; font-weight: bold; }
+  .r5Box svg { width: 150px; height: 170px; }
+  .r5Box.new svg { animation: r5Wig 1.2s ease-in-out infinite; }
+  .r5Env { flex: 1; display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; justify-content: center; overflow-y: auto; max-height: 330px; padding: 4px; }
+  .r5Env > span { width: 92px; height: 70px; background: #fff; border-radius: 6px; box-shadow: 0 3px 6px rgba(0,0,0,.2); position: relative; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font-size: 12px; padding-bottom: 3px; box-sizing: border-box;
+    background-image: linear-gradient(160deg, transparent 49%, #ffccbc 50%, transparent 52%), linear-gradient(20deg, transparent 49%, #ffccbc 50%, transparent 52%); }
+  .r5Env > span .r5Pic { width: 34px; height: 34px; font-size: 28px; }
+  .r5Env > span.unread::after { content: "NEW"; position: absolute; top: -8px; right: -8px; background: #ff4081; color: #fff; font-size: 11px; border-radius: 9px; padding: 2px 6px; font-weight: bold; }
+  .r5Letter { width: 92%; background: repeating-linear-gradient(#fffef7 0 27px, #bbdefb 27px 28px); border-radius: 8px; padding: 12px 16px; box-shadow: 0 6px 16px rgba(0,0,0,.25); text-align: left; font-size: 19px; line-height: 28px; color: #3e2723; max-height: 300px; overflow-y: auto; box-sizing: border-box; }
+  .r5Sign { display: flex; align-items: center; gap: 8px; justify-content: flex-end; font-weight: bold; margin-top: 6px; }
+  .r5Sign .r5Pic { width: 58px; height: 58px; font-size: 46px; }
+  /* 📸 Friends Photo Booth */
+  .r5Snap { background: linear-gradient(135deg, #ede7f6, #fce4ec); color: #4a148c; }
+  .r5Scene { position: relative; width: 82%; height: 158px; border-radius: 14px; border: 5px solid #fff; box-shadow: 0 5px 14px rgba(0,0,0,.25); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding-bottom: 6px; box-sizing: border-box; }
+  .r5Scene .deco { position: absolute; font-size: 26px; opacity: .9; pointer-events: none; }
+  .r5Pal { position: relative; width: 92px; height: 104px; cursor: pointer; animation: r5Bob 2.4s ease-in-out infinite; }
+  .r5Pal:nth-child(odd) { animation-delay: -1.2s; }
+  .r5Pal .r5Pic { width: 92px; height: 92px; font-size: 74px; position: absolute; left: 0; top: 12px; }
+  .r5Prop { position: absolute; pointer-events: none; line-height: 1; }
+  .r5Prop.hat { left: 22px; top: -8px; font-size: 46px; } .r5Prop.crown { left: 24px; top: -4px; font-size: 42px; }
+  .r5Prop.glasses { left: 16px; top: 34px; font-size: 58px; } .r5Prop.horn { left: 54px; top: 64px; font-size: 38px; }
+  .r5Prop.stache { left: 21px; top: 64px; width: 50px; height: 22px; }
+  .r5Picks .r5B { padding: 2px 4px; font-size: 13px; min-width: 44px; } .r5Picks .r5Pic { width: 34px; height: 34px; font-size: 28px; display: flex; margin: 0 auto; }
+  .r5Flash { position: fixed; inset: 0; background: #fff; z-index: 9998; pointer-events: none; animation: r5Fl .6s ease-out forwards; }
+  @keyframes r5Fl { 0% { opacity: 0; } 20% { opacity: .55; } 100% { opacity: 0; } }
+  .r5Print { position: absolute; inset: 0; z-index: 7; background: rgba(40,20,60,.82); display: flex; align-items: center; justify-content: center; gap: 14px; border-radius: inherit; }
+  .r5Print img { height: 92%; border-radius: 4px; box-shadow: 0 8px 20px rgba(0,0,0,.5); animation: r5Slide 1.2s ease-out; }
+  @keyframes r5Slide { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+  .r5Print .r5Col { display: flex; flex-direction: column; gap: 10px; }
+  .r5Thumbs { display: flex; gap: 6px; justify-content: center; min-height: 44px; } .r5Thumbs img { height: 44px; border-radius: 3px; box-shadow: 0 2px 4px rgba(0,0,0,.3); cursor: pointer; }
+  /* 🌙 Dream Room */
+  .r5Dream { background: linear-gradient(#1a1446, #2d2266 60%, #3e2f5b 60%, #4a3a6b); color: #fff8e1; }
+  .r5Dream h2 { color: #fff59d; text-shadow: 0 0 10px #7e57c2; }
+  .r5Win { position: absolute; right: 3%; top: 2%; width: 70px; height: 70px; border: 6px solid #8d6e63; border-radius: 10px 10px 4px 4px; background: radial-gradient(circle at 70% 30%, #fff9c4 12%, transparent 13%), #0d0b33; overflow: hidden; }
+  .r5Win::before { content: "✨ ⭐\A  ✨  ✦"; white-space: pre; position: absolute; left: 6px; top: 36px; font-size: 13px; color: #fff; animation: r5Twk 3s ease-in-out infinite; }
+  .r5Win::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 5px; background: #8d6e63; }
+  @keyframes r5Twk { 50% { opacity: .4; } }
+  .r5Bubble { width: 64%; height: 150px; margin: 2px auto 6px; background: #f3e5f5; color: #4a148c; border-radius: 50% / 45%; position: relative; overflow: hidden; box-shadow: 0 0 24px rgba(206,147,216,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .r5Bubble .cap { position: absolute; bottom: 12px; left: 8%; right: 8%; font-size: 16px; font-weight: bold; }
+  .r5Bubble .it { position: absolute; font-size: 32px; }
+  .r5Bubble .it.float { animation: r5Bob 2s ease-in-out infinite; } .r5Bubble .it.spin { animation: r5Orb 4s linear infinite; }
+  .r5Bubble .it.drift { animation: r5Dr 5s ease-in-out infinite alternate; } .r5Bubble .it.hop { animation: r5Hop 1.6s ease-in-out infinite; }
+  .r5Bubble .it.fall { animation: r5Fall 4s linear infinite; }
+  @keyframes r5Orb { from { transform: rotate(0) translateX(26px) rotate(0); } to { transform: rotate(360deg) translateX(26px) rotate(-360deg); } }
+  @keyframes r5Dr { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+  @keyframes r5Hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-40px); } }
+  @keyframes r5Fall { from { transform: translateY(-60px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(90px); opacity: 0; } }
+  .r5Beds { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px 8px; width: 96%; }
+  .r5Sleeper { position: relative; cursor: pointer; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font-size: 12px; font-weight: bold; }
+  .r5Sleeper .r5Pic { width: 54px; height: 54px; font-size: 42px; position: relative; z-index: 1; }
+  .r5Sleeper .blk { width: 86px; height: 30px; margin-top: -14px; border-radius: 12px 12px 6px 6px; z-index: 2; position: relative; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .r5Sleeper .zz { position: absolute; right: 2px; top: -4px; font-size: 15px; color: #b39ddb; animation: r5Bob 2.5s ease-in-out infinite; }
+  .r5Sleeper.on .r5Pic { filter: drop-shadow(0 0 8px #fff59d); }
+  /* 🎂 Birthday Room */
+  .r5Bday { background: linear-gradient(#fff3e0, #f8bbd0); color: #880e4f; }
+  .r5Banner { background: linear-gradient(90deg, #ff4081, #ffd740, #69f0ae, #40c4ff); color: #fff; font-weight: bold; font-size: 18px; border-radius: 12px; padding: 3px 14px; text-shadow: 1px 1px 0 #0006; }
+  .r5Party { display: flex; align-items: flex-end; justify-content: center; gap: 12px; height: 178px; position: relative; width: 100%; }
+  .r5Party .who { width: 104px; position: relative; text-align: center; font-weight: bold; font-size: 14px; align-self: center; }
+  .r5Party .r5Big { font-size: 19px; padding: 8px 16px; max-width: 170px; }
+  .r5Party .who .r5Pic { width: 86px; height: 86px; font-size: 68px; }
+  .r5Party .who .ph { position: absolute; left: 32px; top: -34px; z-index: 1; }
+  .r5Cake { width: 170px; height: 170px; cursor: pointer; }
+  .r5Cake .fl { animation: r5Flick .35s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
+  @keyframes r5Flick { from { transform: scale(1, 1); } to { transform: scale(.85, 1.12); } }
+  .r5Cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; width: 100%; margin-top: 2px; }
+  .r5Cal > span { background: #fff; border-radius: 8px; font-size: 11px; padding: 2px 1px; line-height: 1.15; cursor: pointer; }
+  .r5Cal > span.near { background: #fff59d; box-shadow: 0 0 0 3px #ff4081; }
+  .r5Cal .r5Pic { width: 28px; height: 28px; font-size: 22px; display: flex; margin: 0 auto; }
+  .r5Wish { display: flex; gap: 6px; justify-content: center; align-items: center; margin-top: 3px; }
+  .r5Wish input { font: inherit; font-size: 17px; padding: 5px 10px; border-radius: 12px; border: 3px solid #f48fb1; width: 240px; }
+  .r5Confetti { position: absolute; top: -10px; width: 9px; height: 14px; z-index: 6; pointer-events: none; animation: r5Conf 2.6s linear forwards; }
+  @keyframes r5Conf { to { transform: translateY(520px) rotate(540deg); opacity: .2; } }
+  .r5Bubble .it .r5Pic { width: 46px; height: 46px; font-size: 36px; }
+  .r5Sleeper .blk { font-size: 11px; line-height: 1.05; }
 </style>
 <style>
   /* ⚡🎛️ THE ULTIMATE FACTORY (secret factory: a song + light show on every page) */
@@ -3627,7 +3734,7 @@ function contentsHTML() {
   if (musicMode) return mfContentsHTML();
   if (foodMode) return ffContentsHTML();
   if (xfMode) return xfContentsHTML();
-  return `<div class="page contents"><h2>📖 Contents</h2><div class="tropBtns"><span class="tropBtn" data-realism="1" style="background:linear-gradient(135deg,#0d1b4a,#ff7043,#26c6da);color:#fff">✨ Realism</span><span class="tropBtn" data-realpage="realismvr.html" style="background:linear-gradient(135deg,#7c4dff,#00b0ff);color:#fff">🥽 Realism VR</span><span class="tropBtn" data-realpage="safari.html" style="background:linear-gradient(135deg,#33691e,#fbc02d);color:#fff">🐾 Safari</span><span class="tropBtn" data-realpage="dinoworld.html" style="background:linear-gradient(135deg,#2e7d32,#795548);color:#fff">🦖 Dino World</span><span class="tropBtn" data-realpage="weathermachine.html" style="background:linear-gradient(135deg,#1565c0,#90caf9);color:#fff">🌦️ Weather</span><span class="tropBtn" data-realpage="spacetelescope.html" style="background:linear-gradient(135deg,#0d0b33,#7c4dff);color:#fff">🔭 Telescope</span><span class="tropBtn" data-realpage="spinglobe.html" style="background:linear-gradient(135deg,#0277bd,#43a047);color:#fff">🌍 Globe</span><span class="tropBtn" data-realpage="soundgarden.html" style="background:linear-gradient(135deg,#6a1b9a,#26a69a);color:#fff">🎵 Sound Garden</span><span class="tropBtn" data-realpage="tinyworld.html" style="background:linear-gradient(135deg,#00838f,#c0ca33);color:#fff">🔬 Tiny World</span><span class="tropBtn" data-realpage="treehouseclub.html" style="background:linear-gradient(135deg,#5d4037,#8bc34a);color:#fff">🌳 Treehouse Club</span><span class="tropBtn" data-realpage="arcaderoom.html" style="background:linear-gradient(135deg,#311b92,#e91e63);color:#fff">🕹️ Arcade Room</span><span class="tropBtn" data-realpage="giantpuzzlebook.html" style="background:linear-gradient(135deg,#ef6c00,#ffca28);color:#fff">📚 Giant Puzzle Book</span><span class="tropBtn" data-realpage="volcanolab.html" style="background:linear-gradient(135deg,#b71c1c,#ff9800);color:#fff">🌋 Volcano Lab</span><span class="tropBtn" data-realpage="nightsky.html" style="background:linear-gradient(135deg,#0d0b33,#3949ab);color:#fff">🌌 Night Sky</span><span class="tropBtn" data-realpage="fishtank.html" style="background:linear-gradient(135deg,#006064,#4fc3f7);color:#fff">🐠 Fish Tank</span><span class="tropBtn" data-realpage="rocketlaunch.html" style="background:linear-gradient(135deg,#0d47a1,#ff6d00);color:#fff">🚀 Rocket Launch</span><span class="tropBtn" data-realpage="realsciencelab.html" style="background:linear-gradient(135deg,#00bfa5,#7c4dff);color:#fff">🧪 Science Lab</span><span class="tropBtn" data-realpage="growgarden.html" style="background:linear-gradient(135deg,#558b2f,#ffca28);color:#fff">🌱 Grow a Garden</span><span class="tropBtn" data-realpage="bugexplorer.html" style="background:linear-gradient(135deg,#ef6c00,#2e7d32);color:#fff">🦋 Bug Explorer</span><span class="tropBtn" data-realpage="buildcity.html" style="background:linear-gradient(135deg,#546e7a,#ffb300);color:#fff">🏗️ Build a City</span><span class="tropBtn" data-realpage="backstage.html" style="background:linear-gradient(135deg,#b71c1c,#ffd740);color:#fff">🎭 Backstage</span><span class="tropBtn" data-go="${TROPHY_PAGE()}">🏆 Trophies</span><span class="tropBtn" data-go="${PUZZLE_PAGE()}">🧩 Puzzle</span><span class="tropBtn" data-go="${JUKEBOX_PAGE()}">🎶 Jukebox</span><span class="tropBtn" data-go="${HEROES_PAGE()}">🦸 Heroes</span><span class="tropBtn" data-go="${CLUB_PAGE()}">🛋️ Clubhouse</span><span class="tropBtn" data-go="${JOKE_PAGE()}">😂 Jokes</span><span class="tropBtn" data-go="${FORTUNE_PAGE()}">🔮 Fortune</span><span class="tropBtn" data-go="${AQUA_PAGE()}">🐠 Aquarium</span><span class="tropBtn" data-go="${BUNDLE_PAGE()}">🎁 Bundles</span><span class="tropBtn" data-go="${FOLDER_PAGE()}">📁 Folders</span><span class="tropBtn" data-go="${BOOTH_PAGE()}">📸 Photos</span><span class="tropBtn" data-go="${STICKER_PAGE()}">⭐ Stickers</span><span class="tropBtn" data-go="${MAKER_PAGE()}">🛠️ Game Maker</span><span class="tropBtn" data-go="${PET_PAGE()}">🐣 Pet</span><span class="tropBtn" data-go="${RECORDS_PAGE()}">🥇 Records</span><span class="tropBtn" data-go="${FILES_PAGE()}">💾 Files</span><span class="tropBtn" data-go="${ART_PAGE()}">🖼️ Art Wall</span><span class="tropBtn" data-go="${REPLAY_PAGE()}">🎬 Replays</span><span class="tropBtn" data-search="1" style="background:#fff59d">🔍 Search</span><span class="tropBtn" data-myname="1" style="background:#b9f6ca">📛 My Name</span><span class="tropBtn" data-store="1" style="background:linear-gradient(135deg,#ff80ab,#ffd740);color:#4a148c">🛍️ Store</span><span class="tropBtn" data-dj="1" style="background:linear-gradient(135deg,#7c4dff,#00e5ff);color:#fff">🎧 DJ</span><span class="tropBtn" data-explore="1" style="background:#80deea">🧭 Explore</span></div><ul class="toc">
+  return `<div class="page contents"><h2>📖 Contents</h2><div class="tropBtns"><span class="tropBtn" data-realism="1" style="background:linear-gradient(135deg,#0d1b4a,#ff7043,#26c6da);color:#fff">✨ Realism</span><span class="tropBtn" data-realpage="realismvr.html" style="background:linear-gradient(135deg,#7c4dff,#00b0ff);color:#fff">🥽 Realism VR</span><span class="tropBtn" data-realpage="safari.html" style="background:linear-gradient(135deg,#33691e,#fbc02d);color:#fff">🐾 Safari</span><span class="tropBtn" data-realpage="dinoworld.html" style="background:linear-gradient(135deg,#2e7d32,#795548);color:#fff">🦖 Dino World</span><span class="tropBtn" data-realpage="weathermachine.html" style="background:linear-gradient(135deg,#1565c0,#90caf9);color:#fff">🌦️ Weather</span><span class="tropBtn" data-realpage="spacetelescope.html" style="background:linear-gradient(135deg,#0d0b33,#7c4dff);color:#fff">🔭 Telescope</span><span class="tropBtn" data-realpage="spinglobe.html" style="background:linear-gradient(135deg,#0277bd,#43a047);color:#fff">🌍 Globe</span><span class="tropBtn" data-realpage="soundgarden.html" style="background:linear-gradient(135deg,#6a1b9a,#26a69a);color:#fff">🎵 Sound Garden</span><span class="tropBtn" data-realpage="tinyworld.html" style="background:linear-gradient(135deg,#00838f,#c0ca33);color:#fff">🔬 Tiny World</span><span class="tropBtn" data-realpage="treehouseclub.html" style="background:linear-gradient(135deg,#5d4037,#8bc34a);color:#fff">🌳 Treehouse Club</span><span class="tropBtn" data-realpage="arcaderoom.html" style="background:linear-gradient(135deg,#311b92,#e91e63);color:#fff">🕹️ Arcade Room</span><span class="tropBtn" data-realpage="giantpuzzlebook.html" style="background:linear-gradient(135deg,#ef6c00,#ffca28);color:#fff">📚 Giant Puzzle Book</span><span class="tropBtn" data-realpage="volcanolab.html" style="background:linear-gradient(135deg,#b71c1c,#ff9800);color:#fff">🌋 Volcano Lab</span><span class="tropBtn" data-realpage="nightsky.html" style="background:linear-gradient(135deg,#0d0b33,#3949ab);color:#fff">🌌 Night Sky</span><span class="tropBtn" data-realpage="fishtank.html" style="background:linear-gradient(135deg,#006064,#4fc3f7);color:#fff">🐠 Fish Tank</span><span class="tropBtn" data-realpage="rocketlaunch.html" style="background:linear-gradient(135deg,#0d47a1,#ff6d00);color:#fff">🚀 Rocket Launch</span><span class="tropBtn" data-realpage="realsciencelab.html" style="background:linear-gradient(135deg,#00bfa5,#7c4dff);color:#fff">🧪 Science Lab</span><span class="tropBtn" data-realpage="growgarden.html" style="background:linear-gradient(135deg,#558b2f,#ffca28);color:#fff">🌱 Grow a Garden</span><span class="tropBtn" data-realpage="bugexplorer.html" style="background:linear-gradient(135deg,#ef6c00,#2e7d32);color:#fff">🦋 Bug Explorer</span><span class="tropBtn" data-realpage="buildcity.html" style="background:linear-gradient(135deg,#546e7a,#ffb300);color:#fff">🏗️ Build a City</span><span class="tropBtn" data-realpage="backstage.html" style="background:linear-gradient(135deg,#b71c1c,#ffd740);color:#fff">🎭 Backstage</span><span class="tropBtn" data-go="${TROPHY_PAGE()}">🏆 Trophies</span><span class="tropBtn" data-go="${PUZZLE_PAGE()}">🧩 Puzzle</span><span class="tropBtn" data-go="${JUKEBOX_PAGE()}">🎶 Jukebox</span><span class="tropBtn" data-go="${HEROES_PAGE()}">🦸 Heroes</span><span class="tropBtn" data-go="${CLUB_PAGE()}">🛋️ Clubhouse</span><span class="tropBtn" data-go="${JOKE_PAGE()}">😂 Jokes</span><span class="tropBtn" data-go="${FORTUNE_PAGE()}">🔮 Fortune</span><span class="tropBtn" data-go="${AQUA_PAGE()}">🐠 Aquarium</span><span class="tropBtn" data-go="${BUNDLE_PAGE()}">🎁 Bundles</span><span class="tropBtn" data-go="${FOLDER_PAGE()}">📁 Folders</span><span class="tropBtn" data-go="${BOOTH_PAGE()}">📸 Photos</span><span class="tropBtn" data-go="${STICKER_PAGE()}">⭐ Stickers</span><span class="tropBtn" data-go="${MAKER_PAGE()}">🛠️ Game Maker</span><span class="tropBtn" data-go="${PET_PAGE()}">🐣 Pet</span><span class="tropBtn" data-go="${RECORDS_PAGE()}">🥇 Records</span><span class="tropBtn" data-go="${FILES_PAGE()}">💾 Files</span><span class="tropBtn" data-go="${ART_PAGE()}">🖼️ Art Wall</span><span class="tropBtn" data-go="${REPLAY_PAGE()}">🎬 Replays</span><span class="tropBtn" data-go="${STUFFY_PAGE()}">🧸 Stuffy Hospital</span><span class="tropBtn" data-go="${MAIL_PAGE()}">💌 Mail</span><span class="tropBtn" data-go="${SNAP_PAGE()}">📸 Friends Booth</span><span class="tropBtn" data-go="${DREAM_PAGE()}">🌙 Dreams</span><span class="tropBtn" data-go="${BDAY_PAGE()}">🎂 Birthdays</span><span class="tropBtn" data-search="1" style="background:#fff59d">🔍 Search</span><span class="tropBtn" data-myname="1" style="background:#b9f6ca">📛 My Name</span><span class="tropBtn" data-store="1" style="background:linear-gradient(135deg,#ff80ab,#ffd740);color:#4a148c">🛍️ Store</span><span class="tropBtn" data-dj="1" style="background:linear-gradient(135deg,#7c4dff,#00e5ff);color:#fff">🎧 DJ</span><span class="tropBtn" data-explore="1" style="background:#80deea">🧭 Explore</span></div><ul class="toc">
     ${GAMES.map((g, i) => `<li data-go="${i + 2}"><span class="tn">${g.secret && !secretOpen() ? '🔒 ???' : g.icon + ' ' + g.name}</span><span class="dots"></span>${i + 3}</li>`).join('')}
     </ul><div class="pageNum">2</div><div class="corner"></div></div>`;
 }
@@ -4516,6 +4623,11 @@ const TROPHIES = [
   ["🎬", "Moon Mission Watcher", "Watch the whole Sammy: Mission Moon trailer", t => t.sammyMoonTrailer],
   ["🍿", "Studio Premiere", "Watch the whole Dusty and the Forgotten Studio trailer", t => t.dustyStudioTrailer],
   ["🔍", "Emoji Detective", "Find both secrets in The 100,000 Emoji Robo", t => t.megaRobo],
+  ["🧸", "Stuffy Doctor", "Cheer up a stuffy in the Stuffy Hospital", t => t.stuffyCheer],
+  ["💌", "Pen Pal", "Read 5 letters in the Mail Room", t => t.mailRead5],
+  ["📸", "Say Cheese", "Save a picture in the Friends Photo Booth", t => t.photoSaved],
+  ["🌙", "Dream Peeker", "Peek at 10 dreams in the Dream Room", t => t.dreamPeek10],
+  ["🎂", "Birthday Wisher", "Blow out the candles in the Birthday Room", t => t.candlesOut],
 ];
 const PUZZLE_PIECES = 20;
 const BOOK_BOSS_NEED = () => TROPHIES.length - 10;   // 📖 the Book Boss wakes up when you have almost ALL the trophies
@@ -4532,7 +4644,7 @@ function trophyHTML() {
     <div class="troInfo">Tap a trophy to see how to win it!</div><div class="shelf">${TROPHIES.map((x, i) => `<div class="tro ${got[i] ? 'yes' : 'no'}" data-tro="${i}"><span class="ic">${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
     <div class="pageNum">${GAMES.length + 3}</div></div>`;
 }
-const TROPHY_PAGE = () => GAMES.length + 2, PUZZLE_PAGE = () => GAMES.length + 3, JUKEBOX_PAGE = () => GAMES.length + 4, HEROES_PAGE = () => GAMES.length + 5, CLUB_PAGE = () => GAMES.length + 6, JOKE_PAGE = () => GAMES.length + 7, FORTUNE_PAGE = () => GAMES.length + 8, AQUA_PAGE = () => GAMES.length + 9, BUNDLE_PAGE = () => GAMES.length + 10, FOLDER_PAGE = () => GAMES.length + 11, BOOTH_PAGE = () => GAMES.length + 12, STICKER_PAGE = () => GAMES.length + 13, DOOR_PAGE = () => GAMES.length + 14, LAB_PAGE = () => GAMES.length + 15, GALAXY_PAGE = () => GAMES.length + 16, GLITCH_PAGE = () => GAMES.length + 17, MAKER_PAGE = () => GAMES.length + 18, INK_PAGE = () => GAMES.length + 19, PIT_PAGE = () => GAMES.length + 20, DARK_PAGE = () => GAMES.length + 21, JOURNAL_PAGE = () => GAMES.length + 22, GUEST_PAGE = () => GAMES.length + 23, PET_PAGE = () => GAMES.length + 24, RECORDS_PAGE = () => GAMES.length + 25, FILES_PAGE = () => GAMES.length + 26, ART_PAGE = () => GAMES.length + 27, REPLAY_PAGE = () => GAMES.length + 28;
+const TROPHY_PAGE = () => GAMES.length + 2, PUZZLE_PAGE = () => GAMES.length + 3, JUKEBOX_PAGE = () => GAMES.length + 4, HEROES_PAGE = () => GAMES.length + 5, CLUB_PAGE = () => GAMES.length + 6, JOKE_PAGE = () => GAMES.length + 7, FORTUNE_PAGE = () => GAMES.length + 8, AQUA_PAGE = () => GAMES.length + 9, BUNDLE_PAGE = () => GAMES.length + 10, FOLDER_PAGE = () => GAMES.length + 11, BOOTH_PAGE = () => GAMES.length + 12, STICKER_PAGE = () => GAMES.length + 13, DOOR_PAGE = () => GAMES.length + 14, LAB_PAGE = () => GAMES.length + 15, GALAXY_PAGE = () => GAMES.length + 16, GLITCH_PAGE = () => GAMES.length + 17, MAKER_PAGE = () => GAMES.length + 18, INK_PAGE = () => GAMES.length + 19, PIT_PAGE = () => GAMES.length + 20, DARK_PAGE = () => GAMES.length + 21, JOURNAL_PAGE = () => GAMES.length + 22, GUEST_PAGE = () => GAMES.length + 23, PET_PAGE = () => GAMES.length + 24, RECORDS_PAGE = () => GAMES.length + 25, FILES_PAGE = () => GAMES.length + 26, ART_PAGE = () => GAMES.length + 27, REPLAY_PAGE = () => GAMES.length + 28, STUFFY_PAGE = () => GAMES.length + 29, MAIL_PAGE = () => GAMES.length + 30, SNAP_PAGE = () => GAMES.length + 31, DREAM_PAGE = () => GAMES.length + 32, BDAY_PAGE = () => GAMES.length + 33;
 
 // ---- puzzle room: every trophy uncovers one piece of a secret picture ----
 let puzzlePic = null;
@@ -7691,7 +7803,7 @@ function showHero(i) {
 
 // ---- 🛋️ Clubhouse: decorate your own room! Every trophy unlocks a thing for it ----
 // one thing for each trophy (same order as TROPHIES), plus 3 starter things everyone gets
-const CLUB_ITEMS = ['🤖', '🗝️', '🐶', '🐉', '🏎️', '🥊', '🧟', '🦊', '🐠', '🖼️', '🧱', '🚀', '🍕', '🏰', '📚', '🕹️', '⚽', '💡', '📻', '👑', '🎸', '🌌', '👾', '🧱', '📦', '🛸', '🦾', '🏎️', '⚔️', '🏝️', '🦄', '🪩', '💎', '🌠', '🛰️', '🧪', '👾', '🦴', '🐟', '🎟️', '🎬', '🪺', '🪑', '🏴‍☠️', '🤝', '🕵️', '⚙️', '🌙', '🕰️', '🎼', '🪨', '🕸️', '🚫', '🍬', '🔔', '🔥', '🧯', '🔦', '⛄', '👽', '🪄', '🎈', '🏰', '🦕', '🎼', '🧩', '🧪', '💎', '🎆', '🕯️', '✏️', '📖', '🫧', '📚', '🛠️', '⭐', '🎬', '🌙', '🎄', '🎁', '🎲', '🌀', '🎹', '🎧', '⭐', '🌌', '🔮', '💫', '🪩', '👟', '⚓', '🔍', '🎱', '🧸', '🐾', '🖍️', '✂️', '🃏', '💳', '📚', '🧶', '🎟️', '🏁', '🎤', '✈️', '🖼️', '🎭', '👻', '🌟', '📻', '🍳', '📐', '🎳', '💯', '🧩', '🟦', '🪴', '🔬', '🧹', '🔍', '🛋️', '🧭', '💌', '🥇', '🕶️', '🎤', '💥', '♟️', '💵', '☂️', '🌟', '🗝️', '🗿', '🗓️', '🎣', '🐟', '🎁', '🎈', '🎂', '🕹️', '🎯', '📬', '🏙️', '🎲', '🎪', '🔍', '🎭', '🚀', '🎀', '🐲', '🎉', '🎊', '🏮', '🌟', '💫', '✨', '🎞️', '🏌️', '🎠', '🔦', '📺', '🍝', '⛺', '⚙️', '🦜', '🛸', '🧩', '🕸️', '🥁', '🩹', '⌛', '🥅', '🍋', '🤹', '🪄', '🍰', '🏰', '🚃', '⛄', '🧯', '🦕', '🖍️', '📓', '📝', '🌀', '🔎', '🛡️', '🦜', '🍄', '🚧', '📬', '💾', '🐣', '🥇', '✨', '🖼️', '💻', '🪣', '🐟', '🎭', '🧩', '🔐', '📖', '🎺', '🍿', '🧳', '👾', '🫙', '🌙', '🌋', '🛋️', '🖼️', '🐾', '🥸', '🙌', '🏌️', '🗺️', '🤪', '👾', '⚙️', '📏', '🖍️', '📈', '🫧', '⏰', '🔐', '🔓', '🗝️', '🛡️', '🤝', '🗄️', '📍', '📏', '🏁', '⭐', '🏁', '🔍', '🔮', '📅', '🧐', '🎞️', '😃', '🦢', '🌀', '🪞', '🧟', '✏️', '🏎️', '🎀', '🛎️', '🤿', '🐴', '📞', '👟', '🥣', '🎵', '🦸', '🧃', '🍫', '🧸', '🕹️', '🍦', '📐', '🗞️', '🎢', '🍪', '🍕', '🥫', '🎒', '🏁', '⚗️', '🧶', '🦾', '🪀', '📻', '🎳', '🥤', '🥚', '🧴', '🪥', '🥡', '⚙️', '💗', '⏳', '🪞', '🕹️', '🛰️', '🛡️', '🤖', '🛸', '📻', '🎧', '🏪', '⌚', '📷', '👾', '🌟', '🎼', '🎬', '🔔', '🥒', '🍼', '☃️', '🏕️', '🍿', '🥇', '🦖', '⚙️', '🚂', '🧁', '💡', '🏮', '🌽', '🦜', '🦇', '🌅', '🌈', '🖌️', '📜', '🗺️', '🤡', '🏅', '🎼', '💿', '🍭', '🥔', '🛒', '🧺', '🐷', '🧠', '🧹', '🎛️', '🏆', '🌟', '🖨️', '🚪', '🔥', '💡', '🏛️', '🦢', '🐱', '💻', '🌙', '💎', '🌟', '🎁', '🛒', '🚗', '🚀', '🦸', '🪐', '🏠', '🎢', '🐾', '🎂', '💎', '🛸', '🗝️', '🎸', '🦴', '🪁', '🏰', '🎩', '🐸', '🏮', '🦕', '⚙️', '💠', '⚔️', '🌗', '✨', '🏢', '🛗', '✂️', '🎧', '💿', '🎬', '🏗️', '🛂', '🦀', '🧶', '🛝', '🌟', '⚙️', '🗄️', '🌟', '🖤', '🥈', '🦾', '🧹', '🤫', '⛺', '🎂', '🎡', '🎤', '🛌', '📹', '🧦', '🫧', '🎥', '🍱', '🫑', '🧁', '🧪', '🛎️', '💥', '👾', '💾', '📺', '⚡', '🔀', '📏', '🙃', '🧭', '🧗', '🛋️', '🌠', '🏮', '🧲', '🛶', '🌛', '🔦', '✏️', '🪙', '🦸', '💎', '🎏', '🍀', '📔', '🔷', '🖍️', '📐', '🏰', '🔮', '🧭', '🧺', '🕰️', '🎡', '📸', '🦭', '🐝', '🍯', '🐜', '🫙', '🪵', '🔭', '🪐', '☄️', '🔖', '🛩️', '🦀', '🦾', '🫧', '🪙', '🏙️', '🐶', '🚗', '📷', '⛺', '🚩', '🛸', '🎡', '💗', '🪞', '👑', '🏟️', '🖼️', '🏔️', '🧸', '🌙', '🛞', '🧑‍🚀', '🌍', '🗼', '🐟', '⛴️', '🧳', '🌧️', '🛷', '⛄', '🏮', '🧤', '🌟', '📖', '👑', '⚠️', '🗽', '⛺', '🎈', '⚓', '⛵', '🚤', '🛟', '🐙', '🌲', '🏭', '🧶', '🐾', '⛅', '🎐', '🔭', '🗺️', '🦒', '🦕', '🔍', '🌳', '🕹️', '📚', '🌋', '🌌', '🐠', '💎', '🎵', '🐓', '🦢', '🚂', '🛰️', '⚗️', '🌻', '🐞', '🏙️', '🎡', '🫙', '🎃', '🕯️', '🔦', '🏮', '🦁', '🦇', '🕸️', '☁️', '⭐', '🏮', '🪡', '🦴', '🐹', '🎃', '🎧', '🥁', '🪩', '🪄', '🌈', '⛄', '🌈', '🌟', '❓', '🔑', '🪸', '⚙️', '☀️', '🦌', '🎬', '🏡', '🧸', '🦩', '🛋️', '🌳', '🐾', '🔩', '📱', '🔔', '📷', '🗿', '🕹️', '🖼️', '📲', '☎️', '🪀', '🐚', '🦴', '🛰️', '🍬', '🧶', '🎪', '🧺', '🪐', '🛁', '🦕', '🏠', '🔭', '🧱', '🖋️', '⛄', '🧀', '🗼', '🏆', '💎', '🐴', '🏛️', '🐢', '🐚', '🦁', '🌵', '🔋', '🌩️', '🚪', '🔐', '🐞', '🗺️', '💚', '💙', '💍', '🥈', '🪙', '🌋', '🔮', '🧶', '🍂', '🔎', '🎈', '🧸', '🎂', '🗺️', '🏅', '🏭', '🔭', '🏕️', '🌠', '🪧', '📜', '🎴', '🧠', '💝', '🪀', '🎭', '🧭', '🗯️', '🎖️', '💞', '🎛️', '🎆', '🌈', '🛎️', '🌀', '🛏️', '📮', '💌', '🏕️', '🛩️', '🪂', '🎈', '🌈', '💰', '🎩', '🎀', '🔍', '🌻', '🎁', '🎚️', '🪡', '🎚️', '📀', '🌼', '🐰', '🎀', '🏟️', '🕵️', '🎫', '🔠', '🌌', '🖼️', '🥽', '🏭', '⛄', '🧲', '🔩', '🧊', '🪖', '🕶️', '🏮', '🕹️', '🐋', '🔭', '🪞', '🐕', '🪛', '🧋', '🍧', '🥶', '🚪', '🎱', '👑', '🌟', '🖍️', '🌟', '🧩', '🎀', '🔫', '🛌', '🎨', '🗼', '🤝', '🏅', '🗺️', '🎤', '🔑', '🥊', '🦸', '⏱️', '🛡️', '🐱', '🍿', '🏰', '🎪', '🕶️', '🧭', '⚗️', '☕', '🧰', '🔥', '🤠', '🥇', '🧱', '🤖', '🧸', '🖍️', '🏺', '🪞', '🎨', '🪩', '🍾', '📝', '⏲️', '🧡', '🪑', '🔭', '🐚', '🧸', '🎩', '🚂', '🎞️', '🦕', '🐱', '🛰️', '💡', '🧱', '🌍', '🌛', '🎹', '🐾', '🙃', '🎂', '🗝️', '📔', '💫', '🪐', '🛌', '😀', '⌨️', '🏺', '🛏️', '🖋️', '🪟', '🖍️', '👕', '📋', '🎪', '🦜', '🦃', '🐰', '🔮', '🏆', '🔮', '👑', '🧬', '🏅', '💗', '🍼', '📷', '🛏️', '🎙️', '🍎', '🪙', '🥅', '🤖', '👑', '📜', '🕹️', '🔀', '🎄', '🎭', '📚', '🎲', '🃏', '🛍️', '🔮', '💎', '🧩', '🖼️', '🎧', '📊', '⛰️', '🎯', '🔄', '🌍', '🏎️', '🎉', '🐾', '🏁', '🎲', '🎀', '🦾', '🦹', '🥇', '🎩', '🧙', '🕰️', '🔮', '🏺', '⛄', '⛸️', '🏰', '✨', '🧢', '📒', '🛒', '👒', '🌟', '🗺️', '💗', '😤', '🎙️', '🍿', '🌿', '📜', '💖', '✂️', '🎠', '🎊', '⚙️', '🛡️', '🌪️', '🔴', '🎙️', '🚀', '🎥', '🖼️'];
+const CLUB_ITEMS = ['🤖', '🗝️', '🐶', '🐉', '🏎️', '🥊', '🧟', '🦊', '🐠', '🖼️', '🧱', '🚀', '🍕', '🏰', '📚', '🕹️', '⚽', '💡', '📻', '👑', '🎸', '🌌', '👾', '🧱', '📦', '🛸', '🦾', '🏎️', '⚔️', '🏝️', '🦄', '🪩', '💎', '🌠', '🛰️', '🧪', '👾', '🦴', '🐟', '🎟️', '🎬', '🪺', '🪑', '🏴‍☠️', '🤝', '🕵️', '⚙️', '🌙', '🕰️', '🎼', '🪨', '🕸️', '🚫', '🍬', '🔔', '🔥', '🧯', '🔦', '⛄', '👽', '🪄', '🎈', '🏰', '🦕', '🎼', '🧩', '🧪', '💎', '🎆', '🕯️', '✏️', '📖', '🫧', '📚', '🛠️', '⭐', '🎬', '🌙', '🎄', '🎁', '🎲', '🌀', '🎹', '🎧', '⭐', '🌌', '🔮', '💫', '🪩', '👟', '⚓', '🔍', '🎱', '🧸', '🐾', '🖍️', '✂️', '🃏', '💳', '📚', '🧶', '🎟️', '🏁', '🎤', '✈️', '🖼️', '🎭', '👻', '🌟', '📻', '🍳', '📐', '🎳', '💯', '🧩', '🟦', '🪴', '🔬', '🧹', '🔍', '🛋️', '🧭', '💌', '🥇', '🕶️', '🎤', '💥', '♟️', '💵', '☂️', '🌟', '🗝️', '🗿', '🗓️', '🎣', '🐟', '🎁', '🎈', '🎂', '🕹️', '🎯', '📬', '🏙️', '🎲', '🎪', '🔍', '🎭', '🚀', '🎀', '🐲', '🎉', '🎊', '🏮', '🌟', '💫', '✨', '🎞️', '🏌️', '🎠', '🔦', '📺', '🍝', '⛺', '⚙️', '🦜', '🛸', '🧩', '🕸️', '🥁', '🩹', '⌛', '🥅', '🍋', '🤹', '🪄', '🍰', '🏰', '🚃', '⛄', '🧯', '🦕', '🖍️', '📓', '📝', '🌀', '🔎', '🛡️', '🦜', '🍄', '🚧', '📬', '💾', '🐣', '🥇', '✨', '🖼️', '💻', '🪣', '🐟', '🎭', '🧩', '🔐', '📖', '🎺', '🍿', '🧳', '👾', '🫙', '🌙', '🌋', '🛋️', '🖼️', '🐾', '🥸', '🙌', '🏌️', '🗺️', '🤪', '👾', '⚙️', '📏', '🖍️', '📈', '🫧', '⏰', '🔐', '🔓', '🗝️', '🛡️', '🤝', '🗄️', '📍', '📏', '🏁', '⭐', '🏁', '🔍', '🔮', '📅', '🧐', '🎞️', '😃', '🦢', '🌀', '🪞', '🧟', '✏️', '🏎️', '🎀', '🛎️', '🤿', '🐴', '📞', '👟', '🥣', '🎵', '🦸', '🧃', '🍫', '🧸', '🕹️', '🍦', '📐', '🗞️', '🎢', '🍪', '🍕', '🥫', '🎒', '🏁', '⚗️', '🧶', '🦾', '🪀', '📻', '🎳', '🥤', '🥚', '🧴', '🪥', '🥡', '⚙️', '💗', '⏳', '🪞', '🕹️', '🛰️', '🛡️', '🤖', '🛸', '📻', '🎧', '🏪', '⌚', '📷', '👾', '🌟', '🎼', '🎬', '🔔', '🥒', '🍼', '☃️', '🏕️', '🍿', '🥇', '🦖', '⚙️', '🚂', '🧁', '💡', '🏮', '🌽', '🦜', '🦇', '🌅', '🌈', '🖌️', '📜', '🗺️', '🤡', '🏅', '🎼', '💿', '🍭', '🥔', '🛒', '🧺', '🐷', '🧠', '🧹', '🎛️', '🏆', '🌟', '🖨️', '🚪', '🔥', '💡', '🏛️', '🦢', '🐱', '💻', '🌙', '💎', '🌟', '🎁', '🛒', '🚗', '🚀', '🦸', '🪐', '🏠', '🎢', '🐾', '🎂', '💎', '🛸', '🗝️', '🎸', '🦴', '🪁', '🏰', '🎩', '🐸', '🏮', '🦕', '⚙️', '💠', '⚔️', '🌗', '✨', '🏢', '🛗', '✂️', '🎧', '💿', '🎬', '🏗️', '🛂', '🦀', '🧶', '🛝', '🌟', '⚙️', '🗄️', '🌟', '🖤', '🥈', '🦾', '🧹', '🤫', '⛺', '🎂', '🎡', '🎤', '🛌', '📹', '🧦', '🫧', '🎥', '🍱', '🫑', '🧁', '🧪', '🛎️', '💥', '👾', '💾', '📺', '⚡', '🔀', '📏', '🙃', '🧭', '🧗', '🛋️', '🌠', '🏮', '🧲', '🛶', '🌛', '🔦', '✏️', '🪙', '🦸', '💎', '🎏', '🍀', '📔', '🔷', '🖍️', '📐', '🏰', '🔮', '🧭', '🧺', '🕰️', '🎡', '📸', '🦭', '🐝', '🍯', '🐜', '🫙', '🪵', '🔭', '🪐', '☄️', '🔖', '🛩️', '🦀', '🦾', '🫧', '🪙', '🏙️', '🐶', '🚗', '📷', '⛺', '🚩', '🛸', '🎡', '💗', '🪞', '👑', '🏟️', '🖼️', '🏔️', '🧸', '🌙', '🛞', '🧑‍🚀', '🌍', '🗼', '🐟', '⛴️', '🧳', '🌧️', '🛷', '⛄', '🏮', '🧤', '🌟', '📖', '👑', '⚠️', '🗽', '⛺', '🎈', '⚓', '⛵', '🚤', '🛟', '🐙', '🌲', '🏭', '🧶', '🐾', '⛅', '🎐', '🔭', '🗺️', '🦒', '🦕', '🔍', '🌳', '🕹️', '📚', '🌋', '🌌', '🐠', '💎', '🎵', '🐓', '🦢', '🚂', '🛰️', '⚗️', '🌻', '🐞', '🏙️', '🎡', '🫙', '🎃', '🕯️', '🔦', '🏮', '🦁', '🦇', '🕸️', '☁️', '⭐', '🏮', '🪡', '🦴', '🐹', '🎃', '🎧', '🥁', '🪩', '🪄', '🌈', '⛄', '🌈', '🌟', '❓', '🔑', '🪸', '⚙️', '☀️', '🦌', '🎬', '🏡', '🧸', '🦩', '🛋️', '🌳', '🐾', '🔩', '📱', '🔔', '📷', '🗿', '🕹️', '🖼️', '📲', '☎️', '🪀', '🐚', '🦴', '🛰️', '🍬', '🧶', '🎪', '🧺', '🪐', '🛁', '🦕', '🏠', '🔭', '🧱', '🖋️', '⛄', '🧀', '🗼', '🏆', '💎', '🐴', '🏛️', '🐢', '🐚', '🦁', '🌵', '🔋', '🌩️', '🚪', '🔐', '🐞', '🗺️', '💚', '💙', '💍', '🥈', '🪙', '🌋', '🔮', '🧶', '🍂', '🔎', '🎈', '🧸', '🎂', '🗺️', '🏅', '🏭', '🔭', '🏕️', '🌠', '🪧', '📜', '🎴', '🧠', '💝', '🪀', '🎭', '🧭', '🗯️', '🎖️', '💞', '🎛️', '🎆', '🌈', '🛎️', '🌀', '🛏️', '📮', '💌', '🏕️', '🛩️', '🪂', '🎈', '🌈', '💰', '🎩', '🎀', '🔍', '🌻', '🎁', '🎚️', '🪡', '🎚️', '📀', '🌼', '🐰', '🎀', '🏟️', '🕵️', '🎫', '🔠', '🌌', '🖼️', '🥽', '🏭', '⛄', '🧲', '🔩', '🧊', '🪖', '🕶️', '🏮', '🕹️', '🐋', '🔭', '🪞', '🐕', '🪛', '🧋', '🍧', '🥶', '🚪', '🎱', '👑', '🌟', '🖍️', '🌟', '🧩', '🎀', '🔫', '🛌', '🎨', '🗼', '🤝', '🏅', '🗺️', '🎤', '🔑', '🥊', '🦸', '⏱️', '🛡️', '🐱', '🍿', '🏰', '🎪', '🕶️', '🧭', '⚗️', '☕', '🧰', '🔥', '🤠', '🥇', '🧱', '🤖', '🧸', '🖍️', '🏺', '🪞', '🎨', '🪩', '🍾', '📝', '⏲️', '🧡', '🪑', '🔭', '🐚', '🧸', '🎩', '🚂', '🎞️', '🦕', '🐱', '🛰️', '💡', '🧱', '🌍', '🌛', '🎹', '🐾', '🙃', '🎂', '🗝️', '📔', '💫', '🪐', '🛌', '😀', '⌨️', '🏺', '🛏️', '🖋️', '🪟', '🖍️', '👕', '📋', '🎪', '🦜', '🦃', '🐰', '🔮', '🏆', '🔮', '👑', '🧬', '🏅', '💗', '🍼', '📷', '🛏️', '🎙️', '🍎', '🪙', '🥅', '🤖', '👑', '📜', '🕹️', '🔀', '🎄', '🎭', '📚', '🎲', '🃏', '🛍️', '🔮', '💎', '🧩', '🖼️', '🎧', '📊', '⛰️', '🎯', '🔄', '🌍', '🏎️', '🎉', '🐾', '🏁', '🎲', '🎀', '🦾', '🦹', '🥇', '🎩', '🧙', '🕰️', '🔮', '🏺', '⛄', '⛸️', '🏰', '✨', '🧢', '📒', '🛒', '👒', '🌟', '🗺️', '💗', '😤', '🎙️', '🍿', '🌿', '📜', '💖', '✂️', '🎠', '🎊', '⚙️', '🛡️', '🌪️', '🔴', '🎙️', '🚀', '🎥', '🖼️', '🧸', '💌', '📷', '🌙', '🎂'];
 const CLUB_FREE = ['🛋️', '🪴', '🧸'];
 const WALLS = ['#81d4fa', '#ce93d8', '#a5d6a7', '#ffcc80', '#f48fb1', '#fff59d', '#90a4ae'];
 function clubSave() { return readSave('gfClubhouse') || { placed: {}, wall: 0 }; }
@@ -11906,7 +12018,7 @@ function openSearch() {
   const draw = () => {
     const q = inp.value.trim().toLowerCase();
     if (!q) { res.innerHTML = '<div style="text-align:center;opacity:.7">Start typing, like <b>robo</b>, <b>cat</b> or <b>art wall</b>!</div>'; return; }
-    const rooms = crystalRooms().concat([[FOLDER_PAGE(), '📁 Folders'], [BOOTH_PAGE(), '📸 Photo Booth'], [FILES_PAGE(), '💾 Files'], [MAKER_PAGE(), '🛠️ Game Maker'], [1, '📖 Contents'], [GUEST_PAGE(), '📝 Guest Book'], [JOURNAL_PAGE(), "📔 Secret Hunter's Journal"], [LAB_PAGE(), '🧪 Mad Science Lab'], ['STORE', '🛍️ Store']])
+    const rooms = crystalRooms().concat([[FOLDER_PAGE(), '📁 Folders'], [BOOTH_PAGE(), '📸 Photo Booth'], [FILES_PAGE(), '💾 Files'], [MAKER_PAGE(), '🛠️ Game Maker'], [1, '📖 Contents'], [GUEST_PAGE(), '📝 Guest Book'], [JOURNAL_PAGE(), "📔 Secret Hunter's Journal"], [LAB_PAGE(), '🧪 Mad Science Lab'], ['STORE', '🛍️ Store'], [STUFFY_PAGE(), '🧸 Stuffy Hospital'], [MAIL_PAGE(), '💌 Mail Room'], [SNAP_PAGE(), '📸 Friends Photo Booth'], [DREAM_PAGE(), '🌙 Dream Room'], [BDAY_PAGE(), '🎂 Birthday Room']])
       .concat(srSpecials())
       .map(([pg, label]) => { const icon = label.split(' ')[0], name = label.slice(icon.length + 1); return { pg, icon, name, sc: searchScore(q, { name, desc: 'room' }) + 40 }; }).filter(x => x.sc >= 115).sort((a, b) => b.sc - a.sc).slice(0, 4);
     const roomHits = rooms.map(x => `<div class="srHit" ${typeof x.pg === 'string' ? `data-srfile="${x.pg}" data-srname="${escHTML(x.name)}"` : `data-srpage="${x.pg}"`} style="cursor:pointer;padding:6px 10px;margin:4px 0;border-radius:12px;background:#fff3c4;color:#333;font-size:18px">${x.icon} <b>${x.name}</b> <span style="opacity:.6;font-size:14px">(a room in the book)</span></div>`).join('');
@@ -12363,7 +12475,7 @@ document.getElementById('book').addEventListener('pointerup', e => {
 function endHTML() {
   return `<div class="page end"><h2>The End!</h2><p>…or is it? 🤔</p>
     <p>Every game in this book was dreamed up by Ben &amp; his brother.</p>
-    <p>What game will you make next? 🚀 <span class="tropBtn" data-go="${MAKER_PAGE()}">🛠️ Make one!</span></p><div class="pageNum">${GAMES.length + 30}</div></div>`;
+    <p>What game will you make next? 🚀 <span class="tropBtn" data-go="${MAKER_PAGE()}">🛠️ Make one!</span></p><div class="pageNum">${GAMES.length + 35}</div></div>`;
 }
 // ---- 🐣 PET ROOM: a little Gloop-Robo pet that grows every time you play a game from the book (saved in localStorage.gfPet) ----
 const PET_STAGES = [[0, 'Egg', '🥚'], [5, 'Hatchling', '🐣'], [15, 'Baby', '👶'], [40, 'Kid', '🧒'], [80, 'Teen', '😎'], [150, 'GIANT', '🦖'], [300, 'LEGENDARY', '🌟']];
@@ -13170,6 +13282,8 @@ const BUDDY_ROOM = {
   folder: ['Folders! A place for everything! 📁'], booth: ['Photo booth! Say CHEESE! 📸'], sticker: ['Stickers! I want a shiny one! ⭐'], maker: ['The Game Maker! What will you invent today? 🛠️'],
   pet: ['Your pet! So cute! Almost as cute as me! 🐣'], records: ['The Hall of Records! Your best scores live here! 🥇'], files: ['Three save files, just like a real video game! 💾'],
   art: ['The Art Wall! Fancy museum time! 🖼️', 'Shhh... we\'re in a museum... OOOOH, pretty! 🎨'], cover: ['Welcome to the Game Factory! 📖'], contents: ['Where to next? Tap a game! 📖'],
+  stuffy: ['The Stuffy Hospital! Hugs are the best medicine! 🧸'], mail: ['Ooh, mail! I hope one is from me! 💌'], snap: ['Say CHEESE! Can I be in the photo? 📸'],
+  dream: ['Shhh... everyone is sleeping... 🌙'], bday: ['Is it somebody\'s birthday? I LOVE cake! 🎂'],
   end: ['The End?! ...or IS it? 🤔'], other: ['Ooh, a secret page! 🤫', 'This page is full of surprises! 👀'], back: ['Where ARE we?! Behind the book?! 😮'],
 };
 const BUDDY_PET_EGG = ['Your pet egg wiggled! Play games to help it hatch! 🥚'];
@@ -13204,7 +13318,7 @@ function buddyRoomKey(i) {
   if (i === 0) return 'cover'; if (i === 1) return 'contents'; if (i === PAGES.length - 1) return 'end';
   const m = { [TROPHY_PAGE()]: 'trophy', [PUZZLE_PAGE()]: 'puzzle', [JUKEBOX_PAGE()]: 'juke', [HEROES_PAGE()]: 'heroes', [CLUB_PAGE()]: 'club', [JOKE_PAGE()]: 'joke',
     [FORTUNE_PAGE()]: 'fortune', [AQUA_PAGE()]: 'aqua', [BUNDLE_PAGE()]: 'bundle', [FOLDER_PAGE()]: 'folder', [BOOTH_PAGE()]: 'booth', [STICKER_PAGE()]: 'sticker',
-    [MAKER_PAGE()]: 'maker', [PET_PAGE()]: 'pet', [RECORDS_PAGE()]: 'records', [FILES_PAGE()]: 'files', [ART_PAGE()]: 'art' };
+    [MAKER_PAGE()]: 'maker', [PET_PAGE()]: 'pet', [RECORDS_PAGE()]: 'records', [FILES_PAGE()]: 'files', [ART_PAGE()]: 'art', [STUFFY_PAGE()]: 'stuffy', [MAIL_PAGE()]: 'mail', [SNAP_PAGE()]: 'snap', [DREAM_PAGE()]: 'dream', [BDAY_PAGE()]: 'bday' };
   return m[i] || 'other';
 }
 function buddyTime(secs) { const m = Math.round(secs / 60); return secs < 60 ? Math.max(1, Math.round(secs)) + ' seconds' : m === 1 ? '1 minute' : m + ' minutes'; }
@@ -13347,7 +13461,7 @@ function buddyStart() {
   } catch (_) {}
 }
 
-let PAGES = [coverHTML, contentsHTML, ...GAMES.map((g, i) => () => gameHTML(i)), trophyHTML, puzzleHTML, jukeboxHTML, heroesHTML, clubHTML, jokeHTML, fortuneHTML, aquaHTML, bundleHTML, folderHTML, boothHTML, stickersHTML, doorHTML, labHTML, galaxyHTML, glitchHTML, makerHTML, inkHTML, pitHTML, darkHTML, journalHTML, guestHTML, petRoomHTML, recordsHTML, filesHTML, artHTML, replayHTML, endHTML];   // the trophy page is worked out fresh each time it's shown
+let PAGES = [coverHTML, contentsHTML, ...GAMES.map((g, i) => () => gameHTML(i)), trophyHTML, puzzleHTML, jukeboxHTML, heroesHTML, clubHTML, jokeHTML, fortuneHTML, aquaHTML, bundleHTML, folderHTML, boothHTML, stickersHTML, doorHTML, labHTML, galaxyHTML, glitchHTML, makerHTML, inkHTML, pitHTML, darkHTML, journalHTML, guestHTML, petRoomHTML, recordsHTML, filesHTML, artHTML, replayHTML, stuffyHTML, mailHTML, snapHTML, dreamHTML, bdayHTML, endHTML];   // the trophy page is worked out fresh each time it's shown
 
 // ---- sounds ----
 let actx = null;
@@ -13374,6 +13488,423 @@ function swish(forward = true) {                      // a classic video-game "b
 // ---- flipping ----
 const book = document.getElementById('book'), prevB = document.getElementById('prev'), nextB = document.getElementById('next');
 let cur = 0, busy = false;
+// ---- 🧸💌📸🌙🎂 five cozy rooms: Stuffy Hospital, Mail Room, Friends Photo Booth, Dream Room, Birthday Room ----
+function r5Tone(f, d = 0.3, v = 0.035, type = 'sine', at = 0) {   // a soft note: gentle fade in, never loud
+  const a = audio(); if (!a || !f) return null;
+  try {
+    const t = a.currentTime + at, o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(Math.min(v, 0.06), t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + 0.05); return o;
+  } catch (_) { return null; }
+}
+function r5Notes(arr, step, v = 0.03, type = 'triangle') { arr.forEach((f, k) => r5Tone(f, step * 1.7, v, type, k * step)); }
+function r5Say(t) { speak(t, 1.15, 0.9); }   // the gentle Joke Machine voice, a little slower
+function r5Save(k, def) { const v = readSave(k); return v && typeof v === 'object' && !Array.isArray(v) ? v : def; }
+function r5Put(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+function r5Trophy(id, name) {
+  const t = readSave('gfTrophies') || {}; if (t[id]) return;
+  bookTrophy(id); setTimeout(() => { r5Notes([784, 988, 1175], 0.13, 0.03); mfToast('🏆 New trophy: ' + name + '!'); }, 400);
+}
+function r5Refresh() {   // redraw just the inside of the room (keeps a half-typed wish)
+  const el = document.querySelector('.r5In'); if (!el) return;
+  const f = { hosp: r5HospInner, mail: r5MailInner, snap: r5SnapInner, dream: r5DreamInner, bday: r5BdayInner }[el.dataset.r5]; if (!f) return;
+  const w = el.querySelector('#r5Wish'), keep = w ? w.value : null;
+  el.innerHTML = f();
+  const w2 = el.querySelector('#r5Wish'); if (w2 && keep) w2.value = keep;
+}
+function r5Floaty(el, list, n = 0) {
+  const k = n || list.length;
+  for (let j = 0; j < k; j++) setTimeout(() => { if (!el.isConnected) return; const s = document.createElement('span'); s.className = 'r5Float'; s.textContent = list[j % list.length];
+    s.style.left = (10 + Math.random() * 70) + '%'; s.style.top = (30 + Math.random() * 40) + '%'; el.appendChild(s); setTimeout(() => s.remove(), 2300); }, j * 160);
+}
+const r5Page = (cls, title, key, inner, n) => `<div class="page r5Room ${cls}"><h2>${title}</h2><div class="r5In" data-r5="${key}">${inner}</div><div class="pageNum">${n}</div></div>`;
+// the friends: 'robo' etc. use the book's own character drawings (M5_MASK in face mode), the rest are emoji
+const R5_WHO = { robo: ['Robo', 'robo'], sammy: ['Sammy', 'sammy'], sparks: ['Sparks', 'sparks'], dusty: ['Dusty', 'dusty'], pink: ['Pink Robo', 'pink'], gloop: ['King Gloop', 'gloop'],
+  babygloop: ['Baby Gloop', 'babygloop'], rocky: ['Rocky', 'rocky'], mimo: ['Mimo', 'mimo'], charlie: ['Charlie', 'charlie'], august: ['August', 'august'], glitch: ['Glitch Robo', 'robo2'],
+  nega: ['Nega-Robo', 'nega'], mirror: ['Mirror Robo', '🪞'], willy: ['Willy', '🦋'], sprocket: ['Captain Sprocket', '🔩'], knight: ['Morph Knight', '🛡️'], minimax: ['Mini Max', '🤏'],
+  kraken: ['Kraken King', '🐙'], pip: ['Pip', '🐱'], kitkat: ['Kit Kat', 'plush'] };
+const r5FC = {};
+function r5FaceSvg(m) {
+  if (r5FC[m]) return r5FC[m];
+  let s = '🙂';
+  try { M5.begin(); const L = GC_LOOK[m]; M5.face(GC_EYES[m] || (L && GC_EYES[L[0]]) || 'pupil'); s = x6Svg(800, 800, M5_MASK[m][1](), 'r5F', M5.defs()); } catch (_) {}
+  return (r5FC[m] = s);
+}
+function r5Art(k) { const a = (R5_WHO[k] || ['', k])[1]; return a === 'plush' ? r5Plush('cat', true) : M5_MASK[a] ? r5FaceSvg(a) : a; }
+function r5Pic(k, cls = '') { return `<span class="r5Pic ${cls}">${r5Art(k)}</span>`; }
+// 🧸 an ORIGINAL plush toy drawing (200 × 200): stitches, button eyes. kind: cat (Kit Kat: orange with darker stripes), bear, bunny, dragon, robo
+const R5_PLUSH = { cat: ['#ffa94d', '#c2410c', '#ffedd5', '#fecaca'], bear: ['#c69c6d', '#7a5534', '#f1dcc0', '#e8b9a0'], bunny: ['#f6f1f8', '#9e86a8', '#ffffff', '#f8bbd0'],
+  dragon: ['#8bd8a6', '#2f7d4f', '#e6fbe9', '#c39bd3'], robo: ['#b3d4f5', '#3f6fa8', '#e3f2fd', '#ff8a80'] };
+function r5Plush(kind, happy, x = {}) {
+  const [F, D, L, I] = R5_PLUSH[kind] || R5_PLUSH.cat, st = `stroke="${D}" stroke-width="3"`, dash = `fill="none" stroke="${D}" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"`;
+  let s = '';
+  if (kind === 'cat') s += `<path d="M146 160 Q186 150 178 116 Q174 100 186 92" fill="none" stroke="${D}" stroke-width="17" stroke-linecap="round"/><path d="M146 160 Q186 150 178 116 Q174 100 186 92" fill="none" stroke="${F}" stroke-width="11" stroke-linecap="round"/>
+    <path d="M172 136 l11 3 M170 118 l11 -1" stroke="${D}" stroke-width="4" stroke-linecap="round"/>`;
+  if (kind === 'dragon') s += `<path d="M58 128 Q14 104 22 150 Q38 140 56 150 Z M142 128 Q186 104 178 150 Q162 140 144 150 Z" fill="${I}" ${st}/><path d="M146 168 Q184 172 186 146 L176 154" fill="none" stroke="${D}" stroke-width="13" stroke-linecap="round"/><path d="M146 168 Q184 172 186 146" fill="none" stroke="${F}" stroke-width="8" stroke-linecap="round"/>`;
+  s += `<ellipse cx="100" cy="152" rx="52" ry="40" fill="${F}" ${st}/><ellipse cx="100" cy="160" rx="29" ry="24" fill="${L}"/><ellipse cx="100" cy="160" rx="25" ry="20" ${dash}/>`;
+  if (kind === 'cat') s += `<path d="M54 140 Q62 146 58 156 M146 140 Q138 146 142 156 M60 124 Q68 128 66 136 M140 124 Q132 128 134 136" stroke="${D}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  s += [[62, 146], [138, 146]].map(([cx, cy]) => `<ellipse cx="${cx}" cy="${cy}" rx="14" ry="12" fill="${F}" ${st}/>`).join('') + [[74, 186], [126, 186]].map(([cx, cy]) => `<ellipse cx="${cx}" cy="${cy}" rx="18" ry="10" fill="${F}" ${st}/><ellipse cx="${cx}" cy="${cy + 1}" rx="9" ry="5" fill="${L}"/>`).join('');
+  if (kind === 'cat') s += `<path d="M54 66 L58 20 L94 44 Z M146 66 L142 20 L106 44 Z" fill="${F}" ${st} stroke-linejoin="round"/><path d="M62 54 L64 32 L82 45 Z M138 54 L136 32 L118 45 Z" fill="${I}"/>`;
+  if (kind === 'bear') s += `<circle cx="58" cy="46" r="19" fill="${F}" ${st}/><circle cx="142" cy="46" r="19" fill="${F}" ${st}/><circle cx="58" cy="46" r="9" fill="${I}"/><circle cx="142" cy="46" r="9" fill="${I}"/>`;
+  if (kind === 'bunny') s += `<ellipse cx="76" cy="26" rx="14" ry="34" fill="${F}" ${st} transform="rotate(-10 76 26)"/><ellipse cx="124" cy="26" rx="14" ry="34" fill="${F}" ${st} transform="rotate(10 124 26)"/><ellipse cx="76" cy="28" rx="6" ry="24" fill="${I}" transform="rotate(-10 76 28)"/><ellipse cx="124" cy="28" rx="6" ry="24" fill="${I}" transform="rotate(10 124 28)"/>`;
+  if (kind === 'dragon') s += `<path d="M68 46 L60 20 L84 38 Z M132 46 L140 20 L116 38 Z" fill="#fff3c4" ${st} stroke-linejoin="round"/><path d="M86 36 L92 20 L100 34 L108 20 L114 36" fill="${I}" ${st} stroke-linejoin="round"/>`;
+  if (kind === 'robo') s += `<line x1="100" y1="38" x2="100" y2="16" stroke="${D}" stroke-width="4"/><circle cx="100" cy="14" r="9" fill="${I}" ${st}/>`;
+  s += kind === 'robo' ? `<rect x="48" y="38" width="104" height="92" rx="30" fill="${F}" ${st}/><rect x="62" y="60" width="76" height="42" rx="16" fill="${L}"/><path d="M58 50 Q100 40 142 50" ${dash}/>`
+    : `<circle cx="100" cy="86" r="50" fill="${F}" ${st}/>`;
+  if (kind === 'cat') s += `<path d="M88 40 L92 56 M100 37 L100 55 M112 40 L108 56 M52 82 L66 85 M53 95 L66 94 M148 82 L134 85 M147 95 L134 94" stroke="${D}" stroke-width="5" stroke-linecap="round"/>`;
+  if (kind !== 'robo') s += `<ellipse cx="100" cy="106" rx="23" ry="16" fill="${L}"/>` + (kind !== 'cat' ? `<path d="M62 58 Q100 42 138 58" ${dash}/>` : `<path d="M100 120 L100 136" ${dash}/>`);
+  s += [80, 120].map(cx => `<circle cx="${cx}" cy="84" r="10" fill="#3e2723"/><circle cx="${cx}" cy="84" r="7" fill="none" stroke="#6d4c41" stroke-width="1.5"/>` +
+    [[-2.5, -2.5], [2.5, -2.5], [-2.5, 2.5], [2.5, 2.5]].map(([dx, dy]) => `<circle cx="${cx + dx}" cy="${84 + dy}" r="1.3" fill="#bcaaa4"/>`).join('')).join('');
+  if (kind === 'cat') s += `<path d="M94 99 L106 99 L100 106 Z" fill="#f06292"/><path d="M78 104 L58 100 M78 109 L58 112 M122 104 L142 100 M122 109 L142 112" stroke="${D}" stroke-width="1.6" stroke-dasharray="3 3"/>`;
+  else if (kind === 'bear') s += `<ellipse cx="100" cy="100" rx="8" ry="6" fill="#4e342e"/>`;
+  else if (kind === 'bunny') s += `<ellipse cx="100" cy="100" rx="5" ry="4" fill="#f06292"/>`;
+  else if (kind === 'dragon') s += `<circle cx="94" cy="101" r="2.5" fill="${D}"/><circle cx="106" cy="101" r="2.5" fill="${D}"/>`;
+  s += happy ? `<path d="M86 110 Q100 124 114 110" fill="none" stroke="#5d4037" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="66" cy="104" rx="9" ry="5" fill="#ff7aa2" opacity=".55"/><ellipse cx="134" cy="104" rx="9" ry="5" fill="#ff7aa2" opacity=".55"/>`
+    : `<path d="M89 118 Q100 109 111 118" fill="none" stroke="#5d4037" stroke-width="3.5" stroke-linecap="round"/><path d="M76 98 Q72 106 76 110 Q80 106 76 98 Z" fill="#81d4fa"/><path d="M70 72 L88 68 M130 72 L112 68" stroke="#5d4037" stroke-width="2.5" stroke-linecap="round"/>`;
+  if (x.band) s += `<g transform="rotate(-25 128 58)"><rect x="108" y="50" width="42" height="15" rx="7" fill="#ffe0b2" stroke="#d7a86e" stroke-width="2"/><rect x="123" y="52" width="12" height="11" fill="#ffccbc"/></g>`;
+  if (x.blank) s += `<path d="M34 156 Q100 136 166 156 L162 198 L38 198 Z" fill="#90caf9" stroke="#1e88e5" stroke-width="3"/><path d="M44 168 L156 168 M42 182 L158 182" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/>`;
+  return `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="r5F">${s}</svg>`;
+}
+// 🧸 Stuffy Hospital (saved in localStorage.gfStuffyHospital: which stuffies were cheered up)
+const R5_PATS = [['kitkat', 'cat', 'Kit Kat'], ['teddy', 'bear', 'Teddy'], ['bunny', 'bunny', 'Bun-Bun'], ['dragon', 'dragon', 'Puff the Dragon'], ['plushrobo', 'robo', 'Plush Robo']];
+const R5_TOOLS = [['band', '🩹', 'Bandage', 'A bandage! All better!', [660, 880]], ['thermo', '🌡️', 'Thermometer', 'Temperature: just right for hugs!', [784, 988]],
+  ['steth', '🩺', 'Stethoscope', 'Heartbeat: full of love! Ba-dum, ba-dum!', [330, 0, 330]], ['blank', '🛏️', 'Blanket', 'A cozy blanket! So snuggly and warm!', [523, 659, 784]],
+  ['cocoa', '☕', 'Warm cocoa', 'Mmm, warm cocoa! Just right!', [587, 740]], ['lull', '🎵', 'Lullaby', 'A soft little lullaby...', null], ['hug', '🤗', 'BIG HUG', 'A BIG HUG! The best medicine!', [523, 659, 784, 1046]]];
+let r5H = { p: 0, joy: 0, used: {} };
+function stuffyHTML() { return r5Page('r5Hosp', '🧸 Stuffy Hospital', 'hosp', r5HospInner(), GAMES.length + 30); }
+function r5HospInner() {
+  const P = R5_PATS[r5H.p], ch = r5Save('gfStuffyHospital', {}).cheered || {}, happy = r5H.joy >= 100;
+  return `<div class="r5Row r5Pats">${R5_PATS.map((x, i) => `<span class="r5B ${i === r5H.p ? 'on' : ''}" data-r5pat="${i}">${ch[x[0]] ? '💖 ' : ''}${x[2]}</span>`).join('')}</div>
+    <div class="r5Bed" id="r5Bed">${r5Plush(P[1], happy, r5H.used)}</div>
+    <div class="r5Meter"><i style="width:${Math.min(100, r5H.joy)}%"></i><b>${happy ? '😊 All better!' : '😢 needs cheering up'}</b></div>
+    <div class="r5Say" id="r5HSay">${happy ? '' : `Tap a care tool to help ${P[2]}!`}</div>
+    <div class="r5Row r5Tools">${R5_TOOLS.map(t => `<span class="r5B${t[0] === 'hug' ? ' r5Big' : ''}" data-r5tool="${t[0]}">${t[1]} ${t[2]}</span>`).join('')}</div>
+    ${happy ? `<div class="r5Card">💌 Get Well Card 💌<br>${P[2]} feels better!<br>Thank you, Dr. ${PNH()}! 💖<div class="r5Row"><span class="r5B" data-r5again="1">🧸 Help another stuffy</span></div></div>` : ''}`;
+}
+function r5Tool(id) {
+  if (r5H.joy >= 100) return;
+  const T = R5_TOOLS.find(t => t[0] === id); if (!T) return;
+  const first = !r5H.used[id]; r5H.used[id] = 1;
+  r5H.joy = Math.min(100, r5H.joy + (id === 'hug' ? 25 : first ? 15 : 8));
+  if (T[4]) r5Notes(T[4], 0.14, 0.03);
+  if (id === 'lull') r5Notes([392, 330, 392, 330, 294, 330, 262], 0.34, 0.025, 'sine');
+  r5Refresh();
+  const say = document.getElementById('r5HSay'); if (say && r5H.joy < 100) say.textContent = T[3];
+  const bed = document.getElementById('r5Bed');
+  if (bed) { bed.classList.add('wig'); r5Floaty(bed, id === 'lull' ? ['🎵', '🎶', '🎵', '🎶'] : id === 'hug' ? ['💖', '🤗', '💕'] : id === 'steth' ? ['💓', '💗'] : [T[1], '✨']); }
+  if (r5H.joy >= 100) r5Cheered();
+}
+function r5Cheered() {
+  const P = R5_PATS[r5H.p], sv = r5Save('gfStuffyHospital', {}); sv.cheered = sv.cheered || {}; sv.cheered[P[0]] = 1; sv.count = (sv.count || 0) + 1; r5Put('gfStuffyHospital', sv);
+  const bed = document.getElementById('r5Bed'); if (bed) r5Floaty(bed, ['💖', '💕', '💗', '💞'], 12);
+  setTimeout(() => r5Notes([523, 659, 784, 1046], 0.18, 0.03), 300);
+  r5Say(`${P[2]} feels better! Thank you, Doctor ${PN()}!`);
+  r5Trophy('stuffyCheer', '🧸 Stuffy Doctor');
+}
+// 💌 Mail Room (localStorage.gfMailRoom = { got: letters unlocked, day, read: {n: 1} }): 3 letters at first, then one new letter a day
+const R5_MAIL = [
+  ['robo', 'Dear {NAME}, thank you for inventing me! Every time I jump, I think: wow, {NAME} gave me jet boots! You are the best inventor in the whole world.'],
+  ['sammy', 'Dear {NAME}, meow! I have a very important question. Can I please have more fish? Just a few. Okay, a LOT. Purr purr, thank you!'],
+  ['willy', 'Dear {NAME}, I am sending you a giant butterfly hug! It is a very big hug, because I am a very big butterfly. Squeeeeze!'],
+  ['sprocket', 'Captain Sprocket reporting! Today I saw a butterfly and I almost ran away. But guess what? It was NICE! It said hello. I said hello back. I am very brave now!'],
+  ['knight', 'Greetings, {NAME}! I have watched you morph, jump and win. You are a TRUE Morph Master! I bow to you. (I almost fell over. Armor is heavy.)'],
+  ['dusty', 'Dear {NAME}, I cleaned the WHOLE Game Factory just for you! I dusted every page, every button and every trophy. It is so sparkly now! Swish swish!'],
+  ['gloop', 'Dear {NAME}, I am sorry I was so grumpy. Being bopped on the head made me cranky. But I am a nicer blob now. Want to share some goo pudding?'],
+  ['minimax', 'psst... {NAME}... it is me, Mini Max... I am whispering because I am tiny... here is my secret: you are the BIGGEST hero I know. shhh!'],
+  ['kraken', 'HONK! HONK HONK! (That means: thank you for visiting the deep sea, {NAME}! Kraken Kid says HONK too!)'],
+  ['sparks', 'Woof woof, {NAME}! I wagged my tail so hard today that I spun around three times! That is how happy I am that you are my friend!'],
+  ['pink', 'Hi {NAME}! I drew you a rainbow with 100 colors. Okay, 7 colors. But they are very pretty ones! You make every day brighter!'],
+  ['kitkat', 'Dear Dr. {NAME}, thank you for taking care of me at the Stuffy Hospital. You give the best hugs in the whole world!'],
+  ['rocky', 'Mrrp! I found a stick in the yard that looks just like a rocket. I am saving it for you, {NAME}!'],
+  ['mimo', 'Dear {NAME}, Rocky and I built a blanket fort. It was so cozy! Next time, you are invited!'],
+  ['glitch', 'H-h-hello {NAME}! I tried to copy you, but nobody can copy you. You are one of a kind! Beep boop.'],
+  ['nega', 'Fine. FINE. I will say it. You are pretty cool, {NAME}. Do not tell Robo I said that.'],
+  ['mirror', 'Olleh {NAME}! That is hello, backwards! I am Mirror Robo and I think you are AWESOME. Emosewa!'],
+  ['pip', 'Dear {NAME}, I am a tiny kitten, but I have a BIG thank you. Thank you for being so kind. Mew!'],
+  ['robo', 'Dear {NAME}, I practiced my hover today. I hovered for ten whole seconds! Then I landed in a big pile of leaves. It was fun!'],
+  ['sammy', 'Dear {NAME}, I took a nap in a sunny spot. Then a second nap. Then a third nap. It was a busy day. I hope your day was cozy too. Purr.'],
+  ['dusty', 'Dear {NAME}, guess what? I found a lost puzzle piece under the Trophy Room rug! I put it back where it belongs. Everything is tidy and happy!'],
+  ['sprocket', 'Captain Sprocket here! The Bolties had a dance party. I wore my bottle-cap crown. Everyone did the Wobble Bolt! You would love it, {NAME}!'],
+  ['willy', 'Dear {NAME}, I flew over the secret garden in the sky today. The flowers said to tell you hello! Flutter flutter!'],
+  ['sparks', 'Dear {NAME}, I learned a new trick! I can roll over! Well, halfway over. I am still practicing. Woof!'],
+  ['gloop', 'Dear {NAME}, I made a crown out of jelly. It wobbles a lot. Baby Gloop says it is the best crown ever. I agree! GLOOP!'],
+  ['kraken', 'HONK! I found a shiny shell and I am keeping it for you. It sounds like the ocean, and also a little bit like HONK.'],
+  ['pink', 'Dear {NAME}, I made up a song. It goes: la la la, {NAME} is the best, la la la! It is a short song, but a good one!'],
+  ['minimax', 'psst... {NAME}... I shrank a cookie so it could fit in this letter... oh no, I think I ate it... sorry! next time!'],
+  ['knight', 'Dear {NAME}, I am teaching the Bolties how to be brave. Lesson one: when you feel scared, take a big breath. Lesson two: snacks.'],
+  ['robo', 'Dear {NAME}, did you know you can make a whole world just by imagining it? You do it all the time! Keep inventing!'],
+  ['sammy', 'Dear {NAME}, I counted all the fish in the Aquarium. Then I counted them again, just to be sure. So many fish! So pretty! Purr.'],
+  ['dusty', 'Dear {NAME}, if you ever feel a little sad, that is okay. Everybody does sometimes. I will be right here with my pink duster, ready to tickle you! Swish!'],
+  ['sparks', 'Dear {NAME}, Charlie and August say hi from the big window! We are all thinking happy thoughts about you. Woof woof!'],
+];
+let r5MailView = -1;
+function mailHTML() { return r5Page('r5Mail', '💌 Mail Room', 'mail', r5MailInner(), GAMES.length + 31); }
+function r5Today() { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+function r5MailSave() { const s = r5Save('gfMailRoom', null); if (!s || typeof s.got !== 'number') return null; if (!s.read || typeof s.read !== 'object') s.read = {}; return s; }
+function r5MailVisit() {
+  let s = r5MailSave(); const t = r5Today();
+  if (!s) s = { got: 3, day: t, read: {} }; else if (s.day !== t) { s.got = Math.min(R5_MAIL.length, s.got + 1); s.day = t; }
+  r5Put('gfMailRoom', s);
+}
+function r5Mailbox(flag) {
+  return `<svg viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg"><rect x="66" y="92" width="16" height="78" fill="#8d6e63" stroke="#5d4037" stroke-width="3"/>
+    <path d="M18 96 L18 52 Q18 22 52 22 L98 22 Q132 22 132 52 L132 96 Z" fill="#42a5f5" stroke="#0d47a1" stroke-width="4"/><path d="M18 52 Q18 22 48 22 Q78 22 78 52 L78 96" fill="#64b5f6" stroke="#0d47a1" stroke-width="3"/>
+    ${flag ? '<rect x="30" y="64" width="38" height="24" rx="3" fill="#fff" stroke="#bbb" stroke-width="2" transform="rotate(-8 49 76)"/><path d="M45 73 Q41 68 45 66 Q49 66 49 70 Q49 66 53 66 Q57 68 53 73 L49 78 Z" fill="#ff4081"/>' : ''}
+    ${flag ? '<rect x="134" y="24" width="6" height="70" fill="#c62828"/><rect x="140" y="24" width="26" height="17" rx="2" fill="#ff5252"/>' : '<rect x="134" y="86" width="30" height="6" fill="#c62828"/><rect x="158" y="86" width="8" height="20" rx="2" fill="#ff5252"/>'}</svg>`;
+}
+function r5MailInner() {
+  const s = r5MailSave() || { got: 3, read: {} }, got = Math.min(s.got, R5_MAIL.length), rd = s.read, nRead = Object.keys(rd).length;
+  if (r5MailView >= 0 && r5MailView < got) {
+    const [w, txt] = R5_MAIL[r5MailView];
+    return `<div class="r5Letter">${nmT(txt, true)}<div class="r5Sign">Your friend, ${R5_WHO[w][0]} ${r5Pic(w)}</div></div>
+      <div class="r5Row" style="margin-top:8px"><span class="r5B" data-r5mail="back">◀ All letters</span><span class="r5B r5Big" data-r5mail="say">🔊 Read it to me</span></div>`;
+  }
+  let unread = false; const env = [];
+  for (let i = got - 1; i >= 0; i--) { if (!rd[i]) unread = true; env.push(`<span class="${rd[i] ? '' : 'unread'}" data-r5letter="${i}">${r5Pic(R5_MAIL[i][0])}<b>${R5_WHO[R5_MAIL[i][0]][0]}</b></span>`); }
+  return `<div class="r5MailWrap"><div class="r5Box${unread ? ' new' : ''}" data-r5mail="box">${r5Mailbox(unread)}<div>${unread ? '📬 New mail!' : '📭 All read!'}</div>
+    <div style="font-size:13px;opacity:.85">${got < R5_MAIL.length ? 'A new letter comes every day!' : 'You got every letter! 💖'}</div><div style="font-size:13px">📖 Letters read: ${nRead}</div></div>
+    <div class="r5Env">${env.join('')}</div></div>`;
+}
+function r5Open(i) {
+  const s = r5MailSave() || { got: 3, day: r5Today(), read: {} }; if (i < 0 || i >= Math.min(s.got, R5_MAIL.length)) return;
+  r5MailView = i; s.read[i] = 1; r5Put('gfMailRoom', s); r5Notes([659, 880, 1046], 0.1, 0.025); r5Refresh();
+  if (Object.keys(s.read).length >= 5) r5Trophy('mailRead5', '💌 Pen Pal');
+}
+function r5MailBtn(k) {
+  if (k === 'back') { r5MailView = -1; r5Tone(520, 0.15, 0.03); voiceStop(); r5Refresh(); return; }
+  if (k === 'say' && r5MailView >= 0) { const [w, txt] = R5_MAIL[r5MailView]; r5Say(nmT(txt) + ' Your friend, ' + R5_WHO[w][0] + '.'); return; }
+  if (k === 'box') { const s = r5MailSave() || { got: 3, read: {} }; let n = -1; for (let i = Math.min(s.got, R5_MAIL.length) - 1; i >= 0; i--) if (!s.read[i]) { n = i; break; } r5Open(n >= 0 ? n : Math.min(s.got, R5_MAIL.length) - 1); }
+}
+// 📸 Friends Photo Booth: up to 4 friends + silly props + a place, then a 4-picture photo strip made with canvas (NO camera). Last 6 strips = tiny thumbnails in localStorage.gfPhotoBooth
+const R5_SNAP_WHO = ['robo', 'sammy', 'sparks', 'dusty', 'pink', 'willy', 'sprocket', 'kraken', 'minimax', 'gloop', 'knight', 'rocky', 'mimo', 'pip', 'kitkat', 'nega', 'mirror', 'glitch'];
+const R5_PROPS = [['hat', '🎩'], ['glasses', '🕶️'], ['stache', ''], ['crown', '👑'], ['horn', '🎉'], ['none', '❌']];
+const R5_STACHE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 22"><path d="M25 8 Q14 -2 4 8 Q1 16 9 14 Q17 11 25 12 Q33 11 41 14 Q49 16 46 8 Q36 -2 25 8 Z" fill="#3e2723"/></svg>';
+const R5_SBG = [['🚀 Space', 'linear-gradient(#0d0b33,#3949ab)', ['🪐', '⭐', '🌙', '✨'], ['#0d0b33', '#3949ab']], ['🏖️ Beach', 'linear-gradient(#81d4fa 55%,#ffe082 55%)', ['☀️', '🌴', '🐚', '🌊'], ['#81d4fa', '#ffe082']],
+  ['🏭 Game Factory', 'repeating-linear-gradient(45deg,#ffcc80 0 12px,#ffe0b2 12px 24px)', ['⚙️', '🎮', '📖', '⭐'], ['#ffcc80', '#ffe0b2']], ['🎂 Birthday', 'linear-gradient(#f8bbd0,#e1bee7)', ['🎈', '🎂', '🎁', '🎊'], ['#f8bbd0', '#e1bee7']]];
+let r5S = { who: ['robo', 'sammy'], props: {}, bg: 0, brush: 'hat', strip: null, busy: false };
+function snapHTML() { return r5Page('r5Snap', '📸 Friends Photo Booth', 'snap', r5SnapInner(), GAMES.length + 32); }
+function r5PropHTML(p) { if (!p || p === 'none') return ''; if (p === 'stache') return R5_STACHE_SVG.replace('<svg ', '<svg class="r5Prop stache" '); const x = R5_PROPS.find(q => q[0] === p); return x ? `<span class="r5Prop ${p}">${x[1]}</span>` : ''; }
+function r5Thumbs() { const t = r5Save('gfPhotoBooth', {}).thumbs; return (Array.isArray(t) ? t : []).filter(u => typeof u === 'string' && /^data:image\/(png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(u)).slice(0, 6); }
+function r5SnapInner() {
+  const B = R5_SBG[r5S.bg];
+  return `<div class="r5Scene" style="background:${B[1]}">${B[2].map((d, k) => `<span class="deco" style="left:${[4, 86, 10, 80][k]}%;top:${[6, 8, 56, 60][k]}%">${d}</span>`).join('')}
+    ${r5S.who.length ? r5S.who.map(k => `<div class="r5Pal" data-r5pal="${k}">${r5Pic(k)}${r5PropHTML(r5S.props[k])}</div>`).join('') : '<div style="align-self:center;font-size:20px;font-weight:bold;color:#fff;text-shadow:1px 1px 0 #000">Pick up to 4 friends! 👇</div>'}</div>
+    <div class="r5Row r5Picks">${R5_SNAP_WHO.map(k => `<span class="r5B ${r5S.who.includes(k) ? 'on' : ''}" data-r5who="${k}" title="${R5_WHO[k][0]}">${r5Pic(k)}</span>`).join('')}</div>
+    <div class="r5Row"><b style="align-self:center">Props:</b>${R5_PROPS.map(p => `<span class="r5B ${r5S.brush === p[0] ? 'on' : ''}" data-r5brush="${p[0]}">${p[0] === 'stache' ? R5_STACHE_SVG.replace('<svg ', '<svg style="width:30px;height:14px" ') : p[1]}</span>`).join('')}<b style="align-self:center;font-size:13px">then tap a friend!</b></div>
+    <div class="r5Row">${R5_SBG.map((b, i) => `<span class="r5B ${r5S.bg === i ? 'on' : ''}" data-r5bg="${i}" style="font-size:14px">${b[0]}</span>`).join('')}<span class="r5B r5Big" data-r5snap="1">📸 Snap!</span></div>
+    <div class="r5Thumbs">${r5Thumbs().map(u => `<img src="${u}" alt="photo">`).join('')}</div>
+    ${r5S.strip ? `<div class="r5Print"><img src="${r5S.strip}" alt="photo strip"><div class="r5Col"><b style="color:#fff;font-size:20px">Click! 📸</b><span class="r5B r5Big" data-r5save="1">💾 Save picture</span><span class="r5B" data-r5close="1">✖ Close</span></div></div>` : ''}`;
+}
+function r5Pick(k) {
+  const i = r5S.who.indexOf(k);
+  if (i >= 0) r5S.who.splice(i, 1); else { r5S.who.push(k); if (r5S.who.length > 4) r5S.who.shift(); }
+  r5Tone(i >= 0 ? 520 : 880, 0.14, 0.03); r5Refresh();
+}
+function r5Img(svg) { return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }); }
+async function r5MakeStrip() {
+  const W = 320, FH = 210, H = 12 + 4 * (FH + 12) + 40, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'), B = R5_SBG[r5S.bg], who = r5S.who.slice();
+  c.fillStyle = '#fff'; c.fillRect(0, 0, W, H);
+  const ims = await Promise.all(who.map(k => { const a = (R5_WHO[k] || [])[1]; return a === 'plush' ? r5Img(r5Plush('cat', true)) : M5_MASK[a] ? r5Img(r5FaceSvg(a)) : Promise.resolve(null); }));
+  const stache = await r5Img(R5_STACHE_SVG);
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  for (let f = 0; f < 4; f++) {
+    const x0 = 10, y0 = 12 + f * (FH + 12), fw = W - 20;
+    c.save(); c.beginPath(); c.rect(x0, y0, fw, FH); c.clip();
+    if (r5S.bg === 1) { c.fillStyle = B[3][0]; c.fillRect(x0, y0, fw, FH * 0.55); c.fillStyle = B[3][1]; c.fillRect(x0, y0 + FH * 0.55, fw, FH * 0.45); }
+    else if (r5S.bg === 2) { c.fillStyle = B[3][1]; c.fillRect(x0, y0, fw, FH); c.strokeStyle = B[3][0]; c.lineWidth = 12; for (let k = -FH; k < fw + FH; k += 34) { c.beginPath(); c.moveTo(x0 + k, y0); c.lineTo(x0 + k + FH, y0 + FH); c.stroke(); } }
+    else { const g = c.createLinearGradient(0, y0, 0, y0 + FH); g.addColorStop(0, B[3][0]); g.addColorStop(1, B[3][1]); c.fillStyle = g; c.fillRect(x0, y0, fw, FH); }
+    c.font = '26px sans-serif'; B[2].forEach((d, k) => c.fillText(d, x0 + fw * [0.07, 0.93, 0.25, 0.75][k], y0 + FH * [0.13, 0.13, 0.92, 0.92][k]));
+    const n = Math.max(1, who.length), sz = Math.min(128, (fw - 16) / n);
+    who.forEach((k, i) => {
+      const cx = x0 + fw * (i + 0.5) / n, cy = y0 + FH * 0.56 + [0, -10, 6, -4][(f + i) % 4], s = f === 3 ? sz * 1.08 : sz, rot = (f % 2 ? 1 : -1) * (i % 2 ? 0.08 : -0.06) * (f === 3 ? 2 : 1);
+      c.save(); c.translate(cx, cy); c.rotate(rot);
+      if (ims[i]) c.drawImage(ims[i], -s / 2, -s / 2, s, s); else { c.font = Math.round(s * 0.78) + 'px sans-serif'; c.fillText(R5_WHO[k][1], 0, 4); }
+      const p = r5S.props[k];
+      if (p === 'hat' || p === 'crown') { c.font = Math.round(s * 0.46) + 'px sans-serif'; c.fillText(p === 'hat' ? '🎩' : '👑', 0, -s * 0.5); }
+      if (p === 'glasses') { c.font = Math.round(s * 0.6) + 'px sans-serif'; c.fillText('🕶️', 0, -s * 0.04); }
+      if (p === 'horn') { c.font = Math.round(s * 0.4) + 'px sans-serif'; c.fillText('🎉', s * 0.32, s * 0.26); }
+      if (p === 'stache' && stache) c.drawImage(stache, -s * 0.27, s * 0.12, s * 0.54, s * 0.24);
+      c.restore();
+    });
+    c.restore(); c.strokeStyle = '#e0e0e0'; c.lineWidth = 2; c.strokeRect(x0, y0, fw, FH);
+  }
+  c.fillStyle = '#ad1457'; c.font = 'bold 19px "Comic Sans MS", "Chalkboard SE", sans-serif'; c.fillText('⭐ Game Factory Photo Booth ⭐', W / 2, H - 22);
+  return cv;
+}
+async function r5Snap() {
+  if (r5S.busy) return;
+  if (!r5S.who.length) { r5Tone(330, 0.2, 0.03); return; }
+  r5S.busy = true;
+  r5Tone(1400, 0.06, 0.025, 'triangle'); r5Tone(900, 0.08, 0.025, 'triangle', 0.07);   // click!
+  const fl = document.createElement('div'); fl.className = 'r5Flash'; document.body.appendChild(fl); setTimeout(() => fl.remove(), 700);   // a soft flash (not a strobe)
+  try {
+    const cv = await r5MakeStrip(); r5S.strip = cv.toDataURL('image/png');
+    const t = document.createElement('canvas'), tw = 40, th = Math.round(cv.height * tw / cv.width); t.width = tw; t.height = th; t.getContext('2d').drawImage(cv, 0, 0, tw, th);
+    const sv = r5Save('gfPhotoBooth', {}), list = r5Thumbs(); list.unshift(t.toDataURL('image/jpeg', 0.6)); sv.thumbs = list.slice(0, 6); sv.snaps = (+sv.snaps || 0) + 1; r5Put('gfPhotoBooth', sv);
+  } catch (_) { r5S.strip = null; }
+  r5S.busy = false; r5Refresh();
+}
+function r5SavePic() {
+  if (!r5S.strip) return;
+  try { const a = document.createElement('a'); a.href = r5S.strip; a.download = 'game-factory-photo.png'; document.body.appendChild(a); a.click(); a.remove(); } catch (_) {}
+  r5Notes([784, 1046], 0.12, 0.03); r5Trophy('photoSaved', '📸 Say Cheese');
+}
+// 🌙 Dream Room: tap a sleepy friend to peek at a dream (3 each, only happy ones). Peeks counted in localStorage.gfDreamRoom
+const R5_SLEEP = ['robo', 'sammy', 'sparks', 'dusty', 'sprocket', 'willy', 'gloop', 'knight', 'rocky', 'pip'];
+const R5_BLK = ['#5c6bc0', '#8d6e63', '#ab47bc', '#26a69a', '#ef6c00', '#ec407a', '#7e57c2', '#546e7a', '#43a047', '#29b6f6'];
+const R5_DREAMS = {   // [caption, [[emoji or @friend, animation, left %, top %], ...]]
+  robo: [['Robo jumps all the way up to the stars! Boing!', [['@robo', 'hop', 44, 34], ['⭐', 'float', 14, 14], ['🌟', 'float', 76, 10], ['✨', 'spin', 62, 34]]],
+    ['Robo has a picnic on the Moon. Moon cheese for everyone!', [['🌙', 'float', 18, 8], ['@robo', 'float', 44, 26], ['🧀', 'spin', 70, 30], ['🧺', 'float', 26, 44]]],
+    ['Robo and Dusty build a giant pillow castle.', [['🏰', 'float', 44, 6], ['@robo', 'hop', 20, 34], ['@dusty', 'hop', 70, 34], ['☁️', 'drift', 44, 40]]]],
+  sammy: [['Sammy dreams the Moon is shaped like a big fish!', [['🐟', 'float', 58, 8], ['@sammy', 'float', 22, 30], ['✨', 'spin', 80, 30], ['⭐', 'float', 40, 4]]],
+    ['Sammy naps in a sunny window. Then naps some more. Purr!', [['☀️', 'spin', 72, 8], ['@sammy', 'float', 40, 28], ['💤', 'float', 62, 26]]],
+    ['Fish fall like snowflakes, and Sammy catches every one!', [['🐟', 'fall', 20, 10], ['🐠', 'fall', 50, 0], ['🐟', 'fall', 76, 14], ['@sammy', 'hop', 44, 40]]]],
+  sparks: [['Sparks plays fetch with a comet. Good boy!', [['☄️', 'drift', 46, 6], ['@sparks', 'hop', 40, 36], ['⭐', 'float', 80, 20]]],
+    ['Sparks, Charlie and August have a pillow fight in the big window!', [['@sparks', 'hop', 14, 32], ['@charlie', 'hop', 44, 32], ['@august', 'hop', 72, 32], ['🪶', 'fall', 40, 0]]],
+    ['Sparks finds a bone as big as a bus!', [['🦴', 'float', 50, 10], ['@sparks', 'hop', 20, 38], ['✨', 'spin', 78, 36]]]],
+  dusty: [['Dusty dusts a rainbow until it sparkles!', [['🌈', 'float', 44, 4], ['@dusty', 'drift', 44, 34], ['✨', 'spin', 18, 26], ['✨', 'spin', 76, 26]]],
+    ['Dusty finds the softest dust bunny in the world. It says hi!', [['🐰', 'hop', 62, 36], ['@dusty', 'float', 24, 32], ['💨', 'drift', 44, 10]]],
+    ['Dusty and Robo dance at a bubble party.', [['🫧', 'fall', 18, 0], ['🫧', 'fall', 74, 6], ['@dusty', 'hop', 28, 36], ['@robo', 'hop', 60, 36]]]],
+  sprocket: [['Captain Sprocket is best friends with a butterfly! They have tea together.', [['🦋', 'float', 62, 16], ['🔩', 'float', 28, 30], ['🍵', 'spin', 46, 40]]],
+    ['Captain Sprocket gets a brand-new shiny bottle-cap crown.', [['👑', 'hop', 44, 8], ['🔩', 'float', 44, 38], ['✨', 'spin', 20, 26]]],
+    ['The Bolties throw Captain Sprocket a surprise party. Surprise!', [['🎉', 'spin', 18, 16], ['🎈', 'float', 72, 10], ['🔩', 'hop', 44, 36], ['🎊', 'fall', 50, 0]]]],
+  willy: [['Willy flies through a garden of giant flowers.', [['🦋', 'drift', 44, 10], ['🌷', 'float', 14, 44], ['🌻', 'float', 48, 46], ['🌸', 'float', 80, 44]]],
+    ['Willy gives the whole sky a hug, and the clouds hug back!', [['☁️', 'float', 14, 16], ['☁️', 'float', 76, 16], ['🦋', 'hop', 44, 30], ['💖', 'spin', 44, 4]]],
+    ['Willy and Robo float on a soft pink cloud.', [['☁️', 'drift', 44, 44], ['🦋', 'float', 30, 14], ['@robo', 'float', 58, 18]]]],
+  gloop: [['King Gloop bounces on a jelly trampoline. Boing boing!', [['@gloop', 'hop', 44, 20], ['🍮', 'float', 44, 50]]],
+    ['King Gloop learns to say sorry with a song. La la gloop!', [['@gloop', 'float', 40, 28], ['🎵', 'float', 72, 10], ['🎶', 'float', 16, 10]]],
+    ['Baby Gloop and King Gloop share the biggest pudding ever.', [['@gloop', 'float', 22, 30], ['@babygloop', 'hop', 68, 34], ['🍮', 'spin', 46, 8]]]],
+  knight: [['Morph Knight morphs into a friendly dragon and flies!', [['🛡️', 'float', 22, 34], ['🐉', 'drift', 56, 12], ['☁️', 'float', 80, 44]]],
+    ['Morph Knight polishes his armor until he can see his smile.', [['🛡️', 'float', 44, 30], ['✨', 'spin', 22, 22], ['✨', 'spin', 70, 22], ['😊', 'hop', 44, 2]]],
+    ['Morph Knight teaches the Bolties a brave, silly dance.', [['🛡️', 'hop', 26, 34], ['🔩', 'hop', 54, 38], ['🔩', 'hop', 74, 38], ['🎶', 'float', 44, 4]]]],
+  rocky: [['Rocky finds a stick that looks like a rocket, and it really flies!', [['🚀', 'drift', 44, 8], ['@rocky', 'float', 22, 36], ['⭐', 'float', 80, 34]]],
+    ['Rocky and Mimo play tag in a field of soft leaves.', [['@rocky', 'hop', 22, 32], ['@mimo', 'hop', 64, 32], ['🍂', 'fall', 44, 0], ['🍁', 'fall', 14, 4]]],
+    ['Rocky climbs the tallest tree and waves at the Moon.', [['🌳', 'float', 36, 20], ['@rocky', 'hop', 56, 10], ['🌙', 'float', 82, 6]]]],
+  pip: [['Pip finds Mama Clover, and they cuddle in a yarn basket.', [['🧶', 'float', 44, 44], ['🐱', 'float', 34, 20], ['🐈', 'float', 58, 18], ['💕', 'spin', 46, 2]]],
+    ['Pip chases a butterfly made of bubbles.', [['🦋', 'drift', 54, 14], ['🐱', 'hop', 28, 38], ['🫧', 'float', 80, 26]]],
+    ['Pip gets a brand-new blue bow, extra sparkly!', [['🎀', 'hop', 44, 8], ['🐱', 'float', 44, 38], ['✨', 'spin', 20, 26]]]],
+};
+let r5D = { who: null, k: 0, n: {} }, r5Lull = null, r5LullOff = false;
+function dreamHTML() { return r5Page('r5Dream', '🌙 Dream Room', 'dream', r5DreamInner(), GAMES.length + 33); }
+function r5DreamInner() {
+  const d = r5D.who ? R5_DREAMS[r5D.who][r5D.k] : null, peeks = +r5Save('gfDreamRoom', {}).peeks || 0;
+  const items = d ? d[1].map(([e, a, l, t]) => `<span class="it ${a}" style="left:${l}%;top:${t}%">${e[0] === '@' ? r5Pic(e.slice(1)) : e}</span>`).join('') : '';
+  return `<div class="r5Win"></div><div class="r5Bubble">${d ? items + `<div class="cap">💭 ${d[0]}</div>` : '<div style="font-size:19px;font-weight:bold">💭 Tap a sleepy friend<br>to peek at their dream!</div>'}</div>
+    <div class="r5Beds">${R5_SLEEP.map((k, i) => `<div class="r5Sleeper ${r5D.who === k ? 'on' : ''}" data-r5sleep="${k}"><span class="zz">z Z</span>${r5Pic(k)}<div class="blk" style="background:${R5_BLK[i]}">${R5_WHO[k][0]}</div></div>`).join('')}</div>
+    <div class="r5Row"><span class="r5B" data-r5lull="1">${r5Lull ? '🔇 Music off' : '🎵 Soft music'}</span><span style="align-self:center;font-size:14px">💭 Dreams peeked: ${peeks}</span></div>`;
+}
+function r5Peek(k) {
+  if (!R5_DREAMS[k]) return;
+  r5D.k = r5D.who === k ? (r5D.k + 1) % 3 : (r5D.n[k] || 0) % 3; r5D.n[k] = r5D.k + 1; r5D.who = k;
+  const sv = r5Save('gfDreamRoom', {}); sv.peeks = (+sv.peeks || 0) + 1; r5Put('gfDreamRoom', sv);
+  r5Notes([784, 1046, 1318], 0.12, 0.02, 'sine');
+  if (!r5Lull && !r5LullOff) r5LullStart();
+  r5Refresh();
+  if (sv.peeks >= 10) r5Trophy('dreamPeek10', '🌙 Dream Peeker');
+}
+// Brahms' Lullaby (public domain), very soft
+const R5_LULLABY = [[330, 1], [330, 1], [392, 3], [330, 1], [330, 1], [392, 3], [330, 1], [392, 1], [523, 2], [494, 2], [440, 2], [440, 2], [392, 2],
+  [294, 1], [330, 1], [349, 2], [294, 2], [294, 1], [330, 1], [349, 4], [294, 1], [349, 1], [494, 1], [440, 1], [392, 2], [494, 2], [523, 4]];
+function r5LullStart() {
+  r5Stop(); const me = r5Lull = { osc: [], timer: 0 }, beat = 0.42;
+  const loop = () => {
+    if (r5Lull !== me || cur !== DREAM_PAGE() || backMode || endMode) { if (r5Lull === me) r5Stop(); return; }
+    let t = 0; me.osc = [];
+    R5_LULLABY.forEach(([f, b]) => { const o = r5Tone(f, b * beat * 1.4, 0.022, 'sine', t); if (o) me.osc.push(o); t += b * beat; });
+    me.timer = setTimeout(loop, (t + 2) * 1000);
+  };
+  loop();
+}
+function r5Stop() {
+  const L = r5Lull; r5Lull = null; if (!L) return;
+  clearTimeout(L.timer); L.osc.forEach(o => { try { o.stop(); } catch (_) {} });
+  const b = document.querySelector('[data-r5lull]'); if (b) b.textContent = '🎵 Soft music';
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) r5Stop(); });
+// 🎂 Birthday Room: made-up birthdays, a cake to light + blow out, and a wish box (localStorage.gfBirthdayRoom)
+const R5_BDAYS = [['gloop', 1, 17], ['pink', 2, 14], ['robo', 3, 14], ['dusty', 4, 22], ['sparks', 5, 5], ['kitkat', 6, 1], ['willy', 6, 21], ['kraken', 7, 9], ['sammy', 8, 8],
+  ['sprocket', 9, 12], ['knight', 10, 10], ['minimax', 11, 3], ['rocky', 12, 6]];
+const R5_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+let r5B = { pick: null, lit: false, out: false };
+function bdayHTML() { return r5Page('r5Bday', '🎂 Birthday Room', 'bday', r5BdayInner(), GAMES.length + 34); }
+function r5Next() {
+  const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()); let best = null;
+  for (const b of R5_BDAYS) { let d = new Date(t0.getFullYear(), b[1] - 1, b[2]); if (d < t0) d = new Date(t0.getFullYear() + 1, b[1] - 1, b[2]); const n = Math.round((d - t0) / 864e5); if (!best || n < best.n) best = { b, n }; }
+  return best;
+}
+const R5_HAT = '<svg class="ph" viewBox="0 0 40 46" xmlns="http://www.w3.org/2000/svg" style="width:40px;height:46px"><path d="M20 6 L36 44 L4 44 Z" fill="#ff4081" stroke="#880e4f" stroke-width="2" stroke-linejoin="round"/><path d="M13 22 L27 22 M9 33 L31 33" stroke="#ffd740" stroke-width="4"/><circle cx="20" cy="6" r="5" fill="#40c4ff"/></svg>';
+function r5CakeSvg() {
+  const xs = [52, 68, 85, 102, 118];
+  return `<svg class="r5Cake" data-r5cake="1" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg"><ellipse cx="85" cy="156" rx="78" ry="10" fill="#e0e0e0"/>
+    <rect x="22" y="104" width="126" height="50" rx="10" fill="#f8bbd0" stroke="#ad1457" stroke-width="3"/><path d="M22 116 Q32 126 42 116 Q52 126 62 116 Q72 126 82 116 Q92 126 102 116 Q112 126 122 116 Q132 126 148 116 L148 108 L22 108 Z" fill="#fff"/>
+    <rect x="40" y="70" width="90" height="38" rx="8" fill="#fff59d" stroke="#f9a825" stroke-width="3"/><path d="M40 80 Q50 88 60 80 Q70 88 80 80 Q90 88 100 80 Q110 88 130 80 L130 74 L40 74 Z" fill="#fff"/>
+    ${[34, 60, 86, 112, 136].map((x, k) => `<circle cx="${x}" cy="136" r="4" fill="${['#ff5252', '#40c4ff', '#69f0ae', '#ffd740', '#e040fb'][k]}"/>`).join('')}
+    ${xs.map((x, k) => `<rect x="${x - 3}" y="46" width="7" height="26" rx="2" fill="${['#42a5f5', '#ab47bc', '#66bb6a', '#ffa726', '#ec407a'][k]}"/>` + (r5B.lit && !r5B.out ? `<path class="fl" d="M${x + 0.5} 26 Q${x + 8} 37 ${x + 0.5} 45 Q${x - 7} 37 ${x + 0.5} 26 Z" fill="#ffca28" stroke="#ff7043" stroke-width="1.5"/>` : r5B.out ? `<circle cx="${x}" cy="36" r="4" fill="#bdbdbd" opacity=".6"/><circle cx="${x + 4}" cy="26" r="3" fill="#bdbdbd" opacity=".4"/>` : '')).join('')}</svg>`;
+}
+function r5BdayInner() {
+  const nx = r5Next(), who = r5B.pick || nx.b[0], B = R5_BDAYS.find(b => b[0] === who), nm = R5_WHO[who][0], today = nx.n === 0, wishes = (r5Save('gfBirthdayRoom', {}).wishes || []).length;
+  const banner = today ? `🎉 TODAY is ${R5_WHO[nx.b[0]][0]}'s birthday! Happy birthday! 🎉` : `🎈 Next birthday: ${R5_WHO[nx.b[0]][0]} in ${nx.n} day${nx.n === 1 ? '' : 's'}! 🎈`;
+  const btn = !r5B.lit ? '🕯️ Light the candles' : !r5B.out ? '🌬️ Blow!' : '🎂 Again!';
+  return `<div class="r5Banner">${banner}</div>
+    <div class="r5Party"><div class="who">${r5B.out ? R5_HAT : ''}${r5Pic(who)}<div>${nm}</div><div style="font-size:12px">${R5_MON[B[1] - 1]} ${B[2]}</div></div>${r5CakeSvg()}
+      <div style="display:flex;flex-direction:column;gap:8px;align-self:center"><span class="r5B r5Big" data-r5cake="1">${btn}</span><div class="r5Say" style="max-width:150px;font-size:15px">${r5B.out ? `Happy birthday, ${nm}! 🎉` : r5B.lit ? 'Make a wish... then blow!' : 'Tap the cake!'}</div></div></div>
+    <div class="r5Cal">${R5_BDAYS.map(b => `<span class="${b[0] === nx.b[0] ? 'near' : ''}" data-r5bd="${b[0]}">${r5Pic(b[0])}<b>${R5_WHO[b[0]][0]}</b><br>${R5_MON[b[1] - 1]} ${b[2]}</span>`).join('')}</div>
+    <div class="r5Wish"><b>⭐ Make a wish!</b><input id="r5Wish" maxlength="60" autocomplete="off" placeholder="I wish..."><span class="r5B" data-r5wish="1">💫 Save</span><span style="font-size:13px" id="r5WSay">${wishes ? `🌟 ${wishes} wish${wishes === 1 ? '' : 'es'} kept safe` : ''}</span></div>`;
+}
+// Happy Birthday (the tune is public domain), soft
+const R5_HB = [[392, 0.75], [392, 0.25], [440, 1], [392, 1], [523, 1], [494, 2], [392, 0.75], [392, 0.25], [440, 1], [392, 1], [587, 1], [523, 2],
+  [392, 0.75], [392, 0.25], [784, 1], [659, 1], [523, 1], [494, 1], [440, 2], [698, 0.75], [698, 0.25], [659, 1], [523, 1], [587, 1], [523, 2]];
+function r5Cake() {
+  if (!r5B.lit) { r5B.lit = true; r5Notes([523, 659, 784], 0.1, 0.025, 'sine'); r5Refresh(); return; }
+  if (!r5B.out) {
+    r5B.out = true; r5Tone(300, 0.5, 0.02, 'sine'); r5Refresh();
+    const pg = document.querySelector('.r5Bday'), cols = ['#ff4081', '#ffd740', '#69f0ae', '#40c4ff', '#e040fb', '#ff9100'];
+    if (pg) for (let k = 0; k < 40; k++) { const c = document.createElement('span'); c.className = 'r5Confetti'; c.style.left = Math.random() * 100 + '%'; c.style.background = cols[k % 6]; c.style.animationDelay = (Math.random() * 0.8) + 's'; pg.appendChild(c); setTimeout(() => c.remove(), 3600); }
+    let t = 0.3; R5_HB.forEach(([f, b]) => { r5Tone(f, b * 0.4 * 1.3, 0.028, 'triangle', t); t += b * 0.4; });
+    r5Trophy('candlesOut', '🎂 Birthday Wisher');
+    return;
+  }
+  r5B.lit = false; r5B.out = false; r5Tone(660, 0.15, 0.03); r5Refresh();
+}
+function r5WishSave() {
+  const inp = document.getElementById('r5Wish'); if (!inp) return; const w = inp.value.trim().slice(0, 60);
+  const say = document.getElementById('r5WSay');
+  if (!w) { if (say) say.textContent = 'Type your wish first! ✏️'; return; }
+  const sv = r5Save('gfBirthdayRoom', {}), list = Array.isArray(sv.wishes) ? sv.wishes : [];
+  list.unshift({ w, who: r5B.pick || r5Next().b[0], d: r5Today() }); sv.wishes = list.slice(0, 20); r5Put('gfBirthdayRoom', sv);
+  inp.value = ''; inp.blur(); r5Notes([880, 1175, 1568], 0.12, 0.025, 'sine');
+  if (say) say.textContent = '✨ Your wish is tucked safe in a star!';
+}
+function r5Click(e) {
+  if (!e.target.closest('.r5Room')) return false;
+  const d = k => e.target.closest('[data-' + k + ']'); let x;
+  if ((x = d('r5pat'))) { r5H = { p: +x.dataset.r5pat, joy: 0, used: {} }; r5Tone(660, 0.15, 0.03); r5Refresh(); }
+  else if ((x = d('r5tool'))) r5Tool(x.dataset.r5tool);
+  else if (d('r5again')) { r5H = { p: (r5H.p + 1) % R5_PATS.length, joy: 0, used: {} }; r5Tone(660, 0.15, 0.03); r5Refresh(); }
+  else if ((x = d('r5letter'))) r5Open(+x.dataset.r5letter);
+  else if ((x = d('r5mail'))) r5MailBtn(x.dataset.r5mail);
+  else if ((x = d('r5who'))) r5Pick(x.dataset.r5who);
+  else if ((x = d('r5brush'))) { r5S.brush = x.dataset.r5brush; r5Tone(880, 0.1, 0.03); r5Refresh(); }
+  else if ((x = d('r5pal'))) { const k = x.dataset.r5pal; r5S.props[k] = r5S.brush === 'none' || r5S.props[k] === r5S.brush ? '' : r5S.brush; r5Tone(990, 0.12, 0.03); r5Refresh(); }
+  else if ((x = d('r5bg'))) { r5S.bg = +x.dataset.r5bg; r5Tone(740, 0.1, 0.03); r5Refresh(); }
+  else if (d('r5snap')) r5Snap();
+  else if (d('r5save')) r5SavePic();
+  else if (d('r5close')) { r5S.strip = null; r5Refresh(); }
+  else if ((x = d('r5sleep'))) r5Peek(x.dataset.r5sleep);
+  else if (d('r5lull')) { if (r5Lull) { r5Stop(); r5LullOff = true; } else { r5LullOff = false; r5LullStart(); } r5Refresh(); }
+  else if (d('r5cake')) r5Cake();
+  else if ((x = d('r5bd'))) { r5B = { pick: x.dataset.r5bd, lit: false, out: false }; r5Tone(880, 0.12, 0.03); r5Refresh(); }
+  else if (d('r5wish')) r5WishSave();
+  else return !!e.target.closest('.r5In');   // taps inside a room never do anything else
+  return true;
+}
+book.addEventListener('keydown', e => { if (e.target && e.target.id === 'r5Wish' && e.key === 'Enter') { e.preventDefault(); r5WishSave(); } });
+function r5AfterShow(i) {
+  if (backMode || endMode) return;
+  if (i === MAIL_PAGE()) { r5MailVisit(); r5Refresh(); }
+  if (i !== DREAM_PAGE()) r5Stop();
+}
 try { cur = Math.max(0, Math.min(PAGES.length - 1, +(localStorage.getItem('factoryPage') || 0))); } catch (_) {}
 
 function fitCover(page) {
@@ -13445,6 +13976,7 @@ function show(i) {
   if (musicMode) mfUI();   // 🎵 keep the Music Factory's record spinning if a song is playing
   ulAfterShow(i);   // ⚡ the Ultimate Factory's light show
   s7AfterShow(i);   // 🐾🎹🌙🎂 the seven newest secrets
+  r5AfterShow(i);   // 🧸💌📸🌙🎂 the five cozy rooms
   s8AfterShow(i);   // ✨🔦😴 Midnight Mode 2: the Robo constellation, flashlight smiley stars, goodnight reset
 }
 function updateButtons() { prevB.disabled = false; prevB.classList.toggle('off', cur === 0); nextB.disabled = false; nextB.classList.toggle('off', cur === PAGES.length - 1); }
@@ -13457,7 +13989,7 @@ document.getElementById('tocBtn').addEventListener('click', e => { e.stopPropaga
 function flipTo(i) {
   if (i >= 0 && i < cur) s7BackFlip();   // 🔄 the Backwards Book counts fast backward flips
   if (document.body.classList.contains('ghostmode') && i !== cur && i >= 0 && i < PAGES.length) [300, 420, 360, 260].forEach((f, k) => setTimeout(() => beep(f, 0.22, 'sine', 0.05), k * 110));   // OooOOooo!
-  if (i !== cur) { jbStop(); voiceStop(); xfStop(); ulStop(); }
+  if (i !== cur) { jbStop(); voiceStop(); xfStop(); ulStop(); r5Stop(); }
   if (busy || i === cur || i < 0 || i >= PAGES.length) return;
   busy = true;
   const forward = i > cur;
@@ -13603,6 +14135,7 @@ book.addEventListener('click', e => {
   if (petClick(e)) return;
   if (filesClick(e)) return;
   if (artClick(e)) return;   // 🖼️ the Art Wall
+  if (r5Click(e)) return;   // 🧸💌📸🌙🎂 the five cozy rooms
   if (rsClick(e)) return;   // 🎬 the Replay Studio
   if (e.target.closest('.recList')) return;
   const btab = e.target.closest('[data-btab]'); if (btab) { bundleTab = +btab.dataset.btab; beep(880, 0.04); bundleRefresh(); return; }
@@ -13636,7 +14169,7 @@ function openFile(g) {   // play a game file that has no page of its own
 }
 function openGame(i) {
   if (GAMES[i].secret && !secretOpen()) { beep(220, 0.15); return; }   // still locked!
-  jbStop(); ulStop(); voiceStop();
+  jbStop(); ulStop(); voiceStop(); r5Stop();
   const pl = playedSave(), wasOpen = secretOpen();
   if (!pl.games.includes(GAMES[i].file)) pl.games.push(GAMES[i].file);
   if (!wasOpen && GAMES.every(g => g.secret || pl.games.includes(g.file))) { pl.rainbow = true; justUnlocked = true; }
