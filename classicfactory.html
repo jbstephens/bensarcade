@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Factory Classic</title>
+<script src="touchpad.js?v=11"></script>
+<style>
+  body { margin: 0; background: #1a1a2e; color: #fff; font-family: "Comic Sans MS", "Chalkboard SE", sans-serif; text-align: center; }
+  h1 { font-size: 44px; margin: 24px 10px 4px; color: #ffd740; text-shadow: 3px 3px 0 #e91e63; }
+  .sub { font-size: 18px; color: #b3e5fc; margin: 0 10px 8px; }
+  .note { display: inline-block; background: #283593; border: 3px dashed #ffd740; border-radius: 14px; padding: 8px 16px; margin: 8px; font-size: 16px; }
+  #count { font-size: 20px; margin: 10px; color: #a5d6a7; }
+  #list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 12px 12px 40px; }
+  a.g { display: flex; align-items: center; gap: 8px; min-width: 200px; max-width: 280px; padding: 14px 16px; border-radius: 12px;
+        background: #3949ab; color: #fff; text-decoration: none; font-size: 18px; font-weight: bold; border: 3px solid #fff; box-shadow: 4px 4px 0 #000; }
+  a.g:nth-child(4n+1) { background: #e53935; } a.g:nth-child(4n+2) { background: #43a047; }
+  a.g:nth-child(4n+3) { background: #fb8c00; } a.g:nth-child(4n) { background: #8e24aa; }
+  a.g:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #000; }
+  a.g .i { font-size: 28px; }
+  .back { display: inline-block; margin: 10px; padding: 12px 22px; font-size: 20px; border-radius: 30px; background: #ffd740; color: #1a1a2e; text-decoration: none; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>🎮 Ben's Games 🎮</h1>
+<p class="sub">The Game Factory: CLASSIC MODE</p>
+<div class="note">🏛️ A remake of how the Game Factory might have looked before it became a book:<br>just a page full of game buttons! Look how far it's come! 📚✨</div>
+<div><a class="back" href="arcade.html" target="_top">📖 Back to the Book</a></div>
+<div id="count">Loading games...</div>
+<div id="list"></div>
+<script>
+  function trophy(id) { try { const t = JSON.parse(localStorage.getItem('gfTrophies') || '{}'); if (!t[id]) { t[id] = 1; localStorage.setItem('gfTrophies', JSON.stringify(t)); } } catch (_) {} }
+  const inJukebox = /[?&]jukebox=1/.test(location.search);
+  if (!inJukebox) trophy('classicMode');
+  fetch('arcade.html').then(r => r.text()).then(src => {
+    const start = src.indexOf('const GAMES = [');
+    const body = start >= 0 ? src.slice(start) : src;
+    const re = /\{ file: "([^"]+)", name: "([^"]+)", icon: "([^"]*)"/g;
+    const games = []; const seen = new Set(); let m;
+    const starts = [];
+    while ((m = re.exec(body))) starts.push([m.index, m[1], m[2], m[3]]);
+    for (let i = 0; i < starts.length; i++) {
+      const [at, file, name, icon] = starts[i];
+      const chunk = body.slice(at, i + 1 < starts.length ? starts[i + 1][0] : at + 2000);
+      if (/secret:\s*true/.test(chunk) || seen.has(file)) continue;
+      seen.add(file); games.push({ file, name, icon });
+    }
+    const list = document.getElementById('list');
+    for (const g of games) {
+      const a = document.createElement('a'); a.className = 'g'; a.href = g.file;
+      const i = document.createElement('span'); i.className = 'i'; i.textContent = g.icon;
+      const n = document.createElement('span'); n.textContent = g.name;
+      a.append(i, n); list.appendChild(a);
+    }
+    document.getElementById('count').textContent = '🎮 ' + games.length + ' games! Tap one to play!';
+  }).catch(() => { document.getElementById('count').textContent = 'Oops! Open this from the Game Factory book.'; });
+</script>
+</body>
+</html>
