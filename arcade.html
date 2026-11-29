@@ -10345,12 +10345,23 @@ let titleTaps = 0, bookAwake = false;
 function coverTitleTap() {
   titleTaps++; beep(300 + titleTaps * 60, 0.05, 'square', 0.05);
   const h = document.querySelector('.cover h1'); if (h) { h.style.transform = `scale(${1 + titleTaps * 0.02}) rotate(${(titleTaps % 2 ? -1 : 1) * titleTaps}deg)`; setTimeout(() => { h.style.transform = ''; }, 150); }
-  if (titleTaps >= 10) { titleTaps = 0; bookAwake = true; try { localStorage.setItem('gfTalked', 'true'); } catch (_) {}  show(0); bookSay('*YAAAWN* ...Oh! Hi {NAME}! You woke me up! I\'m the Game Factory book! What do you want to talk about?'); }
+  if (titleTaps >= 10) { titleTaps = 0; bookAwake = true; try { localStorage.setItem('gfTalked', 'true'); } catch (_) {}  show(0); bookSay(bookWakeLine()); }
+}
+function bookWakeLine() {   // 📖 a different wake-up line each time (time + day lines first when they fit)
+  const d = new Date(), h = d.getHours(), r = Math.random();
+  if (h >= 5 && h < 10 && r < 0.5) return '*YAWN* Good morning, {NAME}! Did you catch the sunrise?';
+  if ((h >= 20 || h < 5) && r < 0.5) return 'Shhh... it\'s late, {NAME}... let\'s read a bedtime game...';
+  if (d.getDay() === 5 && r < 0.5) return 'Yawn... wait, it\'s FRIDAY! Sammy\'s fish shop is open!';
+  const L = ['*YAAAWN* ...Oh! Hi {NAME}! You woke me up! I\'m the Game Factory book! What do you want to talk about?',
+    'Yaaawn... I was dreaming about page 500! What a page!',
+    'Five more minutes... okay, okay, I\'m up!',
+    'Who\'s tapping me? Oh, it\'s {NAME}! My favorite inventor!'];
+  return L[Math.floor(Math.random() * L.length)];
 }
 function bookFaceHTML() {
   if (!bookAwake) return '';
   return `<div class="bookFace"><div class="eye"></div><div class="eye"></div></div><div class="bookMouth"></div><div class="talkSay"></div>
-    <div class="talkBar"><span data-talk="joke">😂 Tell me a joke</span><span data-talk="games">🎮 How many games?</span><span data-talk="fav">⭐ Favorite game?</span><span data-talk="silly">🤪 Say something silly</span><span data-talk="sleep">😴 Go to sleep</span></div>`;
+    <div class="talkBar"><span data-talk="joke">😂 Tell me a joke</span><span data-talk="games">🎮 How many games?</span><span data-talk="fav">⭐ Favorite game?</span><span data-talk="silly">🤪 Say something silly</span><span data-talk="secret">🤫 Tell me a secret</span><span data-talk="nice">💛 Say something nice</span><span data-talk="sleep">😴 Go to sleep</span></div>`;
 }
 function bookSay(txt) {
   const el = document.querySelector('.talkSay'), m = document.querySelector('.bookMouth'); if (el) el.textContent = '📖 ' + nmT(txt);
@@ -10362,7 +10373,9 @@ function bookTalk(k) {
   if (k === 'joke') { const j = JOKES[Math.floor(Math.random() * JOKES.length)]; bookSay(j[0] + ' ... ' + j[1]); }
   if (k === 'games') bookSay(`I have ${GAMES.length} games inside me, plus ${myGames().length} that YOU made in the Game Maker! My pages are so full!`);
   if (k === 'fav') { const g = GAMES[Math.floor(Math.random() * GAMES.length)]; bookSay(`Hmm... today my favorite is ${g.name}! But shh, don't tell the other games!`); }
-  if (k === 'silly') bookSay(['I have paper cuts on my pages... from flipping too fast!', 'Sometimes King Gloop sneaks out of his page at night and eats my bookmarks!', 'If you tickle my spine I giggle! Hee hee!', 'I once tried to read myself. I got dizzy!', 'Robo told me a secret: he is scared of puddles!'][Math.floor(Math.random() * 5)]);
+  if (k === 'secret') bookSay(['Psst... I heard a tiny orange agent is hiding in my pages today...', 'Something golden is hiding in my corners... tee hee!', 'Have you tried typing a secret word in the crystal ball?'][Math.floor(Math.random() * 3)]);
+  if (k === 'nice') bookSay(['Thank you for filling me with so many fun games!', 'You\'re the best book-owner in the whole world!', 'Whenever you open me, my pages smile!'][Math.floor(Math.random() * 3)]);
+  if (k === 'silly') bookSay(['Hey! That tickles! My title is VERY ticklish!', 'I ate ' + GAMES.length + ' games for breakfast. I\'m SO full!', 'Did you know I\'m the only book that can do a cartwheel? ...Okay, I can\'t. But I WANT to!', 'I have paper cuts on my pages... from flipping too fast!', 'Sometimes King Gloop sneaks out of his page at night and eats my bookmarks!', 'If you tickle my spine I giggle! Hee hee!', 'I once tried to read myself. I got dizzy!', 'Robo told me a secret: he is scared of puddles!'][Math.floor(Math.random() * 5)]);
 }
 
 // ---- 🎂 BIRTHDAY PARTY MODE: set your birthday in the Hall of Fame (it stays only on this device) ----
