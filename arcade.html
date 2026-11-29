@@ -3528,7 +3528,7 @@ const GAMES = [
     desc: "Print it in color, then cut, fold and tape! Triangle stand-ups (Morph Knight flips into a dragon), a flapping paper Willy, 27 trading cards, Robo Jump album cases and a board game.", ctrl: "tap a page to see it big • 🖨️ Print each section or 🖨️ Print ALL • ⬅️ ➡️ flip pages • ❌ close" },
   { file: "forgottenworld.html", name: "Robo and the Forgotten World", icon: "🌿", minis: ["🤖", "🧹", "🔩", "🦋"], c: "linear-gradient(160deg,#0d3b1e,#43a047 55%,#ccff90)", t: "#ffffff",
     desc: "World 1: Overgrown City! Robo SCANS enemies to copy powers, evolves them with blueprints, rescues tiny Bolties and frees Big Vine-Bot. Dusty can join as Player 2!", ctrl: "← → ↑ ↓ move • SPACE jump (hold to hover/glide) • X scan/power • Z drop power • Q/E turn camera • P2: WASD, F jump, G spin" },
-  { file: "dustystudiotrailer.html", name: "Dusty and the Forgotten Studio (Trailer)", icon: "🎬", minis: ["🧹", "🎞️", "🔦", "🪑"], c: "linear-gradient(160deg,#2b0d12,#b71c1c 55%,#ffd54f)", t: "#ffffff",
+  { file: "dustystudiotrailer.html", name: "Dusty and the Forgotten Studio (Trailer)", icon: "🎬", minis: ["🧹", "🎞️", "🔦", "🪑"], c: "linear-gradient(160deg,#2b0d12,#b71c1c 55%,#ffd54f)", t: "#b71c1c",
     desc: "💡 Ben's idea! A 3D movie trailer for a future game: Dusty finds a forgotten movie studio, and her DUSTER SPIN brings the dusty movie sets back to life, with new prop friends. Coming someday!", ctrl: "▶ play • tap to pause • ⏭ skip scene • 🔁 replay • 🔊 volume • 💡 type game ideas at the end" },
   { file: "sammymoontrailer.html", name: "Sammy: Mission Moon (Trailer)", icon: "🎬", minis: ["🐱", "🌙", "🚀", "🧀"], c: "linear-gradient(160deg,#0b0726,#311b92 55%,#ffd54f)", t: "#ffffff",
     desc: "💡 Ben's idea! A movie trailer for a future game: Sammy blasts off in Robo's rocket to save Jimmy, Rocky and Mimo from the Moon! Super jumps, moon cheese and space-cat powers!", ctrl: "▶ play • tap to pause • ⏭ skip scene • 🔁 replay • 🔊 volume • 💡 type game ideas at the end" },
@@ -4724,6 +4724,10 @@ const TROPHIES = [
   ["❄️", "Snow Day", "Find the Snow Day Room in December", t => t.snowDayRoom],
   ["🏭", "Million Emoji Explorer", "Find all 10 secrets in The Million Emoji Game Factory", t => t.millionRobo],
   ["🏛️", "Time Traveler", "Visit Game Factory Classic", t => t.classicMode],
+  ["🚪", "The Hidden Door", "Find the hidden door on the cover", t => t.secretVault || sv4Save().vault],
+  ["🗝️", "Golden Key Master", "Find all 10 tiny golden keys", t => t.goldenKeys || sv4Save().keys.length >= 10],
+  ["🦋", "Secret Word Wizard", "Use all 3 secret magic words from the Secret Vault", t => t.magicWords3 || SV4_WORDS.every(x => sv4Save().words[x[0]])],
+  ["🕵️", "Secret Agent Mini Max", "Find Agent Mini Max 3 times", t => t.agentMiniMax || sv4Save().agent >= 3],
 ];
 const PUZZLE_PIECES = 20;
 const BOOK_BOSS_NEED = () => TROPHIES.length - 10;   // 📖 the Book Boss wakes up when you have almost ALL the trophies
@@ -7899,7 +7903,7 @@ function showHero(i) {
 
 // ---- 🛋️ Clubhouse: decorate your own room! Every trophy unlocks a thing for it ----
 // one thing for each trophy (same order as TROPHIES), plus 3 starter things everyone gets
-const CLUB_ITEMS = ['🤖', '🗝️', '🐶', '🐉', '🏎️', '🥊', '🧟', '🦊', '🐠', '🖼️', '🧱', '🚀', '🍕', '🏰', '📚', '🕹️', '⚽', '💡', '📻', '👑', '🎸', '🌌', '👾', '🧱', '📦', '🛸', '🦾', '🏎️', '⚔️', '🏝️', '🦄', '🪩', '💎', '🌠', '🛰️', '🧪', '👾', '🦴', '🐟', '🎟️', '🎬', '🪺', '🪑', '🏴‍☠️', '🤝', '🕵️', '⚙️', '🌙', '🕰️', '🎼', '🪨', '🕸️', '🚫', '🍬', '🔔', '🔥', '🧯', '🔦', '⛄', '👽', '🪄', '🎈', '🏰', '🦕', '🎼', '🧩', '🧪', '💎', '🎆', '🕯️', '✏️', '📖', '🫧', '📚', '🛠️', '⭐', '🎬', '🌙', '🎄', '🎁', '🎲', '🌀', '🎹', '🎧', '⭐', '🌌', '🔮', '💫', '🪩', '👟', '⚓', '🔍', '🎱', '🧸', '🐾', '🖍️', '✂️', '🃏', '💳', '📚', '🧶', '🎟️', '🏁', '🎤', '✈️', '🖼️', '🎭', '👻', '🌟', '📻', '🍳', '📐', '🎳', '💯', '🧩', '🟦', '🪴', '🔬', '🧹', '🔍', '🛋️', '🧭', '💌', '🥇', '🕶️', '🎤', '💥', '♟️', '💵', '☂️', '🌟', '🗝️', '🗿', '🗓️', '🎣', '🐟', '🎁', '🎈', '🎂', '🕹️', '🎯', '📬', '🏙️', '🎲', '🎪', '🔍', '🎭', '🚀', '🎀', '🐲', '🎉', '🎊', '🏮', '🌟', '💫', '✨', '🎞️', '🏌️', '🎠', '🔦', '📺', '🍝', '⛺', '⚙️', '🦜', '🛸', '🧩', '🕸️', '🥁', '🩹', '⌛', '🥅', '🍋', '🤹', '🪄', '🍰', '🏰', '🚃', '⛄', '🧯', '🦕', '🖍️', '📓', '📝', '🌀', '🔎', '🛡️', '🦜', '🍄', '🚧', '📬', '💾', '🐣', '🥇', '✨', '🖼️', '💻', '🪣', '🐟', '🎭', '🧩', '🔐', '📖', '🎺', '🍿', '🧳', '👾', '🫙', '🌙', '🌋', '🛋️', '🖼️', '🐾', '🥸', '🙌', '🏌️', '🗺️', '🤪', '👾', '⚙️', '📏', '🖍️', '📈', '🫧', '⏰', '🔐', '🔓', '🗝️', '🛡️', '🤝', '🗄️', '📍', '📏', '🏁', '⭐', '🏁', '🔍', '🔮', '📅', '🧐', '🎞️', '😃', '🦢', '🌀', '🪞', '🧟', '✏️', '🏎️', '🎀', '🛎️', '🤿', '🐴', '📞', '👟', '🥣', '🎵', '🦸', '🧃', '🍫', '🧸', '🕹️', '🍦', '📐', '🗞️', '🎢', '🍪', '🍕', '🥫', '🎒', '🏁', '⚗️', '🧶', '🦾', '🪀', '📻', '🎳', '🥤', '🥚', '🧴', '🪥', '🥡', '⚙️', '💗', '⏳', '🪞', '🕹️', '🛰️', '🛡️', '🤖', '🛸', '📻', '🎧', '🏪', '⌚', '📷', '👾', '🌟', '🎼', '🎬', '🔔', '🥒', '🍼', '☃️', '🏕️', '🍿', '🥇', '🦖', '⚙️', '🚂', '🧁', '💡', '🏮', '🌽', '🦜', '🦇', '🌅', '🌈', '🖌️', '📜', '🗺️', '🤡', '🏅', '🎼', '💿', '🍭', '🥔', '🛒', '🧺', '🐷', '🧠', '🧹', '🎛️', '🏆', '🌟', '🖨️', '🚪', '🔥', '💡', '🏛️', '🦢', '🐱', '💻', '🌙', '💎', '🌟', '🎁', '🛒', '🚗', '🚀', '🦸', '🪐', '🏠', '🎢', '🐾', '🎂', '💎', '🛸', '🗝️', '🎸', '🦴', '🪁', '🏰', '🎩', '🐸', '🏮', '🦕', '⚙️', '💠', '⚔️', '🌗', '✨', '🏢', '🛗', '✂️', '🎧', '💿', '🎬', '🏗️', '🛂', '🦀', '🧶', '🛝', '🌟', '⚙️', '🗄️', '🌟', '🖤', '🥈', '🦾', '🧹', '🤫', '⛺', '🎂', '🎡', '🎤', '🛌', '📹', '🧦', '🫧', '🎥', '🍱', '🫑', '🧁', '🧪', '🛎️', '💥', '👾', '💾', '📺', '⚡', '🔀', '📏', '🙃', '🧭', '🧗', '🛋️', '🌠', '🏮', '🧲', '🛶', '🌛', '🔦', '✏️', '🪙', '🦸', '💎', '🎏', '🍀', '📔', '🔷', '🖍️', '📐', '🏰', '🔮', '🧭', '🧺', '🕰️', '🎡', '📸', '🦭', '🐝', '🍯', '🐜', '🫙', '🪵', '🔭', '🪐', '☄️', '🔖', '🛩️', '🦀', '🦾', '🫧', '🪙', '🏙️', '🐶', '🚗', '📷', '⛺', '🚩', '🛸', '🎡', '💗', '🪞', '👑', '🏟️', '🖼️', '🏔️', '🧸', '🌙', '🛞', '🧑‍🚀', '🌍', '🗼', '🐟', '⛴️', '🧳', '🌧️', '🛷', '⛄', '🏮', '🧤', '🌟', '📖', '👑', '⚠️', '🗽', '⛺', '🎈', '⚓', '⛵', '🚤', '🛟', '🐙', '🌲', '🏭', '🧶', '🐾', '⛅', '🎐', '🔭', '🗺️', '🦒', '🦕', '🔍', '🌳', '🕹️', '📚', '🌋', '🌌', '🐠', '💎', '🎵', '🐓', '🦢', '🚂', '🛰️', '⚗️', '🌻', '🐞', '🏙️', '🎡', '🫙', '🎃', '🕯️', '🔦', '🏮', '🦁', '🦇', '🕸️', '☁️', '⭐', '🏮', '🪡', '🦴', '🐹', '🎃', '🎧', '🥁', '🪩', '🪄', '🌈', '⛄', '🌈', '🌟', '❓', '🔑', '🪸', '⚙️', '☀️', '🦌', '🎬', '🏡', '🧸', '🦩', '🛋️', '🌳', '🐾', '🔩', '📱', '🔔', '📷', '🗿', '🕹️', '🖼️', '📲', '☎️', '🪀', '🐚', '🦴', '🛰️', '🍬', '🧶', '🎪', '🧺', '🪐', '🛁', '🦕', '🏠', '🔭', '🧱', '🖋️', '⛄', '🧀', '🗼', '🏆', '💎', '🐴', '🏛️', '🐢', '🐚', '🦁', '🌵', '🔋', '🌩️', '🚪', '🔐', '🐞', '🗺️', '💚', '💙', '💍', '🥈', '🪙', '🌋', '🔮', '🧶', '🍂', '🔎', '🎈', '🧸', '🎂', '🗺️', '🏅', '🏭', '🔭', '🏕️', '🌠', '🪧', '📜', '🎴', '🧠', '💝', '🪀', '🎭', '🧭', '🗯️', '🎖️', '💞', '🎛️', '🎆', '🌈', '🛎️', '🌀', '🛏️', '📮', '💌', '🏕️', '🛩️', '🪂', '🎈', '🌈', '💰', '🎩', '🎀', '🔍', '🌻', '🎁', '🎚️', '🪡', '🎚️', '📀', '🌼', '🐰', '🎀', '🏟️', '🕵️', '🎫', '🔠', '🌌', '🖼️', '🥽', '🏭', '⛄', '🧲', '🔩', '🧊', '🪖', '🕶️', '🏮', '🕹️', '🐋', '🔭', '🪞', '🐕', '🪛', '🧋', '🍧', '🥶', '🚪', '🎱', '👑', '🌟', '🖍️', '🌟', '🧩', '🎀', '🔫', '🛌', '🎨', '🗼', '🤝', '🏅', '🗺️', '🎤', '🔑', '🥊', '🦸', '⏱️', '🛡️', '🐱', '🍿', '🏰', '🎪', '🕶️', '🧭', '⚗️', '☕', '🧰', '🔥', '🤠', '🥇', '🧱', '🤖', '🧸', '🖍️', '🏺', '🪞', '🎨', '🪩', '🍾', '📝', '⏲️', '🧡', '🪑', '🔭', '🐚', '🧸', '🎩', '🚂', '🎞️', '🦕', '🐱', '🛰️', '💡', '🧱', '🌍', '🌛', '🎹', '🐾', '🙃', '🎂', '🗝️', '📔', '💫', '🪐', '🛌', '😀', '⌨️', '🏺', '🛏️', '🖋️', '🪟', '🖍️', '👕', '📋', '🎪', '🦜', '🦃', '🐰', '🔮', '🏆', '🔮', '👑', '🧬', '🏅', '💗', '🍼', '📷', '🛏️', '🎙️', '🍎', '🪙', '🥅', '🤖', '👑', '📜', '🕹️', '🔀', '🎄', '🎭', '📚', '🎲', '🃏', '🛍️', '🔮', '💎', '🧩', '🖼️', '🎧', '📊', '⛰️', '🎯', '🔄', '🌍', '🏎️', '🎉', '🐾', '🏁', '🎲', '🎀', '🦾', '🦹', '🥇', '🎩', '🧙', '🕰️', '🔮', '🏺', '⛄', '⛸️', '🏰', '✨', '🧢', '📒', '🛒', '👒', '🌟', '🗺️', '💗', '😤', '🎙️', '🍿', '🌿', '📜', '💖', '✂️', '🎠', '🎊', '⚙️', '🛡️', '🌪️', '🔴', '🎙️', '🚀', '🎥', '🖼️', '🧸', '💌', '📷', '🌙', '🎂', '🌕', '🐟', '🌻', '🪜', '⛄', '🏭', '📜'];
+const CLUB_ITEMS = ['🤖', '🗝️', '🐶', '🐉', '🏎️', '🥊', '🧟', '🦊', '🐠', '🖼️', '🧱', '🚀', '🍕', '🏰', '📚', '🕹️', '⚽', '💡', '📻', '👑', '🎸', '🌌', '👾', '🧱', '📦', '🛸', '🦾', '🏎️', '⚔️', '🏝️', '🦄', '🪩', '💎', '🌠', '🛰️', '🧪', '👾', '🦴', '🐟', '🎟️', '🎬', '🪺', '🪑', '🏴‍☠️', '🤝', '🕵️', '⚙️', '🌙', '🕰️', '🎼', '🪨', '🕸️', '🚫', '🍬', '🔔', '🔥', '🧯', '🔦', '⛄', '👽', '🪄', '🎈', '🏰', '🦕', '🎼', '🧩', '🧪', '💎', '🎆', '🕯️', '✏️', '📖', '🫧', '📚', '🛠️', '⭐', '🎬', '🌙', '🎄', '🎁', '🎲', '🌀', '🎹', '🎧', '⭐', '🌌', '🔮', '💫', '🪩', '👟', '⚓', '🔍', '🎱', '🧸', '🐾', '🖍️', '✂️', '🃏', '💳', '📚', '🧶', '🎟️', '🏁', '🎤', '✈️', '🖼️', '🎭', '👻', '🌟', '📻', '🍳', '📐', '🎳', '💯', '🧩', '🟦', '🪴', '🔬', '🧹', '🔍', '🛋️', '🧭', '💌', '🥇', '🕶️', '🎤', '💥', '♟️', '💵', '☂️', '🌟', '🗝️', '🗿', '🗓️', '🎣', '🐟', '🎁', '🎈', '🎂', '🕹️', '🎯', '📬', '🏙️', '🎲', '🎪', '🔍', '🎭', '🚀', '🎀', '🐲', '🎉', '🎊', '🏮', '🌟', '💫', '✨', '🎞️', '🏌️', '🎠', '🔦', '📺', '🍝', '⛺', '⚙️', '🦜', '🛸', '🧩', '🕸️', '🥁', '🩹', '⌛', '🥅', '🍋', '🤹', '🪄', '🍰', '🏰', '🚃', '⛄', '🧯', '🦕', '🖍️', '📓', '📝', '🌀', '🔎', '🛡️', '🦜', '🍄', '🚧', '📬', '💾', '🐣', '🥇', '✨', '🖼️', '💻', '🪣', '🐟', '🎭', '🧩', '🔐', '📖', '🎺', '🍿', '🧳', '👾', '🫙', '🌙', '🌋', '🛋️', '🖼️', '🐾', '🥸', '🙌', '🏌️', '🗺️', '🤪', '👾', '⚙️', '📏', '🖍️', '📈', '🫧', '⏰', '🔐', '🔓', '🗝️', '🛡️', '🤝', '🗄️', '📍', '📏', '🏁', '⭐', '🏁', '🔍', '🔮', '📅', '🧐', '🎞️', '😃', '🦢', '🌀', '🪞', '🧟', '✏️', '🏎️', '🎀', '🛎️', '🤿', '🐴', '📞', '👟', '🥣', '🎵', '🦸', '🧃', '🍫', '🧸', '🕹️', '🍦', '📐', '🗞️', '🎢', '🍪', '🍕', '🥫', '🎒', '🏁', '⚗️', '🧶', '🦾', '🪀', '📻', '🎳', '🥤', '🥚', '🧴', '🪥', '🥡', '⚙️', '💗', '⏳', '🪞', '🕹️', '🛰️', '🛡️', '🤖', '🛸', '📻', '🎧', '🏪', '⌚', '📷', '👾', '🌟', '🎼', '🎬', '🔔', '🥒', '🍼', '☃️', '🏕️', '🍿', '🥇', '🦖', '⚙️', '🚂', '🧁', '💡', '🏮', '🌽', '🦜', '🦇', '🌅', '🌈', '🖌️', '📜', '🗺️', '🤡', '🏅', '🎼', '💿', '🍭', '🥔', '🛒', '🧺', '🐷', '🧠', '🧹', '🎛️', '🏆', '🌟', '🖨️', '🚪', '🔥', '💡', '🏛️', '🦢', '🐱', '💻', '🌙', '💎', '🌟', '🎁', '🛒', '🚗', '🚀', '🦸', '🪐', '🏠', '🎢', '🐾', '🎂', '💎', '🛸', '🗝️', '🎸', '🦴', '🪁', '🏰', '🎩', '🐸', '🏮', '🦕', '⚙️', '💠', '⚔️', '🌗', '✨', '🏢', '🛗', '✂️', '🎧', '💿', '🎬', '🏗️', '🛂', '🦀', '🧶', '🛝', '🌟', '⚙️', '🗄️', '🌟', '🖤', '🥈', '🦾', '🧹', '🤫', '⛺', '🎂', '🎡', '🎤', '🛌', '📹', '🧦', '🫧', '🎥', '🍱', '🫑', '🧁', '🧪', '🛎️', '💥', '👾', '💾', '📺', '⚡', '🔀', '📏', '🙃', '🧭', '🧗', '🛋️', '🌠', '🏮', '🧲', '🛶', '🌛', '🔦', '✏️', '🪙', '🦸', '💎', '🎏', '🍀', '📔', '🔷', '🖍️', '📐', '🏰', '🔮', '🧭', '🧺', '🕰️', '🎡', '📸', '🦭', '🐝', '🍯', '🐜', '🫙', '🪵', '🔭', '🪐', '☄️', '🔖', '🛩️', '🦀', '🦾', '🫧', '🪙', '🏙️', '🐶', '🚗', '📷', '⛺', '🚩', '🛸', '🎡', '💗', '🪞', '👑', '🏟️', '🖼️', '🏔️', '🧸', '🌙', '🛞', '🧑‍🚀', '🌍', '🗼', '🐟', '⛴️', '🧳', '🌧️', '🛷', '⛄', '🏮', '🧤', '🌟', '📖', '👑', '⚠️', '🗽', '⛺', '🎈', '⚓', '⛵', '🚤', '🛟', '🐙', '🌲', '🏭', '🧶', '🐾', '⛅', '🎐', '🔭', '🗺️', '🦒', '🦕', '🔍', '🌳', '🕹️', '📚', '🌋', '🌌', '🐠', '💎', '🎵', '🐓', '🦢', '🚂', '🛰️', '⚗️', '🌻', '🐞', '🏙️', '🎡', '🫙', '🎃', '🕯️', '🔦', '🏮', '🦁', '🦇', '🕸️', '☁️', '⭐', '🏮', '🪡', '🦴', '🐹', '🎃', '🎧', '🥁', '🪩', '🪄', '🌈', '⛄', '🌈', '🌟', '❓', '🔑', '🪸', '⚙️', '☀️', '🦌', '🎬', '🏡', '🧸', '🦩', '🛋️', '🌳', '🐾', '🔩', '📱', '🔔', '📷', '🗿', '🕹️', '🖼️', '📲', '☎️', '🪀', '🐚', '🦴', '🛰️', '🍬', '🧶', '🎪', '🧺', '🪐', '🛁', '🦕', '🏠', '🔭', '🧱', '🖋️', '⛄', '🧀', '🗼', '🏆', '💎', '🐴', '🏛️', '🐢', '🐚', '🦁', '🌵', '🔋', '🌩️', '🚪', '🔐', '🐞', '🗺️', '💚', '💙', '💍', '🥈', '🪙', '🌋', '🔮', '🧶', '🍂', '🔎', '🎈', '🧸', '🎂', '🗺️', '🏅', '🏭', '🔭', '🏕️', '🌠', '🪧', '📜', '🎴', '🧠', '💝', '🪀', '🎭', '🧭', '🗯️', '🎖️', '💞', '🎛️', '🎆', '🌈', '🛎️', '🌀', '🛏️', '📮', '💌', '🏕️', '🛩️', '🪂', '🎈', '🌈', '💰', '🎩', '🎀', '🔍', '🌻', '🎁', '🎚️', '🪡', '🎚️', '📀', '🌼', '🐰', '🎀', '🏟️', '🕵️', '🎫', '🔠', '🌌', '🖼️', '🥽', '🏭', '⛄', '🧲', '🔩', '🧊', '🪖', '🕶️', '🏮', '🕹️', '🐋', '🔭', '🪞', '🐕', '🪛', '🧋', '🍧', '🥶', '🚪', '🎱', '👑', '🌟', '🖍️', '🌟', '🧩', '🎀', '🔫', '🛌', '🎨', '🗼', '🤝', '🏅', '🗺️', '🎤', '🔑', '🥊', '🦸', '⏱️', '🛡️', '🐱', '🍿', '🏰', '🎪', '🕶️', '🧭', '⚗️', '☕', '🧰', '🔥', '🤠', '🥇', '🧱', '🤖', '🧸', '🖍️', '🏺', '🪞', '🎨', '🪩', '🍾', '📝', '⏲️', '🧡', '🪑', '🔭', '🐚', '🧸', '🎩', '🚂', '🎞️', '🦕', '🐱', '🛰️', '💡', '🧱', '🌍', '🌛', '🎹', '🐾', '🙃', '🎂', '🗝️', '📔', '💫', '🪐', '🛌', '😀', '⌨️', '🏺', '🛏️', '🖋️', '🪟', '🖍️', '👕', '📋', '🎪', '🦜', '🦃', '🐰', '🔮', '🏆', '🔮', '👑', '🧬', '🏅', '💗', '🍼', '📷', '🛏️', '🎙️', '🍎', '🪙', '🥅', '🤖', '👑', '📜', '🕹️', '🔀', '🎄', '🎭', '📚', '🎲', '🃏', '🛍️', '🔮', '💎', '🧩', '🖼️', '🎧', '📊', '⛰️', '🎯', '🔄', '🌍', '🏎️', '🎉', '🐾', '🏁', '🎲', '🎀', '🦾', '🦹', '🥇', '🎩', '🧙', '🕰️', '🔮', '🏺', '⛄', '⛸️', '🏰', '✨', '🧢', '📒', '🛒', '👒', '🌟', '🗺️', '💗', '😤', '🎙️', '🍿', '🌿', '📜', '💖', '✂️', '🎠', '🎊', '⚙️', '🛡️', '🌪️', '🔴', '🎙️', '🚀', '🎥', '🖼️', '🧸', '💌', '📷', '🌙', '🎂', '🌕', '🐟', '🌻', '🪜', '⛄', '🏭', '📜', '🔐', '🗝️', '🦋', '🕵️'];
 const CLUB_FREE = ['🛋️', '🪴', '🧸'];
 const WALLS = ['#81d4fa', '#ce93d8', '#a5d6a7', '#ffcc80', '#f48fb1', '#fff59d', '#90a4ae'];
 function clubSave() { return readSave('gfClubhouse') || { placed: {}, wall: 0 }; }
@@ -14384,6 +14388,7 @@ function show(i) {
   s7AfterShow(i);   // 🐾🎹🌙🎂 the seven newest secrets
   r5AfterShow(i);   // 🧸💌📸🌙🎂 the five cozy rooms
   tr5AfterShow(i);   // ⏰ the five secret time rooms
+  sv4AfterShow(i);   // 🗝️ a golden key, 🕵️ Agent Mini Max, the 🔐 Vault button
   s8AfterShow(i);   // ✨🔦😴 Midnight Mode 2: the Robo constellation, flashlight smiley stars, goodnight reset
 }
 function updateButtons() { prevB.disabled = false; prevB.classList.toggle('off', cur === 0); nextB.disabled = false; nextB.classList.toggle('off', cur === PAGES.length - 1); }
@@ -15245,6 +15250,7 @@ function s7AfterShow(i) {
   s7LostCheck();
 }
 function s7Click(e) {
+  if (sv4Click(e)) return true;   // 🔐🗝️🕵️ Secrets 4: golden keys, Agent Mini Max, the Vault door (and it counts quick title taps)
   if (s8Click(e)) return true;   // ✨ constellation stars, 🔦 smiley stars
   const t = e.target;
   const paw = t.closest('[data-s7paw]'); if (paw) { s7PawTap(paw); return true; }
@@ -15254,6 +15260,262 @@ function s7Click(e) {
   if (j) { s7Tone(880, 0.1, 'sine', 0.04); ({ lost: s7LostHints, bday: s7BdayBox, nap: () => s7NapSpot(false), diary: s7Diary, wish: s8WishList })[j.dataset.s7j](); return true; }
   return false;
 }
+
+// ===== 🔐 SECRETS 4: 🚪 the Hidden Door (tap the cover title 5 times fast) → the Secret Vault, 🗝️ 10 Golden Keys, 🔤 3 magic words, 🕵️ Agent Mini Max =====
+// Save: localStorage.gfSecrets4 = { vault: true, keys: [game files], words: { SPROCKET: 1 }, agent: times found, agentDay: 'Y-M-D', chest: true }
+// The Vault is an overlay room: it is NOT in PAGES, the Contents list or the page order (only the cover door or the Contents 🔐 button open it).
+const SV4_KEYS = ['robojump5.html', 'robocity3d.html', 'sparks.html', 'castle.html', 'beatparty.html', 'robopinball.html', 'dragonrace.html', 'rockyoutdoors.html', 'minirobo.html', 'cozycorner.html'];   // 🤫 one tiny golden key on each of these game pages
+const SV4_WORDS = [['SPROCKET', '🦋', 'Butterflies! Captain Sprocket says: EEP! ...oh wait, I like butterflies now!'], ['WILLY', '💜', 'Willy the giant butterfly swoops by: Thank you for the hug!'], ['PURR', '🛡️', 'Purr Armor! Super Kit Kat is protecting the Game Factory!']];
+function sv4Save() {
+  const s = readSave('gfSecrets4'), v = s && typeof s === 'object' && !Array.isArray(s) ? s : {};
+  v.vault = !!v.vault; v.chest = !!v.chest;
+  v.keys = Array.isArray(v.keys) ? v.keys.filter((f, k, a) => SV4_KEYS.includes(f) && a.indexOf(f) === k) : [];
+  if (!v.words || typeof v.words !== 'object' || Array.isArray(v.words)) v.words = {};
+  v.agent = Math.max(0, Math.floor(+v.agent || 0)); v.agentDay = String(v.agentDay || '');
+  return v;
+}
+function sv4Put(s) { try { localStorage.setItem('gfSecrets4', JSON.stringify(s)); } catch (_) {} }
+function sv4Coins(n) { try { const c = readSave('gfCoins') || {}; c.robojump = (c.robojump || 0) + n; localStorage.setItem('gfCoins', JSON.stringify(c)); } catch (_) {} }   // 🪙 for the Bundle Room (like the other book rewards)
+function sv4Chime() { r5Notes([1319, 1760, 2093], 0.09, 0.035, 'sine'); }
+function sv4Creak() { r5Tone(200, 0.55, 0.03, 'triangle'); r5Tone(160, 0.7, 0.03, 'triangle', 0.3); r5Tone(120, 0.8, 0.025, 'triangle', 0.65); setTimeout(() => r5Notes([523, 659, 784, 1046], 0.12, 0.03, 'sine'), 1100); }
+function sv4Purr(sec = 2.8) {   // a soft rumbly purr: one low note that gently swells up and down ~22 times a second
+  const a = audio(); if (!a) return;
+  try {
+    const o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+    o.type = 'triangle'; o.frequency.setValueAtTime(78, t); g.gain.setValueAtTime(0.0001, t);
+    for (let k = 0; k * 0.045 < sec; k++) { const at = k * 0.045, env = Math.max(0, Math.min(1, at / 0.5, (sec - at) / 0.6)); g.gain.linearRampToValueAtTime(0.0002 + 0.05 * env, t + at + 0.02); g.gain.linearRampToValueAtTime(0.0002 + 0.012 * env, t + at + 0.045); }
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + sec + 0.1);
+  } catch (_) {}
+}
+// 🎨 the new friends (all drawn here, in SVG)
+const SV4_MAX = '<svg viewBox="0 0 60 64" width="100%" height="100%"><rect x="16" y="40" width="28" height="18" rx="7" fill="#ff8f00" stroke="#8d4a00" stroke-width="2.5"/><rect x="21" y="45" width="18" height="7" rx="3" fill="#ffcc80"/><rect x="6" y="6" width="48" height="38" rx="14" fill="#ffa726" stroke="#8d4a00" stroke-width="2.5"/><rect x="12" y="13" width="36" height="22" rx="9" fill="#26323a"/><circle cx="23" cy="24" r="5" fill="#fff"/><circle cx="37" cy="24" r="5" fill="#fff"/><circle cx="24" cy="25" r="2.4" fill="#26323a"/><circle cx="38" cy="25" r="2.4" fill="#26323a"/><path d="M26 31 Q30 33 34 31" stroke="#80deea" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="3" cy="26" r="4" fill="#ffa726" stroke="#8d4a00" stroke-width="2"/><circle cx="57" cy="26" r="4" fill="#ffa726" stroke="#8d4a00" stroke-width="2"/></svg>';
+const SV4_SPROCKET = '<svg viewBox="0 0 80 96" width="100%" height="100%"><path d="M18 22 l4 -9 l4 6 l5 -8 l4 7 l5 -8 l5 8 l4 -7 l5 8 l4 -6 l4 9 Z" fill="#e53935" stroke="#7f0000" stroke-width="2" stroke-linejoin="round"/><rect x="17" y="20" width="46" height="7" rx="2" fill="#bdbdbd" stroke="#616161" stroke-width="1.5"/><circle cx="40" cy="15" r="3" fill="#ffd740"/><rect x="14" y="27" width="52" height="36" rx="10" fill="#b0bec5" stroke="#37474f" stroke-width="2.5"/><circle cx="30" cy="43" r="6" fill="#fff"/><circle cx="50" cy="43" r="6" fill="#fff"/><circle cx="31" cy="44" r="3" fill="#263238"/><circle cx="51" cy="44" r="3" fill="#263238"/><path d="M33 55 Q40 59 47 55" stroke="#37474f" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="24" y="64" width="32" height="20" rx="6" fill="#90a4ae" stroke="#37474f" stroke-width="2.5"/><circle cx="40" cy="74" r="4" fill="#ffd740"/><rect x="26" y="84" width="8" height="9" rx="3" fill="#607d8b"/><rect x="46" y="84" width="8" height="9" rx="3" fill="#607d8b"/></svg>';
+const SV4_WILLY = '<svg viewBox="0 0 220 150" width="100%" height="100%"><g stroke="#2a1a3a" stroke-width="3" stroke-linejoin="round"><path class="wL" d="M108 70 C80 10 20 0 10 30 C2 58 40 78 108 78 Z" fill="#7e57c2"/><path class="wL" d="M108 80 C60 84 24 110 40 134 C56 152 96 128 108 86 Z" fill="#ec407a"/><path class="wR" d="M112 70 C140 10 200 0 210 30 C218 58 180 78 112 78 Z" fill="#42a5f5"/><path class="wR" d="M112 80 C160 84 196 110 180 134 C164 152 124 128 112 86 Z" fill="#ab47bc"/></g><g stroke="#2a1a3a" stroke-width="2" fill="none" opacity=".85"><path d="M108 72 L30 28 M108 74 L60 18 M108 76 L22 56"/><path d="M112 72 L190 28 M112 74 L160 18 M112 76 L198 56"/><path d="M108 84 L48 122 M108 86 L80 134"/><path d="M112 84 L172 122 M112 86 L140 134"/></g><g fill="#fff" opacity=".35"><circle cx="50" cy="36" r="9"/><circle cx="170" cy="36" r="9"/><circle cx="62" cy="116" r="6"/><circle cx="158" cy="116" r="6"/></g><ellipse cx="110" cy="80" rx="8" ry="34" fill="#4a2c5e" stroke="#2a1a3a" stroke-width="2"/><circle cx="110" cy="44" r="11" fill="#5e3a74" stroke="#2a1a3a" stroke-width="2"/><circle cx="106" cy="42" r="2.6" fill="#fff"/><circle cx="114" cy="42" r="2.6" fill="#fff"/><path d="M106 48 Q110 51 114 48" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M106 34 Q98 18 92 16 M114 34 Q122 18 128 16" stroke="#2a1a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="92" cy="16" r="3.5" fill="#ff80ab"/><circle cx="128" cy="16" r="3.5" fill="#ff80ab"/></svg>';
+const SV4_KITKAT = '<svg viewBox="0 0 100 110" width="100%" height="100%"><path d="M30 54 Q8 86 12 104 Q50 96 88 104 Q92 86 70 54 Z" fill="#e53935" stroke="#8e0000" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="50" cy="78" rx="22" ry="22" fill="#ffa040" stroke="#a0410d" stroke-width="2.5"/><path d="M33 70 q6 3 0 7 M67 70 q-6 3 0 7 M36 88 q5 3 0 6 M64 88 q-5 3 0 6" stroke="#c75b12" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 86 C40 78 42 70 50 75 C58 70 60 78 50 86 Z" fill="#ff4f81" stroke="#fff" stroke-width="2"/><path d="M22 30 L26 6 L42 20 Z M78 30 L74 6 L58 20 Z" fill="#ffa040" stroke="#a0410d" stroke-width="2.5" stroke-linejoin="round"/><path d="M27 22 L28 12 L36 19 Z M73 22 L72 12 L64 19 Z" fill="#ffccbc"/><circle cx="50" cy="38" r="26" fill="#ffa040" stroke="#a0410d" stroke-width="2.5"/><path d="M40 16 q2 6 0 9 M50 13 l0 9 M60 16 q-2 6 0 9 M26 38 l7 1 M74 38 l-7 1" stroke="#c75b12" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="40" cy="38" rx="4.5" ry="5.5" fill="#3e2723"/><ellipse cx="60" cy="38" rx="4.5" ry="5.5" fill="#3e2723"/><circle cx="41.5" cy="36" r="1.6" fill="#fff"/><circle cx="61.5" cy="36" r="1.6" fill="#fff"/><path d="M47 45 L53 45 L50 48 Z" fill="#ff8a80"/><path d="M44 50 Q50 55 56 50" stroke="#3e2723" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M30 46 L18 44 M30 49 L18 51 M70 46 L82 44 M70 49 L82 51" stroke="#5d4037" stroke-width="1.5"/></svg>';
+(function sv4CSS() {
+  const st = document.createElement('style'); st.id = 'sv4CSS';
+  st.textContent = `
+  .cover h1.sv4Wig { animation: sv4Wig .45s ease-out; }
+  @keyframes sv4Wig { 0% { transform: scale(1) } 25% { transform: scale(var(--sv4s,1.05)) rotate(calc(var(--sv4a,2deg) * -1)) } 55% { transform: scale(var(--sv4s,1.05)) rotate(var(--sv4a,2deg)) } 100% { transform: scale(1) rotate(0) } }
+  .sv4Door { position: absolute; left: 50%; top: 50%; width: 120px; height: 170px; margin: -85px 0 0 -60px; z-index: 12; cursor: pointer; perspective: 500px; }
+  .sv4Door .fr { position: absolute; inset: 0; border-radius: 60px 60px 6px 6px; background: radial-gradient(circle at 50% 60%, #fff8e1, #ffd54f 40%, #ff8f00 80%); border: 6px solid #5d4037; box-shadow: 0 0 26px #ffd740; display: flex; align-items: center; justify-content: center; font-size: 46px; }
+  .sv4Door .lf { position: absolute; inset: 0; border-radius: 60px 60px 6px 6px; background: repeating-linear-gradient(90deg, #8d6e63 0 14px, #795548 14px 16px); border: 6px solid #5d4037; transform-origin: left center; transition: transform 1.3s ease-in-out; }
+  .sv4Door .lf::after { content: ''; position: absolute; right: 12px; top: 52%; width: 12px; height: 12px; border-radius: 50%; background: #ffd740; box-shadow: 0 0 0 2px #8d5300; }
+  .sv4Door.open .lf { transform: rotateY(-105deg); }
+  .sv4Door small { position: absolute; left: -30px; right: -30px; bottom: -26px; font: bold 15px "Comic Sans MS", sans-serif; color: #fff; text-shadow: 0 1px 3px #000; }
+  .sv4Key { position: absolute; z-index: 8; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; opacity: .92; filter: sepia(1) saturate(5) hue-rotate(-8deg) brightness(1.1) drop-shadow(0 0 3px #ffd740) drop-shadow(0 0 1px #fff8e1); }
+  .sv4Key span { display: inline-block; animation: sv4Glint 3.5s ease-in-out infinite; }
+  .sv4K0 { right: -12px; bottom: -12px; } .sv4K0 span { transform: rotate(-35deg); }
+  .sv4K1 { left: -12px; bottom: -12px; } .sv4K1 span { transform: rotate(40deg) scaleX(-1); }
+  .sv4K2 { right: -12px; top: -12px; } .sv4K2 span { transform: rotate(-120deg); }
+  .sv4K3 { left: -12px; bottom: 30%; } .sv4K3 span { transform: rotate(80deg); }
+  @keyframes sv4Glint { 0%, 100% { filter: brightness(1) } 50% { filter: brightness(1.35) } }
+  .sv4Spark { position: fixed; z-index: 9990; pointer-events: none; font-size: 18px; animation: sv4Spark 1s ease-out forwards; }
+  @keyframes sv4Spark { from { transform: translate(0,0) scale(.6); opacity: 1 } to { transform: translate(var(--dx), var(--dy)) scale(1.1); opacity: 0 } }
+  .sv4Max { position: absolute; z-index: 9; width: 44px; height: 44px; padding: 4px; box-sizing: border-box; cursor: pointer; }
+  .sv4Max i { display: block; width: 100%; height: 100%; animation: sv4Peek 4s ease-in-out infinite; }   /* only the picture peeks: the tap box stays still */
+  .sv4Max.mL { left: -10px; bottom: 16%; --px: -14px; } .sv4Max.mR { right: -10px; top: 22%; --px: 14px; } .sv4Max.mB { left: 20%; bottom: -12px; --py: 14px; } .sv4Max.mT { right: 24%; top: -6px; --py: -14px; }
+  @keyframes sv4Peek { 0%, 100% { transform: translate(var(--px,0), var(--py,0)) } 35%, 70% { transform: translate(0,0) } }
+  .sv4Psst { position: absolute; z-index: 10; background: #fff; color: #5d4037; border: 3px solid #ffa726; border-radius: 16px; padding: 6px 12px; font: bold 15px "Comic Sans MS", sans-serif; max-width: 220px; box-shadow: 0 4px 10px rgba(0,0,0,.25); pointer-events: none; animation: sv4Pop .3s ease-out; }
+  @keyframes sv4Pop { from { transform: scale(.4); opacity: 0 } to { transform: scale(1); opacity: 1 } }
+  .sv4Fly { position: fixed; z-index: 9980; pointer-events: none; font-size: 30px; left: -60px; animation: sv4Fly linear forwards; }
+  @keyframes sv4Fly { 0% { transform: translate(0, 0) } 25% { transform: translate(28vw, -40px) } 50% { transform: translate(56vw, 30px) } 75% { transform: translate(84vw, -30px) } 100% { transform: translate(112vw, 10px) } }
+  .sv4Friend { position: fixed; z-index: 9985; left: 50%; bottom: 10px; width: 110px; height: 130px; margin-left: -55px; pointer-events: none; animation: sv4Up 4.6s ease-in-out forwards; }
+  .sv4Friend .say { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); width: 240px; background: #fff; color: #333; border: 3px solid #7e57c2; border-radius: 16px; padding: 6px 10px; font: bold 16px "Comic Sans MS", sans-serif; text-align: center; }
+  @keyframes sv4Up { 0% { transform: translateY(160px) } 12%, 85% { transform: translateY(0) } 100% { transform: translateY(170px) } }
+  .sv4Willy { position: fixed; z-index: 9984; pointer-events: none; width: 260px; height: 180px; left: -280px; top: 18vh; animation: sv4Swoop 5s ease-in-out forwards; }
+  .sv4Willy .wL { transform-origin: 108px 78px; animation: sv4FlapL .5s ease-in-out infinite alternate; } .sv4Willy .wR { transform-origin: 112px 78px; animation: sv4FlapR .5s ease-in-out infinite alternate; }
+  @keyframes sv4FlapL { to { transform: scaleX(.6) } } @keyframes sv4FlapR { to { transform: scaleX(.6) } }
+  @keyframes sv4Swoop { 0% { transform: translate(0, 0) rotate(8deg) } 35% { transform: translate(45vw, 30vh) rotate(-4deg) } 60% { transform: translate(70vw, 8vh) rotate(6deg) } 100% { transform: translate(calc(100vw + 300px), -10vh) rotate(-6deg) } }
+  .sv4Heart { position: fixed; z-index: 9983; pointer-events: none; font-size: 22px; animation: sv4Fall 2.6s ease-in forwards; }
+  @keyframes sv4Fall { from { transform: translateY(0); opacity: 1 } to { transform: translateY(45vh) rotate(20deg); opacity: 0 } }
+  .sv4Armor { position: fixed; z-index: 9970; pointer-events: none; border-radius: 40px; border: 5px solid rgba(206,147,216,.9); background: radial-gradient(ellipse at 50% 50%, rgba(186,104,200,0) 55%, rgba(186,104,200,.35) 85%, rgba(225,190,231,.55)); box-shadow: 0 0 30px 10px rgba(171,71,188,.55), inset 0 0 40px rgba(225,190,231,.7); animation: sv4Armor 5s ease-in-out forwards; }
+  @keyframes sv4Armor { 0% { opacity: 0; transform: scale(1.08) } 12% { opacity: 1; transform: scale(1) } 50% { opacity: .85 } 88% { opacity: 1 } 100% { opacity: 0; transform: scale(1.03) } }
+  .sv4Vault { position: fixed; inset: 0; z-index: 60; background: rgba(20,8,30,.82); display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .sv4Room { position: relative; width: min(760px, 100%); max-height: 100%; overflow: auto; border-radius: 22px; padding: 16px 18px 20px; background: radial-gradient(ellipse at 50% 0%, #6d4c41, #3e2723 70%); border: 6px solid #ffb300; box-shadow: 0 0 40px rgba(255,193,7,.45); color: #fff8e1; font-family: "Comic Sans MS", "Chalkboard SE", sans-serif; text-align: center; }
+  .sv4Room h2 { margin: 2px 0; color: #ffd740; font-size: 32px; text-shadow: 2px 2px 0 #3e1f00, 0 0 14px rgba(255,215,64,.6); }
+  .sv4Room .sub { margin: 0 0 8px; font-size: 16px; }
+  .sv4Shelf { display: flex; justify-content: space-around; padding: 4px 6px 8px; margin: 4px 0; border-bottom: 10px solid #8d6e63; box-shadow: 0 6px 0 #4e342e; font-size: 30px; }
+  .sv4Shelf span { filter: drop-shadow(0 0 6px #ffe082); animation: sv4Glow 4s ease-in-out infinite; }
+  @keyframes sv4Glow { 0%, 100% { filter: drop-shadow(0 0 4px #ffe082) } 50% { filter: drop-shadow(0 0 12px #ffd740) } }
+  .sv4Box { margin: 12px 0 0; padding: 10px; border-radius: 16px; background: rgba(255,248,225,.1); border: 2px dashed rgba(255,215,64,.6); }
+  .sv4Box h3 { margin: 0 0 6px; color: #ffd740; font-size: 20px; }
+  .sv4Slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .sv4Slots span { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; background: #2b1a14; border: 3px solid #6d4c41; }
+  .sv4Slots span.got { background: radial-gradient(#fff59d, #ffb300); border-color: #fff8e1; }
+  .sv4Slots span.no { color: rgba(255,255,255,.25); font-size: 18px; }
+  .sv4Btn { display: inline-block; margin: 6px 4px 0; padding: 9px 18px; border-radius: 999px; background: #ffd740; color: #4e2a00; font-weight: bold; font-size: 17px; cursor: pointer; box-shadow: 0 3px 0 #b8860b; }
+  .sv4Chest { font-size: 64px; display: block; line-height: 1.1; } .sv4Chest.op { animation: sv4Pop .5s ease-out; }
+  .sv4Desk { display: flex; align-items: center; gap: 12px; justify-content: center; text-align: left; }
+  .sv4Desk .mx { width: 70px; height: 74px; flex-shrink: 0; }
+  .sv4Words div { margin: 3px 0; font-size: 16px; } .sv4Words b { color: #ffd740; letter-spacing: 2px; }
+  .sv4Close { position: sticky; top: 0; float: right; margin: -6px -8px 0 0; z-index: 2; width: 44px; height: 44px; border-radius: 50%; background: #fff8e1; color: #4e342e; font-size: 22px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .tropBtn.sv4VBtn { background: linear-gradient(135deg, #4e342e, #ffb300); color: #fff8e1; }
+  @media (prefers-reduced-motion: reduce) { .sv4Key span, .sv4Shelf span, .sv4Max i { animation: none; } }`;
+  document.head.appendChild(st);
+})();
+// 🚪 the Hidden Door: 5 quick taps on the yellow title (inside ~3 seconds). Slow taps still count for the 10-tap Talking Book.
+let sv4Taps = [];
+function sv4NormalBook() { return !backMode && !endMode && !ulMode && !musicMode && !foodMode && !xfMode; }
+function sv4TitleTap(h) {
+  const now = Date.now(); sv4Taps = sv4Taps.filter(t => now - t < 3000); sv4Taps.push(now);
+  const n = sv4Taps.length;
+  h.style.setProperty('--sv4a', (n * 2.5) + 'deg'); h.style.setProperty('--sv4s', String(1 + n * 0.035));
+  h.classList.remove('sv4Wig'); void h.offsetWidth; h.classList.add('sv4Wig');
+  if (n >= 5) { sv4Taps = []; setTimeout(sv4DoorOpen, 250); }
+}
+function sv4DoorOpen() {
+  const pg = book.querySelector('.page.top.cover'); if (!pg || cur !== 0) return;
+  let d = pg.querySelector('.sv4Door');
+  if (!d) { pg.insertAdjacentHTML('beforeend', '<div class="sv4Door" data-sv4vault="1"><div class="fr">🔐</div><div class="lf"></div><small>🚪 A secret door! Tap to go in!</small></div>'); d = pg.querySelector('.sv4Door'); }
+  sv4Creak(); requestAnimationFrame(() => requestAnimationFrame(() => d.classList.add('open')));
+  const s = sv4Save(), first = !s.vault;
+  if (first) { s.vault = true; sv4Put(s); r5Trophy('secretVault', 'The Hidden Door'); setTimeout(() => sv4Vault(true), 1500); }   // the first time it pulls you right in
+}
+// 🗝️ the golden keys
+function sv4KeyTap(el) {
+  const f = el.dataset.sv4key, s = sv4Save(); if (!SV4_KEYS.includes(f) || s.keys.includes(f)) { el.remove(); return; }
+  s.keys.push(f); sv4Put(s);
+  const r = el.getBoundingClientRect(); sv4Sparkle(r.left + r.width / 2, r.top + r.height / 2, 12); el.remove(); sv4Chime();
+  const n = s.keys.length; mfToast(`🗝️ Golden Key ${n}/10!`);
+  if (n >= SV4_KEYS.length) {
+    r5Trophy('goldenKeys', 'Golden Key Master');
+    setTimeout(() => { r5Notes([784, 988, 1175, 1568], 0.13, 0.03); mfToast(s.vault ? '🗝️ ALL 10 keys! A treasure chest is waiting in the Secret Vault!' : '🗝️ ALL 10 keys! Now find the hidden door on the cover: tap the title 5 times!'); }, 1400);
+    r5Say(s.vault ? 'You found all ten golden keys! Go open the treasure chest in the Secret Vault!' : 'You found all ten golden keys! Now find the hidden door on the cover! Tap the title five times!');
+  } else r5Say(`Golden key ${n}!`);
+}
+function sv4Sparkle(x, y, n) {
+  for (let k = 0; k < n; k++) { const d = document.createElement('div'); d.className = 'sv4Spark'; d.textContent = ['✨', '⭐', '💛'][k % 3];
+    const a = k / n * Math.PI * 2, r = 40 + (k % 3) * 18; d.style.left = (x - 9) + 'px'; d.style.top = (y - 9) + 'px'; d.style.setProperty('--dx', Math.cos(a) * r + 'px'); d.style.setProperty('--dy', Math.sin(a) * r + 'px');
+    document.body.appendChild(d); setTimeout(() => d.remove(), 1100); }
+}
+// 🕵️ Agent Mini Max: hides on a different page every day (game pages + rooms, never the cover, Contents, End or a locked page)
+function sv4AgentPages() {
+  const out = []; GAMES.forEach((g, k) => { if (!g.secret) out.push(k + 2); });
+  const skip = [GLITCH_PAGE(), MOON_PAGE(), FISHY_PAGE(), SUNRISE_PAGE(), STAIR_PAGE(), SNOW_PAGE()];
+  for (let p = TROPHY_PAGE(); p < PAGES.length - 1; p++) if (!skip.includes(p)) out.push(p);
+  return out;
+}
+function sv4AgentPage() { const L = sv4AgentPages(); return L[gRoboHash('agent-mini-max-' + today()) % L.length]; }
+function sv4PageName(p) {
+  if (p >= 2 && p < GAMES.length + 2) return GAMES[p - 2].name;
+  try { const w = document.createElement('div'); w.innerHTML = PAGES[p](); const h = w.querySelector('h2'); return h ? h.textContent : ''; } catch (_) { return ''; }
+}
+function sv4Letter(p) { const m = /[A-Za-z0-9]/.exec(sv4PageName(p)); return m ? m[0].toUpperCase() : '?'; }
+function sv4MaxTap(el) {
+  const s = sv4Save(), pg = el.closest('.page');
+  if (s.agentDay !== today()) {
+    s.agentDay = today(); s.agent++; sv4Put(s); sv4Coins(5);
+    if (s.agent >= 3) r5Trophy('agentMiniMax', 'Secret Agent Mini Max');
+  }
+  sv4Chime();
+  if (pg && !pg.querySelector('.sv4Psst')) {
+    const er = el.getBoundingClientRect(), pr = pg.getBoundingClientRect(), b = document.createElement('div'); b.className = 'sv4Psst';
+    b.innerHTML = `psst... you found me! Agent Mini Max reporting! 🕵️<br><small>🪙 +5 coins · found ${s.agent} time${s.agent === 1 ? '' : 's'}</small>`;
+    const lx = er.left + er.width / 2 - pr.left < pr.width / 2 ? er.right - pr.left + 6 : er.left - pr.left - 236; b.style.left = Math.max(4, Math.min(pr.width - 230, lx)) + 'px'; b.style.top = Math.max(4, Math.min(pr.height - 100, er.top - pr.top - 20)) + 'px';
+    pg.appendChild(b); setTimeout(() => { b.remove(); el.remove(); }, 4200);
+  }
+  speak('psst... you found me! Agent Mini Max reporting!', 1.9, 0.85);   // a tiny whisper-y voice
+}
+function sv4AfterShow(i) {
+  if (!sv4NormalBook()) return;
+  const pg = book.querySelector('.page.top'); if (!pg) return;
+  const s = sv4Save(), g = i >= 2 ? GAMES[i - 2] : null;
+  if (g && !(g.secret && !secretOpen()) && pg.classList.contains('game')) {
+    const k = SV4_KEYS.indexOf(g.file), pic = pg.querySelector('.pic');
+    if (k >= 0 && pic && !s.keys.includes(g.file) && !pic.querySelector('.sv4Key')) pic.insertAdjacentHTML('beforeend', `<span class="sv4Key sv4K${k % 4}" data-sv4key="${g.file}" title="✨"><span>🗝️</span></span>`);
+  }
+  if (i === 1 && s.vault && pg.classList.contains('contents')) { const tb = pg.querySelector('.tropBtns'); if (tb && !tb.querySelector('.sv4VBtn')) tb.insertAdjacentHTML('beforeend', '<span class="tropBtn sv4VBtn" data-sv4vault="1">🔐 Secret Vault</span>'); }
+  if (i > 0 && i === sv4AgentPage() && s.agentDay !== today() && !pg.querySelector('.sv4Max')) {
+    const sides = ['mL', 'mR', 'mB', 'mT'], m = document.createElement('span');
+    m.className = 'sv4Max ' + sides[gRoboHash('max-side-' + today()) % 4]; m.dataset.sv4max = '1'; m.title = 'psst...'; m.innerHTML = '<i>' + SV4_MAX + '</i>'; pg.appendChild(m);
+  }
+}
+function sv4Click(e) {
+  const t = e.target;
+  if (t.closest('.sv4Psst')) return true;
+  const k = t.closest('[data-sv4key]'); if (k) { sv4KeyTap(k); return true; }
+  const m = t.closest('[data-sv4max]'); if (m) { sv4MaxTap(m); return true; }
+  if (t.closest('[data-sv4vault]')) { sv4Vault(false); return true; }
+  if (cur === 0 && sv4NormalBook()) { const h = t.closest('.page.cover h1'); if (h) sv4TitleTap(h); }   // ...then the Talking Book's tap counter still runs too
+  return false;
+}
+// 🔐 the Secret Vault (an overlay room, so it never shows up in the page order)
+function sv4VaultInner() {
+  const s = sv4Save(), n = s.keys.length, all = n >= SV4_KEYS.length, ap = sv4AgentPage();
+  const slots = SV4_KEYS.map(f => s.keys.includes(f) ? '<span class="got">🗝️</span>' : '<span class="no">?</span>').join('');
+  const chest = !all ? `<div style="font-size:15px;margin-top:6px">🧰 Find all 10 golden keys to open the treasure chest! They're hiding on game pages. Look in the corners of the pictures! 🔎</div>`
+    : !s.chest ? `<span class="sv4Chest">🧰</span><span class="sv4Btn" data-sv4chest="1">🗝️ Open the treasure chest!</span>`
+    : `<span class="sv4Chest">🎁</span><div>📒 Golden Book cover (in the 🛍️ Store) · 🪙 100 coins · 🏆 Golden Key Master</div><span class="sv4Btn" data-sv4gold="1">${(stSave().use.cover || '') === 'goldenbook' ? '✅ Golden Book cover is ON' : '📒 Put on the Golden Book cover'}</span>`;
+  const today4 = s.agentDay === today();
+  const hint = today4 ? 'You already found him today! He hides somewhere new tomorrow. 🌙' : `Today he's hiding on a page that starts with <b style="font-size:22px;color:#ffd740">${sv4Letter(ap)}</b> ${ap < GAMES.length + 2 ? '(a game page)' : '(a room page)'}`;
+  const words = SV4_WORDS.map(([w, ic, line]) => s.words[w] ? `<div>${ic} <b>${w}</b>: ${line}</div>` : '<div>🔒 <b>? ? ?</b> a secret magic word nobody has found yet...</div>').join('');
+  return `<span class="sv4Close" data-sv4close="1">✖</span><h2>🔐 Secret Vault</h2><p class="sub">Shh... you found the secret treasure room! 🤫</p>
+    <div class="sv4Shelf"><span>💎</span><span>👑</span><span style="animation-delay:-1s">🔮</span><span>🏆</span><span style="animation-delay:-2s">🪙</span></div>
+    <div class="sv4Shelf"><span style="animation-delay:-.5s">📜</span><span>🧸</span><span style="animation-delay:-1.5s">🌟</span><span>🏺</span><span style="animation-delay:-2.5s">💍</span></div>
+    <div class="sv4Box"><h3>🗝️ Golden Key Board: ${n}/10</h3><div class="sv4Slots">${slots}</div>${chest}</div>
+    <div class="sv4Box"><h3>🕵️ Agent HQ</h3><div class="sv4Desk"><div class="mx">${SV4_MAX}</div><div>Mini Max's secret desk 🗂️☕<br>You found Agent Mini Max <b style="color:#ffd740">${s.agent}</b> time${s.agent === 1 ? '' : 's'}!<br>🕵️ Where's Mini Max today? ${hint}</div></div></div>
+    <div class="sv4Box sv4Words"><h3>🔤 Secret Magic Words</h3>${words}<div style="font-size:13px;opacity:.8;margin-top:4px">Type a magic word on the keyboard, or in the 🔮 box on the Fortune page.</div></div>`;
+}
+function sv4Vault(first) {
+  if (document.querySelector('.sv4Vault')) return;
+  const O = document.createElement('div'); O.className = 'sv4Vault'; O.innerHTML = `<div class="sv4Room">${sv4VaultInner()}</div>`;
+  document.body.appendChild(O);
+  O.addEventListener('click', e => {
+    e.stopPropagation();
+    if (e.target.closest('[data-sv4close]') || e.target === O) { O.remove(); return; }
+    if (e.target.closest('[data-sv4chest]')) { sv4OpenChest(O); return; }
+    if (e.target.closest('[data-sv4gold]')) { stUse('cover', '', 'goldenbook'); sv4Chime(); sv4Draw(); if (cur === 0) show(0); return; }
+  });
+  sv4Chime(); r5Say(first ? 'You found the secret door! Welcome to the Secret Vault!' : 'Welcome back to the Secret Vault!');
+}
+function sv4Draw() { const r = document.querySelector('.sv4Vault .sv4Room'); if (r) { const y = r.scrollTop; r.innerHTML = sv4VaultInner(); r.scrollTop = y; } }
+function sv4OpenChest(O) {
+  const s = sv4Save(); if (s.keys.length < SV4_KEYS.length) return;
+  if (!s.chest) {
+    s.chest = true; sv4Put(s); sv4Coins(100);
+    const st = stSave(); if (!st.owned.includes('cv-goldenbook')) { st.owned.push('cv-goldenbook'); stWrite(st); }   // 📒 free Golden Book cover, owned in the Store
+    r5Trophy('goldenKeys', 'Golden Key Master');
+  }
+  sv4Draw(); const c = O.querySelector('.sv4Chest'); if (c) c.classList.add('op');
+  r5Notes([523, 659, 784, 1046, 1318, 1568], 0.14, 0.035, 'sine');
+  const r = c ? c.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+  for (let k = 0; k < 3; k++) setTimeout(() => sv4Sparkle(r.left + r.width / 2, r.top + r.height / 2, 14), k * 350);
+  r5Say('The treasure chest is open! You got the Golden Book cover and one hundred coins!');
+}
+// 🔤 3 new magic words (they join the old ones: ZIP, HAPPY HEARTS, GRUMPY HEARTS... all still work)
+function sv4Word(w) { const s = sv4Save(); if (!s.words[w]) { s.words[w] = 1; sv4Put(s); } if (SV4_WORDS.every(x => s.words[x[0]])) r5Trophy('magicWords3', 'Secret Word Wizard'); sv4Draw(); }
+function sv4Friend(svg, say, color) {
+  const f = document.createElement('div'); f.className = 'sv4Friend'; f.innerHTML = `<div class="say" style="border-color:${color}">${say}</div>${svg}`;
+  document.body.appendChild(f); setTimeout(() => f.remove(), 4700);
+}
+function sv4Butterflies() {
+  sv4Word('SPROCKET');
+  for (let k = 0; k < 14; k++) setTimeout(() => { const b = document.createElement('div'); b.className = 'sv4Fly'; b.textContent = '🦋';
+    b.style.top = (10 + (k * 37) % 70) + 'vh'; b.style.animationDuration = (4 + (k % 4) * 0.6) + 's'; b.style.fontSize = (22 + (k % 3) * 8) + 'px';
+    if (k % 2) b.style.filter = 'hue-rotate(' + (k * 40) + 'deg)'; document.body.appendChild(b); setTimeout(() => b.remove(), 6800); }, k * 160);
+  setTimeout(() => sv4Friend(SV4_SPROCKET, '👑 EEP! ...oh wait, I like butterflies now! 🦋', '#e53935'), 600);
+}
+function sv4WillyGo() {
+  sv4Word('WILLY');
+  const w = document.createElement('div'); w.className = 'sv4Willy'; w.innerHTML = SV4_WILLY + '<div class="say" style="position:absolute;top:-34px;left:20px;background:#fff;color:#6a1b9a;border:3px solid #ab47bc;border-radius:14px;padding:4px 10px;font:bold 16px \'Comic Sans MS\',sans-serif;white-space:nowrap">💜 Thank you for the hug!</div>';
+  document.body.appendChild(w); setTimeout(() => w.remove(), 5200);
+  for (let k = 0; k < 26; k++) setTimeout(() => { const r = w.getBoundingClientRect(); if (!r.width) return; const h = document.createElement('div'); h.className = 'sv4Heart'; h.textContent = ['💜', '💗', '💙', '🩷'][k % 4];
+    h.style.left = (r.left + r.width * (0.3 + Math.random() * 0.4)) + 'px'; h.style.top = (r.top + r.height * 0.6) + 'px'; document.body.appendChild(h); setTimeout(() => h.remove(), 2700); }, 300 + k * 170);
+  r5Notes([659, 784, 988, 784, 1175], 0.22, 0.03, 'sine');
+}
+function sv4PurrArmor() {
+  sv4Word('PURR'); document.querySelectorAll('.sv4Armor').forEach(x => x.remove());
+  const b = document.getElementById('book').getBoundingClientRect(), a = document.createElement('div'); a.className = 'sv4Armor';
+  a.style.left = (b.left - 16) + 'px'; a.style.top = (b.top - 16) + 'px'; a.style.width = (b.width + 32) + 'px'; a.style.height = (b.height + 32) + 'px';
+  document.body.appendChild(a); setTimeout(() => a.remove(), 5000);
+  sv4Purr(3); setTimeout(() => sv4Friend(SV4_KITKAT, '🛡️ Super Kit Kat is protecting the Game Factory! 💗', '#ab47bc'), 300);
+}
+Object.assign(MAGIC_WORDS, {
+  SPROCKET: ['🦋 SPROCKET! A flutter of butterflies... and Captain Sprocket! EEP! ...oh wait, I like butterflies now!', () => sv4Butterflies()],
+  WILLY: ['💜 WILLY! Willy the giant butterfly says: Thank you for the hug!', () => sv4WillyGo()],
+  PURR: ['🛡️ PURR! Purr Armor! Super Kit Kat is protecting the Game Factory!', () => sv4PurrArmor()],
+});
 
 seasonStart(); birthdayStart(); goldenStart(); weatherStart(); nightCheck();
 buddyStart();   // 🤖 MINI ROBO in the corner (Ben named him!)
@@ -15318,6 +15580,7 @@ const ST_COVERS = [   // [id, name, price, background, title color, title shadow
   ['lava', 'Lava Land', 30, 'radial-gradient(ellipse at 50% 112%, #ffd740 0 18%, #ff6d00 34%, #d50000 50%, transparent 72%), radial-gradient(circle at 12% 18%, rgba(255,109,0,.35), transparent 30%), linear-gradient(180deg,#3e0d00,#1a0500)', '#ffd740', '4px 4px 0 #b71c1c, 0 0 20px #ff6d00', '#fff3e0', 'inset 0 0 0 6px #ff6d00, inset 0 0 22px #ff3d00'],
   ['blueprint', 'Robo Blueprint', 35, 'linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(255,255,255,.16) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(160deg,#1976d2,#0d47a1)', '#fff', '3px 3px 0 #0d2a6b', '#e3f2fd', 'inset 0 0 0 4px #e3f2fd, inset 0 0 0 10px #1565c0, inset 0 0 0 12px rgba(227,242,253,.6)'],
   ['neon', 'Neon Arcade', 40, 'radial-gradient(circle at 50% 120%, rgba(255,0,230,.35), transparent 50%), linear-gradient(160deg,#160030,#000)', '#fff', '0 0 6px #ff00e6, 0 0 16px #ff00e6, 0 0 28px #00e5ff', '#e0f7fa', 'inset 0 0 0 4px #ff00e6, inset 0 0 0 8px #000, inset 0 0 0 11px #00e5ff, inset 0 0 30px rgba(0,229,255,.5)'],
+  ['goldenbook', 'Golden Book', 0, 'repeating-linear-gradient(45deg, rgba(255,255,255,.09) 0 6px, transparent 6px 12px), radial-gradient(circle at 50% 38%, #fff3c4, #ffc107 50%, #a86b00)', '#fffde7', '3px 3px 0 #6d4100, 0 0 16px #fff59d', '#3e2500', 'inset 0 0 0 6px #7a4f00, inset 0 0 0 10px #ffe082, inset 0 0 0 13px #7a4f00, inset 0 0 0 24px rgba(255,236,179,.35)', 'secret'],   // 🔐 not for sale: the Secret Vault treasure chest gives it (10 golden keys)
   ['gold', 'Golden Treasure', 50, 'radial-gradient(circle at 30% 20%, rgba(255,255,255,.7), transparent 30%), linear-gradient(160deg,#fff59d,#ffca28 40%,#ff8f00)', '#fff', '4px 4px 0 #8d5300, 0 0 20px #fff59d', '#4e2a00', 'inset 0 0 0 8px #b8860b, inset 0 0 0 12px #fff8e1, inset 0 0 0 15px #b8860b'],
 ];
 const ST_ARROWS = [   // [id, name, price, background, border, emoji (or '' to keep ◀ ▶), prev turn, next turn]
@@ -15796,7 +16059,7 @@ document.addEventListener('pointerdown', e => {
 let stTab = 'cover', stMsg = '';
 function stItems(tab) {   // every item on a tab as { id, key, name, price, slot, pv } (id is what gets saved in owned)
   const D = (key, slot) => ({ id: '', key: '', name: 'Default', price: 0, slot, dflt: true, tab: key });
-  if (tab === 'cover') return [D('cover')].concat(ST_COVERS.map(x => ({ id: 'cv-' + x[0], key: x[0], name: x[1], price: x[2] })));
+  if (tab === 'cover') return [D('cover')].concat(ST_COVERS.map(x => ({ id: 'cv-' + x[0], key: x[0], name: x[1], price: x[2], secret: x[8] === 'secret' })));
   if (tab === 'arrows') return [D('arrows')].concat(ST_ARROWS.map(x => ({ id: 'ar-' + x[0], key: x[0], name: x[1], price: x[2] })));
   if (tab === 'buttons') return [D('buttons')].concat(ST_BUTTONS.map(x => ({ id: 'bt-' + x[0], key: x[0], name: x[1], price: x[2] })));
   if (tab === 'flip') return [D('flip')].concat(ST_SOUNDS.map(x => ({ id: 'fs-' + x[0], key: x[0], name: x[1], price: x[2], emo: x[3] })));
@@ -15817,6 +16080,7 @@ function stPreview(tab, it) {
 function stCard(tab, it, s, bal) {
   const owned = it.dflt || s.owned.includes(it.id), on = stUsing(tab, it, s.use);
   const pr = it.dflt ? 'FREE' : owned ? '✅ You own it' : `⭐ ${it.price} stars`;
+  if (it.secret && !owned) return `<div class="stCard">${stPreview(tab, it)}<div class="nm">${it.name}</div><div class="pr">🔐 Secret prize</div><span class="stBuy poor">🗝️ Find it!</span></div>`;   // a Secret Vault prize: can't be bought
   const btn = on ? `<span class="stBuy on">✅ Using</span>` : owned ? `<span class="stBuy use" data-stuse="${tab}|${it.slot || ''}|${it.key}">👍 Use it</span>` : `<span class="stBuy ${bal >= it.price ? '' : 'poor'}" data-stbuy="${it.id}">🛒 Buy ⭐${it.price}</span>`;
   return `<div class="stCard ${on ? 'using' : ''}">${stPreview(tab, it)}<div class="nm">${it.name}</div><div class="pr">${pr}</div>${btn}</div>`;
 }
@@ -15852,6 +16116,7 @@ function stBuy(id) {
   const it = tab && stItems(tab).find(x => x.id === id); if (!it) return;
   const s = stSave(), bal = stBalance();
   if (s.owned.includes(id)) { stUse(tab, it.slot, it.key); stDraw(); return; }
+  if (it.secret) return;   // 🔐 secret prizes are found, not bought
   if (bal < it.price) {
     stDraw(); stSay(`You need ⭐ ${it.price - bal} more stars for the ${it.name}. Play games with coins and win trophies to earn more. You can do it! 💪`);
     beep(392, 0.09, 'sine', 0.04); setTimeout(() => beep(330, 0.12, 'sine', 0.04), 110); return;
