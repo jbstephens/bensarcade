@@ -1405,7 +1405,7 @@ function show(name) {
   document.querySelectorAll('.screen').forEach(e => e.classList.remove('on'));
   $(name).classList.add('on');
   $('title').textContent = TITLES[name];
-  $('backBtn').style.visibility = name === 'home' ? 'hidden' : 'visible';
+  $('backBtn').textContent = name === 'home' ? '📖 BOOK' : '⬅ BACK';
   if (name === 'binder') drawBinder();
   if (name === 'pack') drawPackScreen();
   if (name === 'shop') drawShop();
@@ -1425,6 +1425,7 @@ function goBack() {
   if (closeOverlays()) return;
   if (screen === 'battle' && B && B.step !== 'pick') { battleStart(); return; }
   if (screen !== 'home') show('home');
+  else { try { window.top.location.href = 'arcade.html'; } catch (_) { location.href = 'arcade.html'; } }
 }
 
 // ----- binder -----

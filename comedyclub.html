@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Sammy's Comedy Club</title>
+<script src="touchpad.js?v=11"></script>
+<style>
+  html, body { margin: 0; height: 100%; background: #1a0b1f; overflow: hidden; font-family: "Comic Sans MS", "Chalkboard SE", sans-serif; color: #fff; user-select: none; -webkit-user-select: none; }
+  #wrap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+  #top { display: flex; align-items: center; gap: 12px; padding: 8px 12px 4px; width: 100%; max-width: 960px; box-sizing: border-box; }
+  #top .lbl { font-size: 20px; font-weight: bold; white-space: nowrap; }
+  #meter { flex: 1; height: 28px; background: #3b1d45; border: 3px solid #ffd740; border-radius: 16px; overflow: hidden; position: relative; }
+  #fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff4081, #ffd740, #69f0ae); transition: width .6s; }
+  #meter span { position: absolute; inset: 0; text-align: center; line-height: 22px; font-size: 16px; font-weight: bold; text-shadow: 1px 1px 0 #000; }
+  #home { font-size: 18px; padding: 6px 12px; border-radius: 20px; border: 2px solid #fff; background: #6a1b9a; color: #fff; text-decoration: none; white-space: nowrap; }
+  canvas { width: 100%; max-width: 960px; flex: 1; min-height: 0; object-fit: contain; display: block; }
+  #cards { display: flex; gap: 10px; padding: 8px 10px 14px; width: 100%; max-width: 960px; box-sizing: border-box; }
+  .card { flex: 1; min-height: 92px; font-family: inherit; font-size: 18px; font-weight: bold; color: #2b1033; background: #fff8e1; border: 4px solid #ffd740;
+          border-radius: 16px; box-shadow: 0 5px 0 #c79a00; padding: 8px; cursor: pointer; line-height: 1.25; }
+  .card .e { font-size: 30px; display: block; }
+  .card:active { transform: translateY(4px); box-shadow: 0 1px 0 #c79a00; }
+  .card:disabled { opacity: .45; }
+  .screen { position: absolute; inset: 0; background: rgba(26, 11, 31, .93); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; box-sizing: border-box; z-index: 5; }
+  .screen h1 { font-size: 46px; margin: 0 0 6px; color: #ffd740; text-shadow: 3px 3px 0 #e91e63; }
+  .screen p { font-size: 21px; max-width: 640px; margin: 8px; line-height: 1.4; }
+  .big { font-size: 28px; font-family: inherit; font-weight: bold; padding: 14px 34px; margin: 10px; border-radius: 40px; border: 4px solid #fff; background: #e91e63; color: #fff; cursor: pointer; box-shadow: 0 6px 0 #880e4f; }
+  .big:active { transform: translateY(4px); box-shadow: 0 2px 0 #880e4f; }
+  .hide { display: none !important; }
+  @media (max-width: 600px) { .card { font-size: 15px; } .screen h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="top">
+    <a id="home" href="arcade.html" target="_top">📖 Book</a>
+    <div class="lbl">😂 Laugh Meter</div>
+    <div id="meter"><div id="fill"></div><span id="mtxt">0 / 100</span></div>
+  </div>
+  <canvas id="c" width="960" height="540"></canvas>
+  <div id="cards"></div>
+</div>
+
+<div class="screen" id="title">
+  <h1>🎤 Sammy's Comedy Club 😂</h1>
+  <p>Sammy is telling jokes tonight! Look at the <b>thought bubble</b> to see what someone in the crowd loves, then tap the joke that matches!</p>
+  <p>🤣 Right joke = BIG laugh! &nbsp; 🦗 Wrong joke = crickets... and a pillow! 🛏️</p>
+  <p>Fill the <b>Laugh Meter</b> to win the 🏆 <b>Golden Microphone</b>!</p>
+  <button class="big" id="go">🎤 SHOWTIME!</button>
+</div>
+
+<div class="screen hide" id="win">
+  <h1>🏆 GOLDEN MICROPHONE! 🏆</h1>
+  <p>The whole crowd is laughing SO hard! Sammy is the funniest cat in the Game Factory! 🐱🎤✨</p>
+  <p id="wstat"></p>
+  <button class="big" id="again">🎤 Another Show!</button>
+</div>
+
+<script>
+function trophy(id) { try { const t = JSON.parse(localStorage.getItem('gfTrophies') || '{}'); if (!t[id]) { t[id] = 1; localStorage.setItem('gfTrophies', JSON.stringify(t)); } } catch (_) {} }
+
+// ---------- jokes by topic ----------
+const TOPICS = {
+  fish:  { e: '🐟', jokes: [["Why don't fish play basketball?", "They're scared of the NET!"], ["What do you call a fish with no eyes?", "A FSHHH!"], ["Why are fish so smart?", "They live in SCHOOLS!"]] },
+  space: { e: '🚀', jokes: [["How do you throw a party in space?", "You PLANET!"], ["Why did the cow go to space?", "To see the MOOOOON!"], ["What does an astronaut cat say?", "Meow-ter space!"]] },
+  food:  { e: '🍕', jokes: [["Why did the cookie go to the doctor?", "It felt CRUMMY!"], ["What do you call a fake noodle?", "An IMPASTA!"], ["Why did the banana go to the doctor?", "It wasn't PEELING well!"]] },
+  robot: { e: '🤖', jokes: [["Why was the robot so tired?", "It had a HARD DRIVE!"], ["What do robots eat for a snack?", "MICRO-CHIPS!"], ["Why did the robot go on vacation?", "To RE-CHARGE!"]] },
+  dog:   { e: '🐶', jokes: [["What do you call a dog magician?", "A LABRACADABRADOR!"], ["Why did the puppy sit in the shade?", "It didn't want to be a HOT DOG!"], ["What do dogs eat at the movies?", "PUP-corn!"]] },
+  cat:   { e: '🐱', jokes: [["Why did the cat sit on the computer?", "To keep an eye on the MOUSE!"], ["What is a cat's favorite color?", "PURR-ple!"], ["What do cats put in their milk?", "MICE cubes!"]] },
+  dino:  { e: '🦖', jokes: [["What do you call a sleeping dinosaur?", "A DINO-SNORE!"], ["What does a triceratops sit on?", "Its tricera-BOTTOM!"], ["What do you call a dinosaur that never gives up?", "A TRY-ceratops!"]] },
+  ocean: { e: '🐙', jokes: [["What did the ocean say to the beach?", "Nothing, it just WAVED!"], ["Why did the octopus laugh?", "Because of all the TEN-TICKLES!"], ["Where do sea monsters sleep?", "In a WATER-BED!"]] },
+};
+const TKEYS = Object.keys(TOPICS);
+
+// ---------- crowd ----------
+const CROWD = [
+  { name: 'Jimmy', x: 170, kind: 'cat', body: '#ff9800', stripe: '#e65100', eye: '#4caf50', chest: '#fff' },
+  { name: 'Rocky', x: 380, kind: 'cat', body: '#9e9e9e', stripe: '#424242', eye: '#cddc39', chest: '#fff' },
+  { name: 'Mimo',  x: 590, kind: 'cat', body: '#212121', stripe: null, eye: '#ffeb3b', chest: null },
+  { name: 'Kraken King', x: 800, kind: 'kraken' },
+];
+CROWD.forEach(c => { c.bounce = 0; c.laugh = 0; c.want = null; });
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let meter = 0, target = null, busy = true, said = null, saidT = 0, pillows = [], confetti = [], crickets = 0, shows = 0, jokesTold = 0, big = 0;
+let sammyBounce = 0, sammySad = 0, t0 = performance.now();
+
+// ---------- sound (soft) ----------
+let AC = null;
+function ac() { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (_) {} return AC; }
+function tone(f, d, type = 'square', v = 0.05, at = 0, slide = 0) {
+  const a = ac(); if (!a) return;
+  const o = a.createOscillator(), g = a.createGain(), s = a.currentTime + at;
+  o.type = type; o.frequency.setValueAtTime(f, s); if (slide) o.frequency.linearRampToValueAtTime(f + slide, s + d);
+  g.gain.setValueAtTime(v, s); g.gain.exponentialRampToValueAtTime(0.0001, s + d);
+  o.connect(g); g.connect(a.destination); o.start(s); o.stop(s + d + 0.02);
+}
+function laughSnd(n) { for (let i = 0; i < n; i++) tone(520 - i * 25 + Math.random() * 40, 0.12, 'triangle', 0.06, i * 0.15, -80); }
+function honk() { tone(220, 0.25, 'sawtooth', 0.04, 0, -40); tone(220, 0.25, 'sawtooth', 0.04, 0.3, -40); }
+function cricketSnd() { for (let i = 0; i < 6; i++) tone(4200, 0.04, 'sine', 0.025, i * 0.09 + (i > 2 ? 0.4 : 0)); }
+function poofSnd() { tone(300, 0.2, 'sine', 0.05, 0, -200); }
+function drum() { tone(140, 0.12, 'triangle', 0.08); tone(110, 0.12, 'triangle', 0.08, 0.15); tone(600, 0.3, 'square', 0.03, 0.32); }
+function say(txt) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(txt); u.rate = 1.05; u.pitch = 1.3; speechSynthesis.speak(u); } catch (_) {} }
+
+// ---------- rounds ----------
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function newRound() {
+  CROWD.forEach(c => c.want = null);
+  const who = CROWD[Math.random() * CROWD.length | 0];
+  const topic = TKEYS[Math.random() * TKEYS.length | 0];
+  who.want = topic; target = who;
+  const others = shuffle(TKEYS.filter(k => k !== topic)).slice(0, 2);
+  const picks = shuffle([topic, ...others]).map(k => { const J = TOPICS[k].jokes; return { k, j: J[Math.random() * J.length | 0] }; });
+  const box = document.getElementById('cards'); box.innerHTML = '';
+  for (const p of picks) {
+    const b = document.createElement('button'); b.className = 'card';
+    b.innerHTML = '<span class="e">' + TOPICS[p.k].e + '</span>' + p.j[0];
+    b.onclick = () => tell(p);
+    box.appendChild(b);
+  }
+  said = null; busy = false;
+}
+function setCards(on) { document.querySelectorAll('.card').forEach(b => b.disabled = !on); }
+function tell(p) {
+  if (busy) return; busy = true; setCards(false); jokesTold++;
+  said = p.j[0]; saidT = performance.now(); say(p.j[0] + ' ... ' + p.j[1]);
+  setTimeout(() => { said = p.j[0] + '\n' + p.j[1]; drum(); }, 1700);
+  setTimeout(() => react(p.k === target.want), 2700);
+}
+function react(good) {
+  if (good) {
+    big++; meter = Math.min(100, meter + 20);
+    CROWD.forEach(c => { c.laugh = c === target ? 2.4 : 1.6; });
+    laughSnd(7); if (target.kind === 'kraken' || Math.random() < 0.5) honk();
+    sammyBounce = 1.5;
+    for (let i = 0; i < 40; i++) confetti.push({ x: 480, y: 200, vx: (Math.random() - .5) * 12, vy: -Math.random() * 10 - 3, c: ['#ff4081', '#ffd740', '#69f0ae', '#40c4ff'][i % 4], life: 90 });
+  } else {
+    crickets = 2.2; cricketSnd(); sammySad = 2.2;
+    pillows.push({ x: target.x, y: 470, tx: 480, ty: 260, t: 0 });
+    setTimeout(poofSnd, 450);
+  }
+  updMeter();
+  setTimeout(() => {
+    if (meter >= 100) return winShow();
+    newRound();
+  }, 2400);
+}
+function updMeter() { document.getElementById('fill').style.width = meter + '%'; document.getElementById('mtxt').textContent = meter + ' / 100'; }
+function winShow() {
+  shows++; trophy('comedyClub');
+  laughSnd(12); honk();
+  document.getElementById('wstat').textContent = '🎤 ' + jokesTold + ' jokes told • 🤣 ' + big + ' big laughs!';
+  document.getElementById('win').classList.remove('hide');
+  say('Golden microphone! Sammy is the funniest cat ever!');
+}
+function startShow() {
+  meter = 0; jokesTold = 0; big = 0; updMeter();
+  document.getElementById('title').classList.add('hide');
+  document.getElementById('win').classList.add('hide');
+  ac(); setTimeout(newRound, 500);
+}
+document.getElementById('go').onclick = startShow;
+document.getElementById('again').onclick = startShow;
+addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !document.getElementById('title').classList.contains('hide')) startShow();
+  if (['1', '2', '3'].includes(e.key)) { const b = document.querySelectorAll('.card')[+e.key - 1]; if (b && !b.disabled) b.click(); }
+});
+
+// ---------- drawing ----------
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
+function drawCat(x, y, s, o, mood) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  // body
+  ctx.fillStyle = o.body; ctx.beginPath(); ctx.ellipse(0, 40, 38, 34, 0, 0, Math.PI * 2); ctx.fill();
+  if (o.chest) { ctx.fillStyle = o.chest; ctx.beginPath(); ctx.ellipse(0, 46, 18, 22, 0, 0, Math.PI * 2); ctx.fill(); }
+  // ears
+  ctx.fillStyle = o.body;
+  ctx.beginPath(); ctx.moveTo(-34, -20); ctx.lineTo(-26, -58); ctx.lineTo(-6, -32); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(34, -20); ctx.lineTo(26, -58); ctx.lineTo(6, -32); ctx.fill();
+  ctx.fillStyle = '#f48fb1';
+  ctx.beginPath(); ctx.moveTo(-28, -26); ctx.lineTo(-24, -48); ctx.lineTo(-12, -32); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(28, -26); ctx.lineTo(24, -48); ctx.lineTo(12, -32); ctx.fill();
+  // head
+  ctx.fillStyle = o.body; ctx.beginPath(); ctx.ellipse(0, -10, 40, 34, 0, 0, Math.PI * 2); ctx.fill();
+  if (o.stripe) {
+    ctx.strokeStyle = o.stripe; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    for (const dx of [-12, 0, 12]) { ctx.beginPath(); ctx.moveTo(dx, -42); ctx.lineTo(dx, -28); ctx.stroke(); }
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sx * 38, -12); ctx.lineTo(sx * 26, -10); ctx.stroke(); ctx.beginPath(); ctx.moveTo(sx * 36, 0); ctx.lineTo(sx * 25, 0); ctx.stroke(); }
+    for (const dy of [26, 42]) { ctx.beginPath(); ctx.moveTo(-36, dy); ctx.lineTo(-24, dy); ctx.stroke(); ctx.beginPath(); ctx.moveTo(36, dy); ctx.lineTo(24, dy); ctx.stroke(); }
+  }
+  if (o.chest) { ctx.fillStyle = o.chest; ctx.beginPath(); ctx.ellipse(0, 6, 16, 11, 0, 0, Math.PI * 2); ctx.fill(); }
+  // eyes
+  if (mood === 'laugh') {
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 4;
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(sx * 15, -12, 7, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
+  } else {
+    for (const sx of [-1, 1]) {
+      ctx.fillStyle = o.eye; ctx.beginPath(); ctx.ellipse(sx * 15, -12, 8, 9, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#111'; ctx.beginPath(); ctx.ellipse(sx * 15, -11, 3, 7, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx * 15 + 2, -15, 2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  // nose + mouth
+  ctx.fillStyle = '#ff80ab'; ctx.beginPath(); ctx.moveTo(-5, 0); ctx.lineTo(5, 0); ctx.lineTo(0, 6); ctx.fill();
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 2.5;
+  if (mood === 'laugh') { ctx.fillStyle = '#b71c1c'; ctx.beginPath(); ctx.arc(0, 9, 10, 0, Math.PI); ctx.fill(); }
+  else if (mood === 'meh') { ctx.beginPath(); ctx.moveTo(-8, 13); ctx.lineTo(8, 13); ctx.stroke(); }
+  else { ctx.beginPath(); ctx.arc(-5, 7, 5, 0, Math.PI); ctx.stroke(); ctx.beginPath(); ctx.arc(5, 7, 5, 0, Math.PI); ctx.stroke(); }
+  // whiskers
+  ctx.strokeStyle = o.body === '#212121' ? '#bbb' : '#333'; ctx.lineWidth = 1.5;
+  for (const sx of [-1, 1]) for (const dy of [-2, 5]) { ctx.beginPath(); ctx.moveTo(sx * 16, 4); ctx.lineTo(sx * 46, dy); ctx.stroke(); }
+  ctx.restore();
+}
+function drawKraken(x, y, s, mood) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  ctx.fillStyle = '#7e57c2';
+  for (let i = 0; i < 6; i++) { const a = -0.9 + i * 0.36; ctx.beginPath(); ctx.ellipse(Math.sin(a) * 40, 50, 9, 26, a * 0.6, 0, Math.PI * 2); ctx.fill(); }
+  ctx.beginPath(); ctx.ellipse(0, 0, 46, 48, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#ffd740'; ctx.beginPath(); ctx.moveTo(-26, -40); ctx.lineTo(-26, -66); ctx.lineTo(-13, -52); ctx.lineTo(0, -72); ctx.lineTo(13, -52); ctx.lineTo(26, -66); ctx.lineTo(26, -40); ctx.fill();
+  if (mood === 'laugh') {
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 4;
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(sx * 16, -4, 8, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }
+    ctx.fillStyle = '#b71c1c'; ctx.beginPath(); ctx.arc(0, 14, 13, 0, Math.PI); ctx.fill();
+  } else {
+    for (const sx of [-1, 1]) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx * 16, -6, 10, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(sx * 16, -4, 5, 0, Math.PI * 2); ctx.fill(); }
+    ctx.strokeStyle = '#111'; ctx.lineWidth = 3; ctx.beginPath();
+    if (mood === 'meh') { ctx.moveTo(-10, 18); ctx.lineTo(10, 18); } else ctx.arc(0, 12, 9, 0.2, Math.PI - 0.2);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function bubble(x, y, w, h, txt, size, tail) {
+  ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2b1033'; ctx.lineWidth = 4;
+  rr(x - w / 2, y - h / 2, w, h, 20); ctx.fill(); ctx.stroke();
+  if (tail) { ctx.beginPath(); ctx.moveTo(tail[0] - 14, y + h / 2 - 2); ctx.lineTo(tail[0], tail[1]); ctx.lineTo(tail[0] + 14, y + h / 2 - 2); ctx.fill(); ctx.stroke(); ctx.fillRect(tail[0] - 12, y + h / 2 - 6, 24, 6); }
+  ctx.fillStyle = '#2b1033'; ctx.font = 'bold ' + size + 'px "Comic Sans MS", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const lines = txt.split('\n');
+  lines.forEach((l, i) => { if (i === 1) ctx.fillStyle = '#d81b60'; ctx.fillText(l, x, y + (i - (lines.length - 1) / 2) * (size + 8)); });
+}
+function draw(now) {
+  const t = (now - t0) / 1000;
+  ctx.clearRect(0, 0, 960, 540);
+  // wall + spotlight
+  ctx.fillStyle = '#2a0f33'; ctx.fillRect(0, 0, 960, 540);
+  const g = ctx.createRadialGradient(480, 230, 20, 480, 230, 260); g.addColorStop(0, 'rgba(255,236,150,.55)'); g.addColorStop(1, 'rgba(255,236,150,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 960, 540);
+  // curtains
+  for (const side of [0, 1]) {
+    ctx.fillStyle = '#c62828';
+    for (let i = 0; i < 4; i++) { const x = side ? 960 - 150 + i * 38 : i * 38; ctx.fillRect(x, 0, 34, 380); ctx.fillStyle = i % 2 ? '#c62828' : '#b71c1c'; }
+  }
+  ctx.fillStyle = '#8e0000'; ctx.fillRect(0, 0, 960, 34);
+  ctx.fillStyle = '#ffd740'; for (let x = 10; x < 960; x += 40) { ctx.beginPath(); ctx.arc(x, 34, 8, 0, Math.PI); ctx.fill(); }
+  // sign
+  ctx.font = 'bold 30px "Comic Sans MS", sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#ffd740';
+  ctx.fillText("⭐ SAMMY'S COMEDY CLUB ⭐", 480, 74);
+  // stage
+  ctx.fillStyle = '#6d4c41'; ctx.fillRect(140, 340, 680, 40); ctx.fillStyle = '#4e342e'; ctx.fillRect(140, 372, 680, 12);
+  // mic stand
+  ctx.strokeStyle = '#999'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(560, 340); ctx.lineTo(560, 240); ctx.lineTo(530, 222); ctx.stroke();
+  ctx.fillStyle = '#333'; ctx.beginPath(); ctx.ellipse(525, 218, 10, 14, -0.9, 0, Math.PI * 2); ctx.fill();
+  // Sammy
+  sammyBounce = Math.max(0, sammyBounce - 0.016); sammySad = Math.max(0, sammySad - 0.016);
+  const sb = sammyBounce > 0 ? Math.abs(Math.sin(t * 12)) * 18 : Math.sin(t * 2) * 3;
+  drawCat(470, 268 - sb, 1.35, { body: '#8d6e63', stripe: '#212121', eye: '#ffd600', chest: null }, sammyBounce > 0 ? 'laugh' : sammySad > 0 ? 'meh' : 'happy');
+  // bow tie
+  ctx.fillStyle = '#e91e63'; const by = 300 - sb;
+  ctx.beginPath(); ctx.moveTo(470, by); ctx.lineTo(450, by - 10); ctx.lineTo(450, by + 10); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(470, by); ctx.lineTo(490, by - 10); ctx.lineTo(490, by + 10); ctx.fill();
+  // Sammy speech
+  if (said) bubble(480, 128, 760, said.includes('\n') ? 96 : 60, said, 25, [440, 196]);
+  else if (!busy) bubble(480, 128, 560, 56, '🎤 Pick a joke for me!', 24, [440, 196]);
+  // audience seats
+  ctx.fillStyle = '#4a148c'; ctx.fillRect(0, 440, 960, 100);
+  for (const c of CROWD) {
+    c.laugh = Math.max(0, c.laugh - 0.016);
+    const bob = c.laugh > 0 ? Math.abs(Math.sin(t * 14 + c.x)) * 14 : 0;
+    ctx.fillStyle = '#7b1fa2'; rr(c.x - 60, 470, 120, 70, 16); ctx.fill();
+    const mood = c.laugh > 0 ? 'laugh' : (crickets > 0 && c === target) ? 'meh' : 'happy';
+    if (c.kind === 'kraken') drawKraken(c.x, 445 - bob, 0.85, mood); else drawCat(c.x, 440 - bob, 0.9, c, mood);
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 17px "Comic Sans MS", sans-serif'; ctx.textAlign = 'center'; ctx.fillText(c.name, c.x, 532);
+    if (c.laugh > 0) { ctx.font = 'bold 24px "Comic Sans MS", sans-serif'; ctx.fillStyle = '#ffd740'; ctx.fillText(c.kind === 'kraken' ? 'HONK! HA HA!' : 'HA HA HA!', c.x, 370 - bob); }
+    // thought bubble
+    if (c.want && !said) {
+      const y = 350 + Math.sin(t * 3) * 4;
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(c.x + 20, y + 34, 6, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(c.x + 30, y + 20, 9, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(c.x + 44, y - 8, 30, 0, 7); ctx.fill();
+      ctx.font = '36px sans-serif'; ctx.textBaseline = 'middle'; ctx.fillText(TOPICS[c.want].e, c.x + 44, y - 6); ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#ffd740'; ctx.font = 'bold 16px "Comic Sans MS", sans-serif'; ctx.fillText('I love ' + c.want + ' jokes!', c.x + 30, y - 46);
+    }
+  }
+  // crickets
+  if (crickets > 0) { crickets -= 0.016; ctx.font = '34px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🦗', 250 + Math.sin(t * 20) * 4, 330); ctx.fillText('🦗', 710, 330 + Math.cos(t * 20) * 4); ctx.fillStyle = '#b3e5fc'; ctx.font = 'bold 22px "Comic Sans MS", sans-serif'; ctx.fillText('...chirp chirp...', 480, 420); }
+  // pillows
+  for (const p of pillows) {
+    p.t += 0.03; const k = Math.min(1, p.t);
+    const x = p.x + (p.tx - p.x) * k, y = p.y + (p.ty - p.y) * k - Math.sin(k * Math.PI) * 120;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(p.t * 6); ctx.fillStyle = '#f8bbd0'; rr(-26, -16, 52, 32, 12); ctx.fill(); ctx.strokeStyle = '#ec407a'; ctx.lineWidth = 3; ctx.stroke(); ctx.restore();
+    if (k >= 1) { ctx.font = 'bold 30px "Comic Sans MS", sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('POOF! 🪶', p.tx, p.ty - 40); }
+  }
+  pillows = pillows.filter(p => p.t < 1.8);
+  // confetti
+  for (const f of confetti) { f.x += f.vx; f.y += f.vy; f.vy += 0.3; f.life--; ctx.fillStyle = f.c; ctx.fillRect(f.x, f.y, 8, 8); }
+  confetti = confetti.filter(f => f.life > 0);
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
