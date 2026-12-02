@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Sammy's Cozy Cloud</title>
+<script src="touchpad.js?v=11"></script>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #b39ddb; font-family: "Comic Sans MS", "Chalkboard SE", sans-serif; user-select: none; -webkit-user-select: none; touch-action: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #ui { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 10px; align-items: center; pointer-events: none; }
+  #ui > * { pointer-events: auto; }
+  .btn { font-family: inherit; font-size: 18px; font-weight: bold; padding: 8px 16px; border-radius: 24px; border: 3px solid #fff; background: #7e57c2; color: #fff; text-decoration: none; cursor: pointer; box-shadow: 0 4px 0 #4527a0; }
+  .btn.on { background: #ffb74d; box-shadow: 0 4px 0 #e65100; }
+  #help { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #fff; font-size: 19px; text-shadow: 1px 1px 2px #5e35b1; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="ui">
+  <a class="btn" href="arcade.html" target="_top">📖 Book</a>
+  <button class="btn" id="breathe">⭐ Breathe with the Star</button>
+  <button class="btn" id="pet">🐱 Pet Sammy</button>
+</div>
+<div id="help">👆 Tap the bubbles to pop them • tap Sammy for a purr • there's no winning or losing here, just cozy 💜</div>
+<script>
+function trophy(id) { try { const t = JSON.parse(localStorage.getItem('gfTrophies') || '{}'); if (!t[id]) { t[id] = 1; localStorage.setItem('gfTrophies', JSON.stringify(t)); } } catch (_) {} }
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let W, H, S;
+function fit() { const d = devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); S = Math.min(W, H) / 600; }
+addEventListener('resize', fit); fit();
+
+// ---- soft sounds ----
+let AC = null;
+function ac() { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (_) {} return AC; }
+const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.5];
+function chime(f, v = 0.05) {
+  const a = ac(); if (!a) return; const s = a.currentTime;
+  for (const [m, vv] of [[1, v], [2, v * 0.25]]) {
+    const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+    g.gain.setValueAtTime(0.0001, s); g.gain.exponentialRampToValueAtTime(vv, s + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, s + 1.4);
+    o.connect(g); g.connect(a.destination); o.start(s); o.stop(s + 1.5);
+  }
+}
+function purr() {
+  const a = ac(); if (!a) return; const s = a.currentTime;
+  const o = a.createOscillator(), g = a.createGain(), l = a.createOscillator(), lg = a.createGain();
+  o.type = 'triangle'; o.frequency.value = 55; l.frequency.value = 24; lg.gain.value = 0.025;
+  l.connect(lg); lg.connect(g.gain); g.gain.setValueAtTime(0.03, s); g.gain.linearRampToValueAtTime(0.0001, s + 1.6);
+  o.connect(g); g.connect(a.destination); o.start(s); l.start(s); o.stop(s + 1.7); l.stop(s + 1.7);
+}
+
+// ---- kind notes ----
+const NOTES = ["You're a great inventor! 💡", "It's okay to feel sad sometimes. 💙", "You are SO creative! 🎨", "Sammy thinks you're the best! 🐱",
+  "Big feelings are okay. They pass, like clouds. ☁️", "You made over 500 games! 🎮", "You're kind and funny! 😄", "Deep breath... you've got this. ⭐",
+  "Robo is proud of you! 🤖", "Tomorrow is a brand new day! 🌅", "You are loved. 💜", "Your ideas make people smile! 😊",
+  "Even superheroes need cozy time. 🦸", "Hugs are on their way! 🫂", "You're a super detective! 🔍", "Sammy says: purrrr. 😽"];
+let noteI = Math.random() * NOTES.length | 0, note = null, popped = 0, gotTrophy = false;
+
+// ---- world ----
+const bubbles = [], stars = [], hearts = [];
+for (let i = 0; i < 40; i++) stars.push({ x: Math.random(), y: Math.random() * 0.55, r: Math.random() * 1.8 + 0.6, p: Math.random() * 6 });
+function addBubble() {
+  bubbles.push({ x: Math.random() * W, y: H + 40, r: (22 + Math.random() * 26) * Math.max(0.8, S), vy: 0.35 + Math.random() * 0.45, w: Math.random() * 6, hue: Math.random() * 360, pop: 0 });
+}
+let breathing = false, bT = 0, petting = 0, t0 = performance.now(), last = t0, spawn = 0;
+
+function sammyPos() { return { x: W / 2, y: H * 0.62 + Math.sin((performance.now() - t0) / 900) * 8 * S, s: 1.2 * S }; }
+
+function drawCloud(x, y, s) {
+  ctx.fillStyle = '#fff';
+  for (const [dx, dy, r] of [[-120, 20, 60], [-60, -10, 75], [20, -25, 85], [100, 0, 70], [150, 30, 50], [-160, 40, 45], [0, 40, 90]]) {
+    ctx.beginPath(); ctx.arc(x + dx * s, y + dy * s, r * s, 0, Math.PI * 2); ctx.fill();
+  }
+}
+function drawSammy(x, y, s, sleepy) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  // tail
+  ctx.strokeStyle = '#8d6e63'; ctx.lineWidth = 14; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(50, 40); ctx.quadraticCurveTo(110, 30 + Math.sin(performance.now() / 500) * 15, 90, -10); ctx.stroke();
+  // body (loaf)
+  ctx.fillStyle = '#8d6e63'; ctx.beginPath(); ctx.ellipse(10, 35, 70, 42, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 6;
+  for (const dx of [-10, 15, 40]) { ctx.beginPath(); ctx.moveTo(dx, -2); ctx.quadraticCurveTo(dx + 6, 18, dx, 34); ctx.stroke(); }
+  // ears
+  ctx.fillStyle = '#8d6e63';
+  ctx.beginPath(); ctx.moveTo(-72, -28); ctx.lineTo(-62, -72); ctx.lineTo(-38, -44); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-8, -28); ctx.lineTo(-18, -72); ctx.lineTo(-42, -44); ctx.fill();
+  ctx.fillStyle = '#f8bbd0';
+  ctx.beginPath(); ctx.moveTo(-66, -36); ctx.lineTo(-60, -60); ctx.lineTo(-46, -44); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-14, -36); ctx.lineTo(-20, -60); ctx.lineTo(-34, -44); ctx.fill();
+  // head
+  ctx.fillStyle = '#8d6e63'; ctx.beginPath(); ctx.ellipse(-40, -18, 42, 36, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 5;
+  for (const dx of [-52, -40, -28]) { ctx.beginPath(); ctx.moveTo(dx, -52); ctx.lineTo(dx, -38); ctx.stroke(); }
+  // eyes
+  if (sleepy) {
+    ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 4;
+    for (const ex of [-56, -24]) { ctx.beginPath(); ctx.arc(ex, -20, 8, 0.15, Math.PI - 0.15); ctx.stroke(); }
+  } else {
+    for (const ex of [-56, -24]) {
+      ctx.fillStyle = '#ffd600'; ctx.beginPath(); ctx.ellipse(ex, -20, 9, 10, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#111'; ctx.beginPath(); ctx.ellipse(ex, -19, 3.5, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex + 3, -23, 2.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  ctx.fillStyle = '#ff80ab'; ctx.beginPath(); ctx.moveTo(-46, -6); ctx.lineTo(-34, -6); ctx.lineTo(-40, 0); ctx.fill();
+  ctx.strokeStyle = '#3e2723'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(-45, 1, 5, 0, Math.PI); ctx.stroke(); ctx.beginPath(); ctx.arc(-35, 1, 5, 0, Math.PI); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,128,171,.45)'; ctx.beginPath(); ctx.arc(-68, -4, 7, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(-12, -4, 7, 0, 7); ctx.fill();
+  ctx.lineWidth = 1.5;
+  for (const sx of [-1, 1]) for (const dy of [-6, 2]) { ctx.beginPath(); ctx.moveTo(-40 + sx * 16, -2); ctx.lineTo(-40 + sx * 50, dy); ctx.stroke(); }
+  ctx.restore();
+}
+function draw(now) {
+  const dt = Math.min(50, now - last) / 16.67; last = now; const t = (now - t0) / 1000;
+  // sky
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#5e35b1'); g.addColorStop(0.55, '#b39ddb'); g.addColorStop(1, '#f8bbd0');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (const s of stars) { ctx.globalAlpha = 0.5 + 0.5 * Math.sin(t * 1.5 + s.p); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.r, 0, 7); ctx.fill(); }
+  ctx.globalAlpha = 1;
+  // moon
+  ctx.fillStyle = '#fff9c4'; ctx.beginPath(); ctx.arc(W * 0.85, H * 0.18, 34 * S, 0, 7); ctx.fill();
+  ctx.fillStyle = '#5e35b1'; ctx.beginPath(); ctx.arc(W * 0.85 + 14 * S, H * 0.18 - 8 * S, 30 * S, 0, 7); ctx.fill();
+  // far clouds
+  ctx.globalAlpha = 0.35; drawCloud(((t * 8) % (W + 400)) - 200, H * 0.3, 0.5 * S); drawCloud(W - ((t * 5) % (W + 400)) + 200, H * 0.45, 0.4 * S); ctx.globalAlpha = 1;
+  // Sammy's cloud
+  const sp = sammyPos();
+  drawCloud(sp.x, sp.y + 80 * S, 1.1 * S);
+  drawSammy(sp.x + 20 * S, sp.y, sp.s, breathing || petting > 0);
+  if (petting > 0) { petting -= dt / 60; if (Math.random() < 0.15) hearts.push({ x: sp.x - 30 * S + (Math.random() - .5) * 60 * S, y: sp.y - 60 * S, l: 60 }); }
+  for (const h of hearts) { h.y -= 1.2 * dt; h.l -= dt; ctx.globalAlpha = Math.max(0, h.l / 60); ctx.font = 28 * S + 'px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('💜', h.x, h.y); }
+  ctx.globalAlpha = 1;
+  for (let i = hearts.length - 1; i >= 0; i--) if (hearts[i].l <= 0) hearts.splice(i, 1);
+  // bubbles
+  spawn -= dt; if (spawn <= 0 && bubbles.length < 14 && !breathing) { addBubble(); spawn = 40 + Math.random() * 40; }
+  for (const b of bubbles) {
+    if (b.pop) { b.pop += dt; const k = b.pop / 20; ctx.strokeStyle = 'hsla(' + b.hue + ',90%,85%,' + (1 - k) + ')'; ctx.lineWidth = 3;
+      for (let a = 0; a < 8; a++) { const an = a * Math.PI / 4; ctx.beginPath(); ctx.moveTo(b.x + Math.cos(an) * b.r * (0.6 + k), b.y + Math.sin(an) * b.r * (0.6 + k)); ctx.lineTo(b.x + Math.cos(an) * b.r * (0.9 + k), b.y + Math.sin(an) * b.r * (0.9 + k)); ctx.stroke(); }
+      continue; }
+    b.y -= b.vy * dt; b.x += Math.sin(t + b.w) * 0.4;
+    const bg = ctx.createRadialGradient(b.x - b.r * .3, b.y - b.r * .3, 2, b.x, b.y, b.r);
+    bg.addColorStop(0, 'rgba(255,255,255,.9)'); bg.addColorStop(0.5, 'hsla(' + b.hue + ',90%,85%,.35)'); bg.addColorStop(1, 'hsla(' + ((b.hue + 60) % 360) + ',90%,75%,.6)');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2; ctx.stroke();
+  }
+  for (let i = bubbles.length - 1; i >= 0; i--) { const b = bubbles[i]; if ((b.pop && b.pop > 20) || b.y < -60) bubbles.splice(i, 1); }
+  // kind note
+  if (note) {
+    note.l -= dt; const a = Math.min(1, note.l / 30, (240 - note.l) / 20);
+    ctx.globalAlpha = Math.max(0, a); ctx.font = 'bold ' + Math.round(26 * Math.max(0.75, S)) + 'px "Comic Sans MS", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const w = ctx.measureText(note.txt).width + 40;
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(W / 2 - w / 2, H - 110, w, 60, 30) : ctx.rect(W / 2 - w / 2, H - 110, w, 60); ctx.fill();
+    ctx.fillStyle = '#6a1b9a'; ctx.fillText(note.txt, W / 2, H - 78); ctx.globalAlpha = 1; ctx.textBaseline = 'alphabetic';
+    if (note.l <= 0) note = null;
+  }
+  // breathing star
+  if (breathing) {
+    bT += dt / 60; const cyc = bT % 10; const inhale = cyc < 4, hold = cyc >= 4 && cyc < 5;
+    const k = inhale ? cyc / 4 : hold ? 1 : 1 - (cyc - 5) / 5;
+    const r = (40 + 70 * k) * S, cx = W / 2, cy = H * 0.3;
+    ctx.fillStyle = 'rgba(255,241,118,.25)'; ctx.beginPath(); ctx.arc(cx, cy, r * 1.4, 0, 7); ctx.fill();
+    ctx.fillStyle = '#fff176'; ctx.beginPath();
+    for (let i = 0; i < 10; i++) { const an = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r; ctx.lineTo(cx + Math.cos(an) * rr, cy + Math.sin(an) * rr); }
+    ctx.closePath(); ctx.fill();
+    ctx.font = 'bold ' + Math.round(30 * Math.max(0.8, S)) + 'px "Comic Sans MS", sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+    ctx.fillText(inhale ? 'Breathe in... 🌬️' : hold ? 'Hold...' : 'Breathe out... 😌', cx, cy + r + 46 * S);
+  }
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+
+function tap(x, y) {
+  ac();
+  for (let i = bubbles.length - 1; i >= 0; i--) {
+    const b = bubbles[i];
+    if (!b.pop && Math.hypot(b.x - x, b.y - y) < b.r + 12) {
+      b.pop = 1; chime(SCALE[Math.floor((1 - b.y / H) * SCALE.length) % SCALE.length] || SCALE[0]);
+      popped++;
+      if (popped % 4 === 0) { note = { txt: NOTES[noteI++ % NOTES.length], l: 240 }; }
+      if (popped >= 20 && !gotTrophy) { gotTrophy = true; trophy('cozyCloud'); note = { txt: '🏆 Cozy Cloud Trophy! You popped 20 bubbles! ☁️', l: 260 }; }
+      return;
+    }
+  }
+  const sp = sammyPos();
+  if (Math.hypot(sp.x - 20 * S - x, sp.y - y) < 90 * S) petSammy();
+}
+function petSammy() { petting = 2.5; purr(); note = { txt: NOTES[noteI++ % NOTES.length], l: 240 }; }
+cv.addEventListener('pointerdown', e => tap(e.clientX, e.clientY));
+document.getElementById('pet').onclick = petSammy;
+const bb = document.getElementById('breathe');
+bb.onclick = () => { breathing = !breathing; bT = 0; bb.classList.toggle('on', breathing); bb.textContent = breathing ? '⭐ Stop Breathing Star' : '⭐ Breathe with the Star'; ac(); if (breathing) chime(523.25, 0.04); };
+addEventListener('keydown', e => { if (e.key === ' ') petSammy(); });
+</script>
+</body>
+</html>
