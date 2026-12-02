@@ -4728,6 +4728,9 @@ const TROPHIES = [
   ["🗝️", "Golden Key Master", "Find all 10 tiny golden keys", t => t.goldenKeys || sv4Save().keys.length >= 10],
   ["🦋", "Secret Word Wizard", "Use all 3 secret magic words from the Secret Vault", t => t.magicWords3 || SV4_WORDS.every(x => sv4Save().words[x[0]])],
   ["🕵️", "Secret Agent Mini Max", "Find Agent Mini Max 3 times", t => t.agentMiniMax || sv4Save().agent >= 3],
+  ["🐾", "Paw Print Trail", "Follow all 7 of today's tiny paw prints to Sammy's Secret Nap Basket", t => t.pawTrail],
+  ["🎼", "The Secret Song", "Play 3 songs in a row in the Jukebox to unlock a secret waltz", t => t.secretWaltz],
+  ["⭐", "Thank-You Credits", "Tap the stars on The End page from smallest to biggest", t => t.thankYouCredits],
 ];
 const PUZZLE_PIECES = 20;
 const BOOK_BOSS_NEED = () => TROPHIES.length - 10;   // 📖 the Book Boss wakes up when you have almost ALL the trophies
@@ -7327,9 +7330,11 @@ function jbStop() { if (jb) { clearInterval(jb.timer); if (jb.real) jbRealStop(j
 function jbPlay(id, copyOnly) {   // copyOnly = play the book's copy of the tune (when the real game music can't play)
   const a = audio(); if (!a) return;
   const wasThis = jb && jb.id === id; jbStop(); if (wasThis && !copyOnly) return;   // tap again to stop
+  if (!copyOnly && typeof sv5SongStep === 'function') sv5SongStep(id);   // 🎵 the Secret Song listens for Moon → Rocket → Sea
   if (id === 'b4' || id === 'b5') voiceWake();
   let steps, stepDur, play;
-  if (id.startsWith('g')) {   // music from a game: plays forever until you stop it
+  if (id === 'w0') { stepDur = SV5_WALTZ_STEP; steps = Infinity; play = (k, at) => sv5WaltzNote(k, at); }   // 🎼 the secret Game Factory Waltz (loops)
+  else if (id.startsWith('g')) {   // music from a game: plays forever until you stop it
     const T = JUKE[+id.slice(1)]; stepDur = T.step;
     if (!copyOnly && JB_REAL[T.name] && jbReal(id, JB_REAL[T.name])) { jbShow(id); return; }   // 🎮 the game's REAL music
     steps = Infinity;
@@ -7368,7 +7373,7 @@ function jukeboxHTML() {
     <div class="jbGroup">🎮 Music from your games (scroll for more! 👇)</div><div class="tracks jbScroll">${JUKE.map((t, i) => btn('g' + i, t.icon, t.name)).join('')}</div>
     <div class="jbGroup">🎵 Beat Party songs</div><div class="tracks jbScroll bp">${BP_SONGS.map((b, i) => btn('b' + i, b[0], b[1])).join('')}</div>
     <div class="jbGroup">🎼 Songs YOU made</div><div class="tracks jbScroll mine">${mine.length ? mine.map((m, i) => btn('m' + i, m.icon, m.name)).join('') : '<div class="track" style="opacity:.5;cursor:default">Make one in Beat Party!</div>'}</div>
-    <div class="jbStop" data-jbstop="1">⏹ Stop</div>
+    ${typeof sv5SongHTML === 'function' ? sv5SongHTML() : ''}<div class="jbStop" data-jbstop="1">⏹ Stop</div>
     ${hiddenStar(0)}
     <div class="pageNum">${GAMES.length + 5}</div></div>`;
 }
@@ -7903,7 +7908,7 @@ function showHero(i) {
 
 // ---- 🛋️ Clubhouse: decorate your own room! Every trophy unlocks a thing for it ----
 // one thing for each trophy (same order as TROPHIES), plus 3 starter things everyone gets
-const CLUB_ITEMS = ['🤖', '🗝️', '🐶', '🐉', '🏎️', '🥊', '🧟', '🦊', '🐠', '🖼️', '🧱', '🚀', '🍕', '🏰', '📚', '🕹️', '⚽', '💡', '📻', '👑', '🎸', '🌌', '👾', '🧱', '📦', '🛸', '🦾', '🏎️', '⚔️', '🏝️', '🦄', '🪩', '💎', '🌠', '🛰️', '🧪', '👾', '🦴', '🐟', '🎟️', '🎬', '🪺', '🪑', '🏴‍☠️', '🤝', '🕵️', '⚙️', '🌙', '🕰️', '🎼', '🪨', '🕸️', '🚫', '🍬', '🔔', '🔥', '🧯', '🔦', '⛄', '👽', '🪄', '🎈', '🏰', '🦕', '🎼', '🧩', '🧪', '💎', '🎆', '🕯️', '✏️', '📖', '🫧', '📚', '🛠️', '⭐', '🎬', '🌙', '🎄', '🎁', '🎲', '🌀', '🎹', '🎧', '⭐', '🌌', '🔮', '💫', '🪩', '👟', '⚓', '🔍', '🎱', '🧸', '🐾', '🖍️', '✂️', '🃏', '💳', '📚', '🧶', '🎟️', '🏁', '🎤', '✈️', '🖼️', '🎭', '👻', '🌟', '📻', '🍳', '📐', '🎳', '💯', '🧩', '🟦', '🪴', '🔬', '🧹', '🔍', '🛋️', '🧭', '💌', '🥇', '🕶️', '🎤', '💥', '♟️', '💵', '☂️', '🌟', '🗝️', '🗿', '🗓️', '🎣', '🐟', '🎁', '🎈', '🎂', '🕹️', '🎯', '📬', '🏙️', '🎲', '🎪', '🔍', '🎭', '🚀', '🎀', '🐲', '🎉', '🎊', '🏮', '🌟', '💫', '✨', '🎞️', '🏌️', '🎠', '🔦', '📺', '🍝', '⛺', '⚙️', '🦜', '🛸', '🧩', '🕸️', '🥁', '🩹', '⌛', '🥅', '🍋', '🤹', '🪄', '🍰', '🏰', '🚃', '⛄', '🧯', '🦕', '🖍️', '📓', '📝', '🌀', '🔎', '🛡️', '🦜', '🍄', '🚧', '📬', '💾', '🐣', '🥇', '✨', '🖼️', '💻', '🪣', '🐟', '🎭', '🧩', '🔐', '📖', '🎺', '🍿', '🧳', '👾', '🫙', '🌙', '🌋', '🛋️', '🖼️', '🐾', '🥸', '🙌', '🏌️', '🗺️', '🤪', '👾', '⚙️', '📏', '🖍️', '📈', '🫧', '⏰', '🔐', '🔓', '🗝️', '🛡️', '🤝', '🗄️', '📍', '📏', '🏁', '⭐', '🏁', '🔍', '🔮', '📅', '🧐', '🎞️', '😃', '🦢', '🌀', '🪞', '🧟', '✏️', '🏎️', '🎀', '🛎️', '🤿', '🐴', '📞', '👟', '🥣', '🎵', '🦸', '🧃', '🍫', '🧸', '🕹️', '🍦', '📐', '🗞️', '🎢', '🍪', '🍕', '🥫', '🎒', '🏁', '⚗️', '🧶', '🦾', '🪀', '📻', '🎳', '🥤', '🥚', '🧴', '🪥', '🥡', '⚙️', '💗', '⏳', '🪞', '🕹️', '🛰️', '🛡️', '🤖', '🛸', '📻', '🎧', '🏪', '⌚', '📷', '👾', '🌟', '🎼', '🎬', '🔔', '🥒', '🍼', '☃️', '🏕️', '🍿', '🥇', '🦖', '⚙️', '🚂', '🧁', '💡', '🏮', '🌽', '🦜', '🦇', '🌅', '🌈', '🖌️', '📜', '🗺️', '🤡', '🏅', '🎼', '💿', '🍭', '🥔', '🛒', '🧺', '🐷', '🧠', '🧹', '🎛️', '🏆', '🌟', '🖨️', '🚪', '🔥', '💡', '🏛️', '🦢', '🐱', '💻', '🌙', '💎', '🌟', '🎁', '🛒', '🚗', '🚀', '🦸', '🪐', '🏠', '🎢', '🐾', '🎂', '💎', '🛸', '🗝️', '🎸', '🦴', '🪁', '🏰', '🎩', '🐸', '🏮', '🦕', '⚙️', '💠', '⚔️', '🌗', '✨', '🏢', '🛗', '✂️', '🎧', '💿', '🎬', '🏗️', '🛂', '🦀', '🧶', '🛝', '🌟', '⚙️', '🗄️', '🌟', '🖤', '🥈', '🦾', '🧹', '🤫', '⛺', '🎂', '🎡', '🎤', '🛌', '📹', '🧦', '🫧', '🎥', '🍱', '🫑', '🧁', '🧪', '🛎️', '💥', '👾', '💾', '📺', '⚡', '🔀', '📏', '🙃', '🧭', '🧗', '🛋️', '🌠', '🏮', '🧲', '🛶', '🌛', '🔦', '✏️', '🪙', '🦸', '💎', '🎏', '🍀', '📔', '🔷', '🖍️', '📐', '🏰', '🔮', '🧭', '🧺', '🕰️', '🎡', '📸', '🦭', '🐝', '🍯', '🐜', '🫙', '🪵', '🔭', '🪐', '☄️', '🔖', '🛩️', '🦀', '🦾', '🫧', '🪙', '🏙️', '🐶', '🚗', '📷', '⛺', '🚩', '🛸', '🎡', '💗', '🪞', '👑', '🏟️', '🖼️', '🏔️', '🧸', '🌙', '🛞', '🧑‍🚀', '🌍', '🗼', '🐟', '⛴️', '🧳', '🌧️', '🛷', '⛄', '🏮', '🧤', '🌟', '📖', '👑', '⚠️', '🗽', '⛺', '🎈', '⚓', '⛵', '🚤', '🛟', '🐙', '🌲', '🏭', '🧶', '🐾', '⛅', '🎐', '🔭', '🗺️', '🦒', '🦕', '🔍', '🌳', '🕹️', '📚', '🌋', '🌌', '🐠', '💎', '🎵', '🐓', '🦢', '🚂', '🛰️', '⚗️', '🌻', '🐞', '🏙️', '🎡', '🫙', '🎃', '🕯️', '🔦', '🏮', '🦁', '🦇', '🕸️', '☁️', '⭐', '🏮', '🪡', '🦴', '🐹', '🎃', '🎧', '🥁', '🪩', '🪄', '🌈', '⛄', '🌈', '🌟', '❓', '🔑', '🪸', '⚙️', '☀️', '🦌', '🎬', '🏡', '🧸', '🦩', '🛋️', '🌳', '🐾', '🔩', '📱', '🔔', '📷', '🗿', '🕹️', '🖼️', '📲', '☎️', '🪀', '🐚', '🦴', '🛰️', '🍬', '🧶', '🎪', '🧺', '🪐', '🛁', '🦕', '🏠', '🔭', '🧱', '🖋️', '⛄', '🧀', '🗼', '🏆', '💎', '🐴', '🏛️', '🐢', '🐚', '🦁', '🌵', '🔋', '🌩️', '🚪', '🔐', '🐞', '🗺️', '💚', '💙', '💍', '🥈', '🪙', '🌋', '🔮', '🧶', '🍂', '🔎', '🎈', '🧸', '🎂', '🗺️', '🏅', '🏭', '🔭', '🏕️', '🌠', '🪧', '📜', '🎴', '🧠', '💝', '🪀', '🎭', '🧭', '🗯️', '🎖️', '💞', '🎛️', '🎆', '🌈', '🛎️', '🌀', '🛏️', '📮', '💌', '🏕️', '🛩️', '🪂', '🎈', '🌈', '💰', '🎩', '🎀', '🔍', '🌻', '🎁', '🎚️', '🪡', '🎚️', '📀', '🌼', '🐰', '🎀', '🏟️', '🕵️', '🎫', '🔠', '🌌', '🖼️', '🥽', '🏭', '⛄', '🧲', '🔩', '🧊', '🪖', '🕶️', '🏮', '🕹️', '🐋', '🔭', '🪞', '🐕', '🪛', '🧋', '🍧', '🥶', '🚪', '🎱', '👑', '🌟', '🖍️', '🌟', '🧩', '🎀', '🔫', '🛌', '🎨', '🗼', '🤝', '🏅', '🗺️', '🎤', '🔑', '🥊', '🦸', '⏱️', '🛡️', '🐱', '🍿', '🏰', '🎪', '🕶️', '🧭', '⚗️', '☕', '🧰', '🔥', '🤠', '🥇', '🧱', '🤖', '🧸', '🖍️', '🏺', '🪞', '🎨', '🪩', '🍾', '📝', '⏲️', '🧡', '🪑', '🔭', '🐚', '🧸', '🎩', '🚂', '🎞️', '🦕', '🐱', '🛰️', '💡', '🧱', '🌍', '🌛', '🎹', '🐾', '🙃', '🎂', '🗝️', '📔', '💫', '🪐', '🛌', '😀', '⌨️', '🏺', '🛏️', '🖋️', '🪟', '🖍️', '👕', '📋', '🎪', '🦜', '🦃', '🐰', '🔮', '🏆', '🔮', '👑', '🧬', '🏅', '💗', '🍼', '📷', '🛏️', '🎙️', '🍎', '🪙', '🥅', '🤖', '👑', '📜', '🕹️', '🔀', '🎄', '🎭', '📚', '🎲', '🃏', '🛍️', '🔮', '💎', '🧩', '🖼️', '🎧', '📊', '⛰️', '🎯', '🔄', '🌍', '🏎️', '🎉', '🐾', '🏁', '🎲', '🎀', '🦾', '🦹', '🥇', '🎩', '🧙', '🕰️', '🔮', '🏺', '⛄', '⛸️', '🏰', '✨', '🧢', '📒', '🛒', '👒', '🌟', '🗺️', '💗', '😤', '🎙️', '🍿', '🌿', '📜', '💖', '✂️', '🎠', '🎊', '⚙️', '🛡️', '🌪️', '🔴', '🎙️', '🚀', '🎥', '🖼️', '🧸', '💌', '📷', '🌙', '🎂', '🌕', '🐟', '🌻', '🪜', '⛄', '🏭', '📜', '🔐', '🗝️', '🦋', '🕵️'];
+const CLUB_ITEMS = ['🤖', '🗝️', '🐶', '🐉', '🏎️', '🥊', '🧟', '🦊', '🐠', '🖼️', '🧱', '🚀', '🍕', '🏰', '📚', '🕹️', '⚽', '💡', '📻', '👑', '🎸', '🌌', '👾', '🧱', '📦', '🛸', '🦾', '🏎️', '⚔️', '🏝️', '🦄', '🪩', '💎', '🌠', '🛰️', '🧪', '👾', '🦴', '🐟', '🎟️', '🎬', '🪺', '🪑', '🏴‍☠️', '🤝', '🕵️', '⚙️', '🌙', '🕰️', '🎼', '🪨', '🕸️', '🚫', '🍬', '🔔', '🔥', '🧯', '🔦', '⛄', '👽', '🪄', '🎈', '🏰', '🦕', '🎼', '🧩', '🧪', '💎', '🎆', '🕯️', '✏️', '📖', '🫧', '📚', '🛠️', '⭐', '🎬', '🌙', '🎄', '🎁', '🎲', '🌀', '🎹', '🎧', '⭐', '🌌', '🔮', '💫', '🪩', '👟', '⚓', '🔍', '🎱', '🧸', '🐾', '🖍️', '✂️', '🃏', '💳', '📚', '🧶', '🎟️', '🏁', '🎤', '✈️', '🖼️', '🎭', '👻', '🌟', '📻', '🍳', '📐', '🎳', '💯', '🧩', '🟦', '🪴', '🔬', '🧹', '🔍', '🛋️', '🧭', '💌', '🥇', '🕶️', '🎤', '💥', '♟️', '💵', '☂️', '🌟', '🗝️', '🗿', '🗓️', '🎣', '🐟', '🎁', '🎈', '🎂', '🕹️', '🎯', '📬', '🏙️', '🎲', '🎪', '🔍', '🎭', '🚀', '🎀', '🐲', '🎉', '🎊', '🏮', '🌟', '💫', '✨', '🎞️', '🏌️', '🎠', '🔦', '📺', '🍝', '⛺', '⚙️', '🦜', '🛸', '🧩', '🕸️', '🥁', '🩹', '⌛', '🥅', '🍋', '🤹', '🪄', '🍰', '🏰', '🚃', '⛄', '🧯', '🦕', '🖍️', '📓', '📝', '🌀', '🔎', '🛡️', '🦜', '🍄', '🚧', '📬', '💾', '🐣', '🥇', '✨', '🖼️', '💻', '🪣', '🐟', '🎭', '🧩', '🔐', '📖', '🎺', '🍿', '🧳', '👾', '🫙', '🌙', '🌋', '🛋️', '🖼️', '🐾', '🥸', '🙌', '🏌️', '🗺️', '🤪', '👾', '⚙️', '📏', '🖍️', '📈', '🫧', '⏰', '🔐', '🔓', '🗝️', '🛡️', '🤝', '🗄️', '📍', '📏', '🏁', '⭐', '🏁', '🔍', '🔮', '📅', '🧐', '🎞️', '😃', '🦢', '🌀', '🪞', '🧟', '✏️', '🏎️', '🎀', '🛎️', '🤿', '🐴', '📞', '👟', '🥣', '🎵', '🦸', '🧃', '🍫', '🧸', '🕹️', '🍦', '📐', '🗞️', '🎢', '🍪', '🍕', '🥫', '🎒', '🏁', '⚗️', '🧶', '🦾', '🪀', '📻', '🎳', '🥤', '🥚', '🧴', '🪥', '🥡', '⚙️', '💗', '⏳', '🪞', '🕹️', '🛰️', '🛡️', '🤖', '🛸', '📻', '🎧', '🏪', '⌚', '📷', '👾', '🌟', '🎼', '🎬', '🔔', '🥒', '🍼', '☃️', '🏕️', '🍿', '🥇', '🦖', '⚙️', '🚂', '🧁', '💡', '🏮', '🌽', '🦜', '🦇', '🌅', '🌈', '🖌️', '📜', '🗺️', '🤡', '🏅', '🎼', '💿', '🍭', '🥔', '🛒', '🧺', '🐷', '🧠', '🧹', '🎛️', '🏆', '🌟', '🖨️', '🚪', '🔥', '💡', '🏛️', '🦢', '🐱', '💻', '🌙', '💎', '🌟', '🎁', '🛒', '🚗', '🚀', '🦸', '🪐', '🏠', '🎢', '🐾', '🎂', '💎', '🛸', '🗝️', '🎸', '🦴', '🪁', '🏰', '🎩', '🐸', '🏮', '🦕', '⚙️', '💠', '⚔️', '🌗', '✨', '🏢', '🛗', '✂️', '🎧', '💿', '🎬', '🏗️', '🛂', '🦀', '🧶', '🛝', '🌟', '⚙️', '🗄️', '🌟', '🖤', '🥈', '🦾', '🧹', '🤫', '⛺', '🎂', '🎡', '🎤', '🛌', '📹', '🧦', '🫧', '🎥', '🍱', '🫑', '🧁', '🧪', '🛎️', '💥', '👾', '💾', '📺', '⚡', '🔀', '📏', '🙃', '🧭', '🧗', '🛋️', '🌠', '🏮', '🧲', '🛶', '🌛', '🔦', '✏️', '🪙', '🦸', '💎', '🎏', '🍀', '📔', '🔷', '🖍️', '📐', '🏰', '🔮', '🧭', '🧺', '🕰️', '🎡', '📸', '🦭', '🐝', '🍯', '🐜', '🫙', '🪵', '🔭', '🪐', '☄️', '🔖', '🛩️', '🦀', '🦾', '🫧', '🪙', '🏙️', '🐶', '🚗', '📷', '⛺', '🚩', '🛸', '🎡', '💗', '🪞', '👑', '🏟️', '🖼️', '🏔️', '🧸', '🌙', '🛞', '🧑‍🚀', '🌍', '🗼', '🐟', '⛴️', '🧳', '🌧️', '🛷', '⛄', '🏮', '🧤', '🌟', '📖', '👑', '⚠️', '🗽', '⛺', '🎈', '⚓', '⛵', '🚤', '🛟', '🐙', '🌲', '🏭', '🧶', '🐾', '⛅', '🎐', '🔭', '🗺️', '🦒', '🦕', '🔍', '🌳', '🕹️', '📚', '🌋', '🌌', '🐠', '💎', '🎵', '🐓', '🦢', '🚂', '🛰️', '⚗️', '🌻', '🐞', '🏙️', '🎡', '🫙', '🎃', '🕯️', '🔦', '🏮', '🦁', '🦇', '🕸️', '☁️', '⭐', '🏮', '🪡', '🦴', '🐹', '🎃', '🎧', '🥁', '🪩', '🪄', '🌈', '⛄', '🌈', '🌟', '❓', '🔑', '🪸', '⚙️', '☀️', '🦌', '🎬', '🏡', '🧸', '🦩', '🛋️', '🌳', '🐾', '🔩', '📱', '🔔', '📷', '🗿', '🕹️', '🖼️', '📲', '☎️', '🪀', '🐚', '🦴', '🛰️', '🍬', '🧶', '🎪', '🧺', '🪐', '🛁', '🦕', '🏠', '🔭', '🧱', '🖋️', '⛄', '🧀', '🗼', '🏆', '💎', '🐴', '🏛️', '🐢', '🐚', '🦁', '🌵', '🔋', '🌩️', '🚪', '🔐', '🐞', '🗺️', '💚', '💙', '💍', '🥈', '🪙', '🌋', '🔮', '🧶', '🍂', '🔎', '🎈', '🧸', '🎂', '🗺️', '🏅', '🏭', '🔭', '🏕️', '🌠', '🪧', '📜', '🎴', '🧠', '💝', '🪀', '🎭', '🧭', '🗯️', '🎖️', '💞', '🎛️', '🎆', '🌈', '🛎️', '🌀', '🛏️', '📮', '💌', '🏕️', '🛩️', '🪂', '🎈', '🌈', '💰', '🎩', '🎀', '🔍', '🌻', '🎁', '🎚️', '🪡', '🎚️', '📀', '🌼', '🐰', '🎀', '🏟️', '🕵️', '🎫', '🔠', '🌌', '🖼️', '🥽', '🏭', '⛄', '🧲', '🔩', '🧊', '🪖', '🕶️', '🏮', '🕹️', '🐋', '🔭', '🪞', '🐕', '🪛', '🧋', '🍧', '🥶', '🚪', '🎱', '👑', '🌟', '🖍️', '🌟', '🧩', '🎀', '🔫', '🛌', '🎨', '🗼', '🤝', '🏅', '🗺️', '🎤', '🔑', '🥊', '🦸', '⏱️', '🛡️', '🐱', '🍿', '🏰', '🎪', '🕶️', '🧭', '⚗️', '☕', '🧰', '🔥', '🤠', '🥇', '🧱', '🤖', '🧸', '🖍️', '🏺', '🪞', '🎨', '🪩', '🍾', '📝', '⏲️', '🧡', '🪑', '🔭', '🐚', '🧸', '🎩', '🚂', '🎞️', '🦕', '🐱', '🛰️', '💡', '🧱', '🌍', '🌛', '🎹', '🐾', '🙃', '🎂', '🗝️', '📔', '💫', '🪐', '🛌', '😀', '⌨️', '🏺', '🛏️', '🖋️', '🪟', '🖍️', '👕', '📋', '🎪', '🦜', '🦃', '🐰', '🔮', '🏆', '🔮', '👑', '🧬', '🏅', '💗', '🍼', '📷', '🛏️', '🎙️', '🍎', '🪙', '🥅', '🤖', '👑', '📜', '🕹️', '🔀', '🎄', '🎭', '📚', '🎲', '🃏', '🛍️', '🔮', '💎', '🧩', '🖼️', '🎧', '📊', '⛰️', '🎯', '🔄', '🌍', '🏎️', '🎉', '🐾', '🏁', '🎲', '🎀', '🦾', '🦹', '🥇', '🎩', '🧙', '🕰️', '🔮', '🏺', '⛄', '⛸️', '🏰', '✨', '🧢', '📒', '🛒', '👒', '🌟', '🗺️', '💗', '😤', '🎙️', '🍿', '🌿', '📜', '💖', '✂️', '🎠', '🎊', '⚙️', '🛡️', '🌪️', '🔴', '🎙️', '🚀', '🎥', '🖼️', '🧸', '💌', '📷', '🌙', '🎂', '🌕', '🐟', '🌻', '🪜', '⛄', '🏭', '📜', '🔐', '🗝️', '🦋', '🕵️', '🧺', '🎼', '🌠'];
 const CLUB_FREE = ['🛋️', '🪴', '🧸'];
 const WALLS = ['#81d4fa', '#ce93d8', '#a5d6a7', '#ffcc80', '#f48fb1', '#fff59d', '#90a4ae'];
 function clubSave() { return readSave('gfClubhouse') || { placed: {}, wall: 0 }; }
@@ -14401,6 +14406,7 @@ function show(i) {
   s7AfterShow(i);   // 🐾🎹🌙🎂 the seven newest secrets
   r5AfterShow(i);   // 🧸💌📸🌙🎂 the five cozy rooms
   tr5AfterShow(i);   // ⏰ the five secret time rooms
+  sv5AfterShow(i);   // 🐾 the Paw Print Trail, 🎼 the Secret Song in the Jukebox, ⭐ the End page stars
   sv4AfterShow(i);   // 🗝️ a golden key, 🕵️ Agent Mini Max, the 🔐 Vault button
   s8AfterShow(i);   // ✨🔦😴 Midnight Mode 2: the Robo constellation, flashlight smiley stars, goodnight reset
 }
@@ -15446,6 +15452,7 @@ function sv4AfterShow(i) {
 }
 function sv4Click(e) {
   const t = e.target;
+  if (sv5Click(e)) return true;   // 🐾 paw trail prints, ⭐ End page stars
   if (t.closest('.sv4Psst')) return true;
   const k = t.closest('[data-sv4key]'); if (k) { sv4KeyTap(k); return true; }
   const m = t.closest('[data-sv4max]'); if (m) { sv4MaxTap(m); return true; }
@@ -15468,7 +15475,8 @@ function sv4VaultInner() {
     <div class="sv4Shelf"><span style="animation-delay:-.5s">📜</span><span>🧸</span><span style="animation-delay:-1.5s">🌟</span><span>🏺</span><span style="animation-delay:-2.5s">💍</span></div>
     <div class="sv4Box"><h3>🗝️ Golden Key Board: ${n}/10</h3><div class="sv4Slots">${slots}</div>${chest}</div>
     <div class="sv4Box"><h3>🕵️ Agent HQ</h3><div class="sv4Desk"><div class="mx">${SV4_MAX}</div><div>Mini Max's secret desk 🗂️☕<br>You found Agent Mini Max <b style="color:#ffd740">${s.agent}</b> time${s.agent === 1 ? '' : 's'}!<br>🕵️ Where's Mini Max today? ${hint}</div></div></div>
-    <div class="sv4Box sv4Words"><h3>🔤 Secret Magic Words</h3>${words}<div style="font-size:13px;opacity:.8;margin-top:4px">Type a magic word on the keyboard, or in the 🔮 box on the Fortune page.</div></div>`;
+    <div class="sv4Box sv4Words"><h3>🔤 Secret Magic Words</h3>${words}<div style="font-size:13px;opacity:.8;margin-top:4px">Type a magic word on the keyboard, or in the 🔮 box on the Fortune page.</div></div>
+    ${sv5VaultBox()}`;
 }
 function sv4Vault(first) {
   if (document.querySelector('.sv4Vault')) return;
@@ -15478,6 +15486,7 @@ function sv4Vault(first) {
     e.stopPropagation();
     if (e.target.closest('[data-sv4close]') || e.target === O) { O.remove(); return; }
     if (e.target.closest('[data-sv4chest]')) { sv4OpenChest(O); return; }
+    if (e.target.closest('[data-sv5nap]')) { O.remove(); sv5Nap(false); return; }   // 🧺 back to Sammy's Nap Basket
     if (e.target.closest('[data-sv4gold]')) { stUse('cover', '', 'goldenbook'); sv4Chime(); sv4Draw(); if (cur === 0) show(0); return; }
   });
   sv4Chime(); r5Say(first ? 'You found the secret door! Welcome to the Secret Vault!' : 'Welcome back to the Secret Vault!');
@@ -15529,6 +15538,250 @@ Object.assign(MAGIC_WORDS, {
   WILLY: ['💜 WILLY! Willy the giant butterfly says: Thank you for the hug!', () => sv4WillyGo()],
   PURR: ['🛡️ PURR! Purr Armor! Super Kit Kat is protecting the Game Factory!', () => sv4PurrArmor()],
 });
+
+// ===== 🤫 SECRETS 5: 🐾 the Paw Print Trail → 🧺 Sammy's Secret Nap Basket, 🎵 the Secret Song (The Game Factory Waltz), ⭐ the Thank-You Credits =====
+// Save: localStorage.gfSecrets5 = { pawDay: 'Y-M-D', paws: [page numbers found today], napDay: 'Y-M-D' (7 coins given that day), trails: full trails done, song: true, credits: true }
+// The Nap Basket and the Credits are overlay rooms (NOT in PAGES or the page order), like the Secret Vault.
+const SV5_SONGS = ['Robo Jump', 'Math Rocket', 'Robo Sub'];   // 🎵 the Moon (🤖 Moon Base), the Rocket (🧮), the Sea (🌊), played in a row in the Jukebox
+const SV5_SLEEP = ['mmm... fishies... come back, fishies...', 'Ben... more treats please... purrr...', 'one fish... two fish... TUNA fish... zzz', 'Ben is my best friend... mrrp...', 'the red dot... I will catch it tomorrow...', 'Ben... scratch behind my ears... yes, right there...', 'a fish as big as a boat... mmm...'];
+function sv5Save() {
+  const s = readSave('gfSecrets5'), v = s && typeof s === 'object' && !Array.isArray(s) ? s : {};
+  v.pawDay = String(v.pawDay || ''); v.napDay = String(v.napDay || '');
+  v.paws = v.pawDay === today() && Array.isArray(v.paws) ? v.paws.filter((p, k, a) => Number.isInteger(p) && a.indexOf(p) === k) : [];
+  if (v.pawDay !== today()) v.pawDay = today();   // a brand-new day = a brand-new trail
+  v.trails = Math.max(0, Math.floor(+v.trails || 0)); v.song = !!v.song; v.credits = !!v.credits;
+  return v;
+}
+function sv5Put(s) { try { localStorage.setItem('gfSecrets5', JSON.stringify(s)); } catch (_) {} }
+function sv5Note(f, at, d, v, type = 'sine') {   // a soft note (gentle attack, never loud)
+  const a = audio(); if (!a || !f) return;
+  try { const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(Math.min(v, 0.06), at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, at + d);
+    o.connect(g); g.connect(a.destination); o.start(at); o.stop(at + d + 0.05); } catch (_) {}
+}
+function sv5Mew() {   // a tiny, gentle "mew" squeak
+  const a = audio(); if (!a) return;
+  try { const o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = 'sine';
+    o.frequency.setValueAtTime(640, t); o.frequency.linearRampToValueAtTime(920, t + 0.09); o.frequency.linearRampToValueAtTime(700, t + 0.3);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.03, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.34);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.4); } catch (_) {}
+}
+// ==== 🐾 the Paw Print Trail: 7 tiny paws on 7 different (non-secret) pages, picked from the date ====
+function sv5PawPages() {
+  const L = sv4AgentPages().slice(), day = today(), out = [];
+  for (let k = 0; out.length < 7 && L.length; k++) out.push(L.splice(gRoboHash('paw-trail-' + day + '-' + k) % L.length, 1)[0]);
+  return out;
+}
+const SV5_SPOTS = ['left:4px;top:4px;transform:rotate(-25deg)', 'right:4px;top:4px;transform:rotate(20deg)', 'left:4px;bottom:4px;transform:rotate(-10deg)', 'right:4px;bottom:44px;transform:rotate(30deg)'];
+function sv5Paw(pg, i) {
+  if (!sv5PawPages().includes(i) || sv5Save().paws.includes(i) || pg.querySelector('.sv5Paw')) return;
+  const d = document.createElement('span'); d.className = 'sv5Paw'; d.dataset.sv5paw = i; d.title = '🐾';
+  d.style.cssText = SV5_SPOTS[gRoboHash('paw-spot-' + today() + '-' + i) % 4]; d.innerHTML = '<i>🐾</i>'; pg.appendChild(d);
+}
+function sv5PawTap(el) {
+  const i = +el.dataset.sv5paw, s = sv5Save(), r = el.getBoundingClientRect();
+  el.remove(); if (!sv5PawPages().includes(i)) return;
+  if (!s.paws.includes(i)) s.paws.push(i);
+  const n = s.paws.length, done = n >= 7 && s.napDay !== today();
+  if (done) { s.napDay = today(); s.trails++; sv4Coins(7); }   // 🪙 7 coins, once a day
+  sv5Put(s); sv5Mew(); sv4Sparkle(r.left + r.width / 2, r.top + r.height / 2, 8);
+  mfToast(`🐾 ${Math.min(n, 7)}/7`);
+  if (n >= 7) { setTimeout(() => sv5Nap(done), 900); if (done) r5Trophy('pawTrail', 'Paw Print Trail'); }
+}
+// ==== 🧺 Sammy's Secret Nap Basket (brown tabby, black stripes, YELLOW eyes) ====
+const SV5_SAMMY = `<svg viewBox="0 0 320 230" width="100%" style="max-width:440px;display:block;margin:0 auto" aria-label="Sammy asleep in a cozy basket">
+<ellipse cx="160" cy="214" rx="150" ry="12" fill="rgba(0,0,0,.12)"/>
+<path d="M30 120 Q160 100 290 120 L270 200 Q160 222 50 200 Z" fill="#b5793a" stroke="#6d4317" stroke-width="4"/>
+<ellipse cx="160" cy="122" rx="132" ry="34" fill="#f8bbd0" stroke="#c2185b" stroke-width="3"/>
+<g class="sv5Cat" data-sv5pet="1" style="cursor:pointer">
+<path d="M230 140 Q268 150 250 120 Q236 100 214 112" fill="none" stroke="#c19a6b" stroke-width="16" stroke-linecap="round"/>
+<path d="M238 142 Q250 146 252 132 M246 118 Q238 108 228 110" stroke="#2b2118" stroke-width="5" fill="none" stroke-linecap="round"/>
+<ellipse cx="170" cy="118" rx="78" ry="40" fill="#c19a6b" stroke="#2b2118" stroke-width="3"/>
+<path d="M140 82 Q146 100 138 118 M168 79 Q176 98 168 120 M196 82 Q204 100 198 120 M222 92 Q228 108 222 126" stroke="#2b2118" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M118 124 Q126 104 120 92 M226 128 Q216 140 196 142" stroke="#2b2118" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>
+<path d="M66 92 L62 58 L90 76 Z M120 78 L130 48 L142 80 Z" fill="#c19a6b" stroke="#2b2118" stroke-width="3" stroke-linejoin="round"/>
+<path d="M70 86 L68 66 L84 77 Z M126 76 L131 58 L137 78 Z" fill="#f8bbd0"/>
+<ellipse cx="102" cy="112" rx="46" ry="38" fill="#c19a6b" stroke="#2b2118" stroke-width="3"/>
+<path d="M90 76 Q94 86 92 94 M104 74 L104 92 M118 77 Q114 86 116 94" stroke="#2b2118" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path d="M60 110 L72 112 M58 122 L71 120 M144 108 L132 111 M146 120 L133 119" stroke="#2b2118" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="102" cy="130" rx="22" ry="14" fill="#f3e6d0"/>
+<g class="sv5Shut"><path d="M76 110 Q85 117 94 110 M110 110 Q119 117 128 110" stroke="#2b2118" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
+<g class="sv5Peek"><path d="M76 110 Q85 117 94 110" stroke="#2b2118" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="119" cy="110" rx="9" ry="7" fill="#ffd54f" stroke="#2b2118" stroke-width="2.5"/><ellipse cx="119" cy="110" rx="2.4" ry="6" fill="#1b1209"/><circle cx="121" cy="107" r="1.6" fill="#fff"/></g>
+<path d="M98 124 L106 124 L102 129 Z" fill="#f48fb1"/><path d="M102 129 Q97 135 92 132 M102 129 Q107 135 112 132" stroke="#2b2118" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="148" cy="150" rx="18" ry="10" fill="#c19a6b" stroke="#2b2118" stroke-width="3"/><ellipse cx="182" cy="152" rx="18" ry="10" fill="#c19a6b" stroke="#2b2118" stroke-width="3"/>
+</g>
+<path d="M46 150 Q160 176 274 150 M42 172 Q160 198 278 172" stroke="#8a5a26" stroke-width="5" fill="none"/>
+<path d="M70 132 L66 204 M110 140 L108 212 M150 144 L150 216 M190 144 L192 216 M230 140 L234 212 M266 132 L270 204" stroke="#8a5a26" stroke-width="3" opacity=".6"/>
+</svg>`;
+function sv5Nap(fresh) {
+  if (document.querySelector('.sv5Nap')) return;
+  const s = sv5Save(), O = document.createElement('div'); O.className = 's7Ov sv5Nap';
+  O.innerHTML = `<div class="s7Card sv5NapCard"><span class="sv4Close" data-sv5x="1">✖</span><h2 style="color:#6d4c41">🧺 Sammy's Secret Nap Basket</h2>
+    <div style="font-size:16px">${fresh ? 'You followed all 7 tiny paw prints! 🐾 ' : ''}Shh... Sammy is curled up fast asleep. 💤 Tap him to pet him!</div>
+    <div class="sv5Bed"><div class="sv5Bub"></div><span class="sv5Z">💤</span>${SV5_SAMMY}</div>
+    <div style="font-size:15px">${fresh ? '🪙 +7 coins! · ' : ''}🐾 Paw trails finished: <b>${s.trails}</b> · A new trail appears every day! 🌙</div>
+    <div><span class="s7Btn" data-sv5x="1">😴 Let Sammy sleep</span></div></div>`;
+  let pets = 0, line = gRoboHash('nap-' + Date.now()) % SV5_SLEEP.length;
+  const talk = loud => { const b = O.querySelector('.sv5Bub'); if (!b) return; line = (line + 1) % SV5_SLEEP.length; const t = SV5_SLEEP[line].replace(/\bBen\b/g, PN());
+    b.textContent = '💭 ' + t; b.classList.remove('on'); void b.offsetWidth; b.classList.add('on'); if (loud) speak(t, 1.6, 0.75); };
+  const tick = setInterval(() => { if (!O.isConnected) { clearInterval(tick); return; } talk(false); }, 7000);
+  O.addEventListener('click', e => {
+    e.stopPropagation();
+    if (e.target.closest('[data-sv5x]') || e.target === O) { clearInterval(tick); voiceStop(); O.remove(); return; }
+    const c = e.target.closest('[data-sv5pet]'); if (!c) return;
+    pets++; sv4Purr(2.2); const bed = O.querySelector('.sv5Bed'); bed.classList.add('peek'); clearTimeout(O.sv5t); O.sv5t = setTimeout(() => bed.classList.remove('peek'), 1500);
+    r5Floaty(bed, ['💗', '💛', '🧡', '💕', '🩷'], 6);
+    if (pets % 3 === 0) talk(true);
+  });
+  O.tabIndex = -1; O.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); clearInterval(tick); O.remove(); } });
+  document.body.appendChild(O); O.focus(); setTimeout(() => talk(false), 1200);
+  r5Say(fresh ? 'You found Sammy\'s secret nap basket! Shh, he is sleeping. Here are seven coins!' : 'Shh... Sammy is sleeping in his nap basket.');
+}
+// ==== 🎵 the Secret Song: play the Moon, then the Rocket, then the Sea in the Jukebox → "The Game Factory Waltz" (an original 3/4 music-box waltz) ====
+let sv5Played = [];
+function sv5SongStep(id) {   // called by jbPlay each time a song STARTS in the Jukebox
+  if (!/^g\d+$/.test(id)) { sv5Played = []; return; }
+  sv5Played.push(JUKE[+id.slice(1)].name); sv5Played = sv5Played.slice(-3);
+  if (sv5Played.join('|') !== SV5_SONGS.join('|')) return;
+  sv5Played = []; const s = sv5Save(), first = !s.song;
+  if (first) { s.song = true; sv5Put(s); }
+  setTimeout(() => sv5SongUnlocked(first), 600);
+}
+function sv5SongHTML() { return sv5Save().song ? `<div class="jbGroup">🤫 Secret song</div><div class="tracks sv5Secret"><div class="track" data-track="w0">🎼 The Game Factory Waltz</div></div>` : ''; }
+function sv5SongUnlocked(first) {
+  const pg = book.querySelector('.page.top.jukebox');
+  if (pg && !pg.querySelector('.sv5Secret')) { const st = pg.querySelector('.jbStop'); if (st) st.insertAdjacentHTML('beforebegin', sv5SongHTML()); }
+  if (document.querySelector('.sv5Unlock')) return;
+  const O = document.createElement('div'); O.className = 'sv5Unlock';
+  O.innerHTML = `<div class="sv5UCard"><div class="sv5Twk">✨🎵✨</div><h2>🎵 SECRET SONG UNLOCKED!</h2><div>You played the Moon, the Rocket and the Sea!<br>A hidden song is in your Jukebox now, for good: <b>🎼 The Game Factory Waltz</b></div>
+    <div><span class="s7Btn" data-sv5w="play">▶️ Play it!</span><span class="s7Btn" data-sv5w="x">👍 OK</span></div></div>`;
+  O.addEventListener('click', e => { e.stopPropagation(); const b = e.target.closest('[data-sv5w]'); if (!b && e.target !== O) return; O.remove(); if (b && b.dataset.sv5w === 'play') jbPlay('w0'); });
+  document.body.appendChild(O);
+  for (let k = 0; k < 3; k++) setTimeout(() => sv4Sparkle(innerWidth / 2, innerHeight / 2 - 40, 14), k * 400);
+  if (first) r5Trophy('secretWaltz', 'The Secret Song');
+}
+// 3/4 time, one step = one beat (108 beats a minute): 40 bars ≈ 67 seconds, then it loops. 0 = let the note ring.
+const SV5_WALTZ_STEP = 60 / 108;
+const SV5_MEL = [72,76,79, 84,0,79, 77,76,74, 71,0,74, 77,81,84, 79,0,76, 74,76,74, 72,0,0,
+  72,76,79, 81,0,76, 77,81,77, 76,0,72, 74,77,81, 79,0,77, 74,71,74, 72,0,0,
+  81,0,84, 83,81,76, 77,0,81, 79,77,72, 76,0,79, 84,83,81, 78,79,81, 79,0,0,
+  72,76,79, 81,0,76, 77,81,77, 76,0,72, 74,77,81, 79,0,77, 74,71,74, 72,0,0,
+  81,0,77, 79,0,76, 77,0,74, 76,0,72, 74,76,77, 79,77,74, 72,79,84, 0,0,0];
+const SV5_CH = { C: [48, 64, 67], G: [43, 62, 67], G7: [43, 65, 71], F: [41, 65, 69], Am: [45, 64, 69], Dm: [50, 65, 69], D7: [50, 66, 72] };
+const SV5_BARS = 'C C G7 G F C G C C Am F C Dm G G7 C Am Am F F C Am D7 G C Am F C Dm G G7 C F C F C G G7 C C'.split(' ');
+const sv5Hz = m => 440 * Math.pow(2, (m - 69) / 12);
+function sv5WaltzNote(k, at) {
+  const st = SV5_WALTZ_STEP, beat = k % 3, bar = Math.floor(k / 3) % SV5_BARS.length, ch = SV5_CH[SV5_BARS[bar]], m = SV5_MEL[k % SV5_MEL.length];
+  if (m) { sv5Note(sv5Hz(m), at, st * 2.6, 0.045); sv5Note(sv5Hz(m + 12), at, st * 1.2, 0.012); }   // 🎶 the music-box "ting" (+ a tiny sparkle an octave up)
+  if (beat === 0) sv5Note(sv5Hz(ch[0]), at, st * 2.4, 0.04, 'triangle');   // oom...
+  else { sv5Note(sv5Hz(ch[1]), at, st * 0.9, 0.014); sv5Note(sv5Hz(ch[2]), at, st * 0.9, 0.014); }   // ...pah, pah
+}
+// ==== ⭐ the Thank-You Credits: 5 twinkly stars on the End page, tap them from smallest to biggest ====
+const SV5_STARS = [[14, 'left:14%;top:30%'], [19, 'left:78%;top:24%'], [25, 'left:8%;top:68%'], [31, 'left:84%;top:62%'], [38, 'left:46%;top:84%']];
+const SV5_SHUF = [3, 0, 4, 1, 2];   // the order they sit on the page (so small-to-big is NOT left-to-right)
+let sv5Next = 0;
+function sv5Stars(pg) {
+  if (pg.querySelector('.sv5Star')) return; sv5Next = 0;
+  SV5_SHUF.forEach(r => { const [sz, pos] = SV5_STARS[r], d = document.createElement('span'); d.className = 'sv5Star'; d.dataset.sv5star = r;
+    d.style.cssText = pos + `;font-size:${sz}px;animation-delay:-${r * 0.7}s`; d.innerHTML = '<i>⭐</i>'; pg.appendChild(d); });
+}
+function sv5StarTap(el) {
+  const r = +el.dataset.sv5star, a = audio(), t = a ? a.currentTime : 0, pg = el.closest('.page');
+  if (r === sv5Next) {
+    sv5Next++; el.classList.add('lit'); if (a) sv5Note([1047, 1175, 1319, 1397, 1568][r], t, 0.9, 0.035);
+    if (sv5Next >= 5) { sv5Next = 0; if (a) [1047, 1319, 1568, 2093].forEach((f, k) => sv5Note(f, t + 0.25 + k * 0.12, 1.4, 0.03));
+      setTimeout(() => { if (pg) pg.querySelectorAll('.sv5Star').forEach(s => s.classList.remove('lit')); sv5Credits(); }, 1000); }
+  } else {   // wrong order: the stars just twinkle and start over
+    sv5Next = 0; if (a) sv5Note(392, t, 0.5, 0.02);
+    if (pg) pg.querySelectorAll('.sv5Star').forEach(s => { s.classList.remove('lit'); s.classList.remove('twk'); void s.offsetWidth; s.classList.add('twk'); });
+  }
+}
+function sv5Credits() {
+  if (document.querySelector('.sv5Cred')) return;
+  const s = sv5Save(); if (!s.credits) { s.credits = true; sv5Put(s); }
+  r5Trophy('thankYouCredits', 'Thank-You Credits');
+  const L = [['big', '🎬 THE GAME FACTORY'], ['', `Invented by <b>${ulEsc(PN())}</b>`],
+    ['', 'Starring:<br>Robo, Sammy, Dusty, Sparks, Pink Robo, King Gloop, Captain Sprocket, Willy, Kit Kat, Mini Max, Morph Knight,<br>and the whole Copier Chain'],
+    ['', `Number of games: <b>${GAMES.length}</b>`], ['', 'Built with help from Claude'], ['', 'Special thanks: everyone who plays! 💛'], ['big', 'THE END... or is it? 😉<br><span class="s7Btn" data-sv5cx="1" style="font-size:20px">📖 Back to the book</span>']];
+  const O = document.createElement('div'); O.className = 'sv5Cred';
+  O.innerHTML = `<span class="sv4Close" data-sv5cx="1">✖</span><div class="sv5Fly"></div><div class="sv5Roll">${L.map(([c, t]) => `<p class="${c}">${t}</p>`).join('')}</div>`;
+  const close = () => { clearInterval(O.sv5f); if (jb && jb.id === 'w0') jbStop(); O.remove(); };
+  O.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-sv5cx]')) close(); });
+  O.tabIndex = -1; O.addEventListener('keydown', e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
+  O.querySelector('.sv5Roll').addEventListener('animationend', () => O.querySelector('.sv5Roll').classList.add('done'));
+  document.body.appendChild(O); O.focus();
+  const who = ['robo', 'sammy', 'dusty', 'sparks', 'pink', 'gloop', 'sprocket', 'willy', 'minimax', 'knight', 'babygloop', 'rocky'];
+  let n = 0; const fly = () => { const f = O.querySelector('.sv5Fly'); if (!f) return; const d = document.createElement('span'); d.className = 'sv5Floater';
+    d.innerHTML = r5Pic(who[n % who.length]); d.style.top = (8 + (n * 23) % 74) + '%'; d.style.animationDirection = n % 2 ? 'reverse' : 'normal'; f.appendChild(d); n++; setTimeout(() => d.remove(), 9000); };
+  fly(); O.sv5f = setInterval(fly, 1800);
+  jbPlay('w0');   // 🎼 soft waltz music while the credits roll
+}
+// ==== hooks: what shows on each page, taps, and the Vault's new box ====
+function sv5AfterShow(i) {
+  if (!sv4NormalBook()) return;
+  const pg = book.querySelector('.page.top'); if (!pg) return;
+  if (i > 0) sv5Paw(pg, i);
+  if (i === PAGES.length - 1 && pg.classList.contains('end')) sv5Stars(pg);
+  if (i === JUKEBOX_PAGE() && pg.classList.contains('jukebox') && !pg.querySelector('.sv5Secret')) { const st = pg.querySelector('.jbStop'), h = sv5SongHTML(); if (st && h) st.insertAdjacentHTML('beforebegin', h); }
+}
+function sv5Click(e) {
+  const p = e.target.closest('[data-sv5paw]'); if (p) { sv5PawTap(p); return true; }
+  const st = e.target.closest('[data-sv5star]'); if (st) { sv5StarTap(st); return true; }
+  return false;
+}
+function sv5VaultBox() {
+  const s = sv5Save();
+  return `<div class="sv4Box sv5VBox"><h3>🤫 Even More Secrets</h3>
+    <div>🐾 Paw Trail: <b>${s.paws.length}/7</b> today ${s.napDay === today() ? '✅' : '(tiny faint paw prints hide in the corners of 7 pages!)'}${s.trails ? ' <span class="sv4Btn" data-sv5nap="1">🧺 Visit Sammy</span>' : ''}</div>
+    <div>🎵 ${s.song ? '✅ You found the Secret Song! 🎼 It\'s in the Jukebox.' : 'Play the Moon, then the Rocket, then the Sea... (in the 🎶 Jukebox: look for 🤖, then 🧮, then 🌊)'}</div>
+    <div>⭐ ${s.credits ? '✅ You rolled the Thank-You Credits!' : 'Tap the End page stars from small to big'}</div></div>`;
+}
+(function sv5CSS() {
+  const st = document.createElement('style'); st.id = 'sv5CSS';
+  st.textContent = `
+  .sv5Paw { position: absolute; z-index: 6; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+  .sv5Paw i { font-style: normal; font-size: 17px; opacity: .4; filter: sepia(.6); transition: opacity .2s; }
+  .sv5Paw:hover i { opacity: .7; }
+  .sv5Nap .sv5NapCard { position: relative; background: linear-gradient(#fff8e1, #ffe0b2); }
+  .sv5Nap { background: rgba(62,39,35,.75); }
+  .sv5Bed { position: relative; margin: 6px auto; max-width: 440px; }
+  .sv5Bed .sv5Peek { display: none; } .sv5Bed.peek .sv5Peek { display: inline; } .sv5Bed.peek .sv5Shut { display: none; }
+  .sv5Bed .sv5Cat { transform-origin: 160px 130px; animation: sv5Breathe 3.4s ease-in-out infinite; }
+  @keyframes sv5Breathe { 0%, 100% { transform: scale(1, 1) } 50% { transform: scale(1.015, 1.04) } }
+  .sv5Z { position: absolute; left: 22%; top: 2%; font-size: 26px; animation: sv5Zz 3s ease-in-out infinite; pointer-events: none; }
+  @keyframes sv5Zz { 0% { transform: translate(0, 10px); opacity: 0 } 40% { opacity: .9 } 100% { transform: translate(18px, -24px); opacity: 0 } }
+  .sv5Bub { position: absolute; left: 50%; top: -6px; transform: translateX(-50%); background: #fff; border: 3px solid #ffb74d; border-radius: 16px; padding: 4px 12px; font-size: 16px; color: #5d4037; white-space: nowrap; opacity: 0; pointer-events: none; z-index: 2; max-width: 96%; overflow: hidden; text-overflow: ellipsis; }
+  .sv5Bub.on { animation: sv5Bub 5.5s ease-in-out forwards; }
+  @keyframes sv5Bub { 0% { opacity: 0; transform: translate(-50%, 6px) } 12%, 80% { opacity: 1; transform: translate(-50%, 0) } 100% { opacity: 0 } }
+  .sv5Unlock { position: fixed; inset: 0; z-index: 61; background: rgba(26,10,50,.7); display: flex; align-items: center; justify-content: center; padding: 14px; font-family: "Comic Sans MS", "Chalkboard SE", sans-serif; }
+  .sv5UCard { background: radial-gradient(circle at 50% 0%, #7c4dff, #311b92); color: #fff; border: 5px solid #ffd740; border-radius: 24px; padding: 16px 20px; text-align: center; max-width: min(92vw, 560px); font-size: 18px; box-shadow: 0 0 30px rgba(255,215,64,.6); animation: sv4Pop .5s ease-out; }
+  .sv5UCard h2 { margin: 4px 0 8px; color: #ffd740; font-size: 30px; text-shadow: 2px 2px 0 #1a0033; }
+  .sv5Twk { font-size: 34px; animation: sv5Glow 2.5s ease-in-out infinite; }
+  @keyframes sv5Glow { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.12) } }
+  .tracks.sv5Secret .track { background: linear-gradient(135deg, #fff8e1, #e1bee7); border: 2px solid #ffd740; }
+  .sv5Star { position: absolute; z-index: 6; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transform: translate(-50%, -50%); }
+  .sv5Star i { font-style: normal; display: inline-block; opacity: .75; animation: sv5Tw 3.2s ease-in-out infinite; animation-delay: inherit; }
+  @keyframes sv5Tw { 0%, 100% { opacity: .55; transform: scale(.92) } 50% { opacity: .95; transform: scale(1.06) } }
+  .sv5Star.lit i { opacity: 1; animation: none; filter: drop-shadow(0 0 8px #fff59d); transform: scale(1.2); }
+  .sv5Star.twk i { animation: sv5Wob .7s ease-in-out; }
+  @keyframes sv5Wob { 0%, 100% { transform: rotate(0) scale(1) } 30% { transform: rotate(-18deg) scale(1.1) } 65% { transform: rotate(14deg) scale(1.05) } }
+  .sv5Cred { position: fixed; inset: 0; z-index: 62; overflow: hidden; color: #fffde7; font-family: "Comic Sans MS", "Chalkboard SE", sans-serif; text-align: center;
+    background: radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 12%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 30% 80%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 66% 66%, #fff 50%, transparent 51%), radial-gradient(2px 2px at 90% 44%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 48% 36%, #fff 50%, transparent 51%), linear-gradient(#0b0b2e, #1a0b3a); }
+  .sv5Cred:focus { outline: none; }
+  .sv5Cred .sv4Close { position: absolute; top: 12px; right: 12px; float: none; margin: 0; z-index: 3; cursor: pointer; }
+  .sv5Roll { position: absolute; left: 50%; width: min(86vw, 640px); top: 100%; transform: translateX(-50%); animation: sv5Roll 30s linear forwards; z-index: 2; }
+  .sv5Roll.done { animation: none; top: 50%; transform: translate(-50%, -50%); }
+  .sv5Roll.done p:not(:last-child) { display: none; }
+  @keyframes sv5Roll { from { transform: translate(-50%, 0) } to { transform: translate(-50%, calc(-100% - 50vh)) } }
+  .sv5Roll p { margin: 0 0 13vh; font-size: 24px; line-height: 1.5; text-shadow: 0 2px 6px #000; }
+  .sv5Roll p.big { font-size: 36px; color: #ffd740; }
+  .sv5Floater { position: absolute; left: -110px; width: 80px; height: 80px; opacity: .85; animation: sv5Float 9s linear forwards; z-index: 1; }
+  .sv5Floater .r5Pic, .sv5Floater .r5Pic svg { width: 80px; height: 80px; font-size: 60px; display: block; }
+  @keyframes sv5Float { from { transform: translateX(0) rotate(-6deg) } 50% { transform: translateX(60vw) translateY(-20px) rotate(6deg) } to { transform: translateX(calc(100vw + 220px)) rotate(-6deg) } }
+  .sv5VBox div { margin: 4px 0; font-size: 16px; }
+  @media (prefers-reduced-motion: reduce) { .sv5Star i, .sv5Bed .sv5Cat, .sv5Twk { animation: none; } .sv5Roll { animation-duration: 60s; } }
+  @media print { .sv5Paw, .sv5Star { display: none !important; } }`;
+  document.head.appendChild(st);
+})();
 
 seasonStart(); birthdayStart(); goldenStart(); weatherStart(); nightCheck();
 buddyStart();   // 🤖 MINI ROBO in the corner (Ben named him!)
