@@ -65,6 +65,7 @@
       const start = proto.start, stop = proto.stop;
       proto.start = function (...a) {
         const c = this.context;
+        if (c && window.OfflineAudioContext && c instanceof OfflineAudioContext) { started.add(this); return start.apply(this, a); }   // 🎞️ recording a sound track (never plays out loud): don't skip anything
         if (c && c.state && c.state !== 'running' && !(navigator.userActivation && navigator.userActivation.isActive)) return;                 // speaker still asleep: skip, don't save it up
         if (c) {                                                            // too many sounds at the very same moment: skip the extras
           const now = performance.now(); let r = recent.get(c);
