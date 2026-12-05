@@ -118,6 +118,10 @@
   #p2pad .tag { position: absolute; left: 0; top: -24px; font-size: 14px; background: #ec407a; padding: 2px 8px; border-radius: 8px; font-weight: bold; }
   #fps { right: 8px; bottom: 4px; font-size: 12px; opacity: .6; }
 </style>
+<style>
+  .wRow { margin-top: 6px; } .wPick { text-decoration: none; font-size: 20px !important; padding: 6px 18px !important; background: linear-gradient(#ffffff, #e1f5fe) !important; color: #1a237e !important; opacity: .85; }
+  .wPick.wOn { background: linear-gradient(#fff59d, #ffca28) !important; opacity: 1; box-shadow: 0 0 0 4px #fff, 0 6px 0 #1b1b2f !important; }
+</style>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -151,6 +155,7 @@
   <div id="tBottom">
     <div id="pressStart"><b>▶</b> <span id="psText">PRESS START</span> <b class="r">◀</b></div>
     <div class="row"><button class="btn green tBtn" id="bPlay1" style="--d:1.5s">▶ PLAY<small>1 Player</small></button><button class="btn pink tBtn" id="bPlay2" style="--d:1.65s">👥 2 PLAYERS<small>Robo + Dusty 🧹</small></button></div>
+    <div class="row wRow"><a class="btn tBtn wPick wOn" href="forgottenworld.html" style="--d:1.8s">🌿 World 1<small>Overgrown City</small></a><a class="btn tBtn wPick" href="forgottenworld2.html" style="--d:1.9s">💖 World 2<small>Heart Harbor</small></a></div>
     <p id="tHint">Press SPACE or ENTER to play! Player 2 is Dusty 🧹 (W A S D, F jump, G spin).</p>
   </div>
 </div>
@@ -2556,5 +2561,6 @@ if (!JB) {
   requestAnimationFrame(frame);
 }
 </script>
+<script>document.querySelectorAll(".wPick").forEach(a => a.href += location.search);</script>
 </body>
 </html>
