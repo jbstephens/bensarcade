@@ -206,7 +206,11 @@ const Sound = (() => {
   function prime() { try { init(); if (ctx.state === 'suspended') ctx.resume(); } catch (_) {} }
   function pause(p) { if (ctx) p ? ctx.suspend() : ctx.resume(); }
   return { ambient, toggle, prime, pause, purr, get on() { return on; },
-    chime: () => tone([1046.5, 1318.5], .22), pop: () => tone([660], .18, 0, .25), sparkle: () => tone([1568, 2093], .1, .07, .4), whoosh: () => tone([392, 523], .12, .05, .35) };
+    chime: () => tone([1046.5, 1318.5], .22), pop: () => tone([660], .18, 0, .25), sparkle: () => tone([1568, 2093], .1, .07, .4), whoosh: () => tone([392, 523], .12, .05, .35),
+    slurp: () => { if (!ctx || !on) return; const t = ctx.currentTime, s = src(), f = ctx.createBiquadFilter(), g = ctx.createGain();   // ☕ a soft slurp, then a happy 'ahh' note
+      f.type = 'bandpass'; f.Q.value = 3; f.frequency.setValueAtTime(500, t); f.frequency.linearRampToValueAtTime(1400, t + .45);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.5, t + .08); g.gain.linearRampToValueAtTime(0, t + .5);
+      s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + .55); setTimeout(() => tone([523, 659], .14, .1, .5), 520); } };
 })();
 document.addEventListener('visibilitychange', () => Sound.pause(document.hidden));
 </script>
@@ -471,7 +475,21 @@ function makeSammy() {   // 🐱 brown tabby, black stripes, yellow eyes, cream 
 }
 X.fort = {
   e: '🏕️', t: 'Blanket Fort', desc: 'Cozy rain, cocoa and Sammy the cat', col: ['#7d4a63', '#e3b76c'], bg: new THREE.Color(0x1a1018), start: new THREE.Vector3(0, 0, .1),
-  petT: 0, heartT: 0, lightsDim: false, steamBoost: 0,
+  petT: 0, heartT: 0, lightsDim: false, steamBoost: 0, sips: 0, sipCool: 0, held: null, sat: false,
+  seat() {   // 🪑 in the headset you're 'sitting' in the fort: lower your view once (like sitting down) so Sammy and the cocoa are in reach
+    if (this.sat || !renderer.xr.isPresenting) return; const hy = camera.position.y; if (hy < .3) return;
+    this.sat = true; rig.position.y = Math.max(-.9, Math.min(0, .9 - hy)); camera.updateMatrixWorld(true); placeUI(uiRoot); redraw(tool);
+  },
+  enter() { this.sat = false; this.seat(); },
+  sip() {   // ☕ one sip: the cocoa goes down; 3 sips and it's all gone, then it refills
+    if (this.sipCool > 0) return; this.sipCool = 1.2;
+    if (this.sips >= 3) { this.sips = 0; this.setLevel(); Sound.sparkle(); showSign('🫖 Refilled! More warm cocoa with marshmallows!', 2400, true); return; }
+    this.sips++; this.setLevel(); this.steamBoost = 1; Sound.slurp();
+    if (this.held) haptic(this.held.userData.src, .3, 120);
+    showSign(['☕ Slurrrp! Mmm, warm cocoa!', '☕ Ahhh! A marshmallow!', '☕ All gone! Yummy! Sip again for a refill.'][this.sips - 1], 2400, true);
+  },
+  setLevel() { this.cocoa.position.y = [.14, .12, .095, .07][this.sips]; this.mallows.forEach((m, k) => { m.visible = k < 3 - this.sips; m.position.y = this.cocoa.position.y + .008; }); },
+  putBack() { if (!this.held) return; this.group.attach(this.mug); this.mug.position.set(.45, 0, -.5); this.mug.rotation.set(0, 0, 0); this.held = null; Sound.pop(); },
   build(g) {
     this.amb = new THREE.AmbientLight(0xffd8b0, .55); this.lamp = new THREE.PointLight(0xffb870, 1, 5, 1.5); this.lamp.position.set(.95, .55, -1.05); g.add(this.amb, this.lamp);
     const wallM = lam(0xffffff, { map: quiltTex([2, 1], 0), side: THREE.DoubleSide });
@@ -503,11 +521,12 @@ X.fort = {
     mesh(new THREE.SphereGeometry(.09, 16, 12), basic(0xffd59a), .95, .3, -1.05, g);
     // ☕ the cocoa mug on a little tray
     const mug = this.mug = new THREE.Group(); mug.position.set(.45, 0, -.5); g.add(mug); mug.userData.tag = 'mug';
-    mesh(new THREE.BoxGeometry(.32, .025, .24), lam(0x8a5a3b), 0, .02, 0, mug);
+    mesh(new THREE.BoxGeometry(.32, .025, .24), lam(0x8a5a3b), .45, .02, -.5, g);   // the tray (stays on the floor when you pick up the mug)
+    const hit = mesh(new THREE.CylinderGeometry(.1, .1, .22, 8), basic(0, { visible: false }), 0, .1, 0, mug);   // a bigger invisible 'grab me' zone, so the laser finds the mug easily
     mesh(new THREE.CylinderGeometry(.048, .042, .11, 20), lam(0xe57373), 0, .09, 0, mug);
-    mesh(new THREE.CylinderGeometry(.042, .042, .005, 20), lam(0x5d3a24), 0, .14, 0, mug);
+    this.cocoa = mesh(new THREE.CylinderGeometry(.042, .042, .005, 20), lam(0x5d3a24), 0, .14, 0, mug);
     const h = mesh(new THREE.TorusGeometry(.03, .008, 8, 16), lam(0xe57373), .052, .09, 0, mug); h.rotation.y = 0;
-    [[-.015, .01], [.016, -.008], [0, .02]].forEach(([x, z]) => mesh(new THREE.BoxGeometry(.018, .014, .018), lam(0xffffff), x, .148, z, mug));
+    this.mallows = [[-.015, .01], [.016, -.008], [0, .02]].map(([x, z]) => mesh(new THREE.BoxGeometry(.018, .014, .018), lam(0xffffff), x, .148, z, mug));
     const st = glowTex('rgba(255,255,255,.8)', 'rgba(255,255,255,.25)');
     this.steam = [0, 1, 2].map(k => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: st, transparent: true, depthWrite: false, opacity: 0 })); s.userData.p = k / 3; mug.add(s); return s; });
     // 🐱 Sammy, curled up on the cushion right next to you, face turned toward you
@@ -526,7 +545,8 @@ X.fort = {
     s.userData.t = 0; s.visible = true;
   },
   update(dt, t) {
-    this.win.material.uniforms.uT.value = t;
+    this.win.material.uniforms.uT.value = t; this.seat(); this.sipCool -= dt;
+    if (!renderer.xr.isPresenting && rig.position.y !== 0) { rig.position.y = 0; this.sat = false; }
     const S = this.sam.userData, petting = this.petT > 0;
     S.body.scale.y = 1 + .035 * Math.sin(t * 1.7);                                            // slow sleepy breathing
     S.head.rotation.z = petting ? .12 + .05 * Math.sin(t * 3) : .04 * Math.sin(t * .4);
@@ -543,14 +563,20 @@ X.fort = {
     this.steamBoost = Math.max(0, this.steamBoost - dt * .3);
     this.steam.forEach(s => { const k = (t * .25 + s.userData.p) % 1; s.position.set(.012 * Math.sin(t + s.userData.p * 9), .17 + k * .22, 0); s.scale.setScalar(.05 + k * .08); s.material.opacity = (.22 + this.steamBoost * .5) * Math.sin(Math.PI * k); });
   },
-  ctrlUpdate(c) {   // pet Sammy by touching him with the controller (or your hand)
+  ctrlUpdate(c) {   // pet Sammy by touching him with the controller (or your hand); hold the mug up to your mouth to sip
     c.getWorldPosition(_w); this.sam.userData.body.getWorldPosition(_v);
-    if (_w.distanceTo(_v) < .3 || (this.sam.userData.head.getWorldPosition(_v), _w.distanceTo(_v) < .2)) this.pet(c.userData.src);
+    if (_w.distanceTo(_v) < .42 || (this.sam.userData.head.getWorldPosition(_v), _w.distanceTo(_v) < .3)) this.pet(c.userData.src);
+    if (this.held === c) { camera.getWorldPosition(_v); _v.y -= .08; if (_w.distanceTo(_v) < .26) this.sip(); }
   },
   select(h, c) {
     const tag = h && h.tag;
     if (tag === 'sammy') this.pet(c && c.userData.src);
-    else if (tag === 'mug') { this.steamBoost = 1; Sound.pop(); showSign('☕ Mmm! Warm cocoa with little marshmallows.', 2400, true); }
+    else if (tag === 'mug') {
+      if (c && renderer.xr.isPresenting && !this.held) {   // 🖐️ the mug jumps into your hand; lift it to your mouth to sip
+        this.held = c; c.attach(this.mug); this.mug.position.set(0, -.08, -.06); this.mug.rotation.set(0, 0, 0); Sound.pop();
+        showSign('☕ Lift the mug up to your mouth to sip! Let go of the trigger to put it back.', 3200, true);
+      } else if (!this.held) this.sip();
+    }
     else if (tag === 'lights') { this.wave = -3; Sound.sparkle(); }
     else if (tag === 'window') showSign('🌧️ Pitter-patter… rain is cozy when you are snug inside.', 2800, true);
     else if (tag === 'pillow') { Sound.pop(); showSign('😴 Soooo fluffy!', 1400, true); }
@@ -566,7 +592,8 @@ X.fort = {
     if (a.k === 'pet') this.pet(null); else if (a.k === 'cocoa') this.select({ tag: 'mug' });
     else if (a.k === 'dim') { this.lightsDim = !this.lightsDim; this.lamp.intensity = this.lightsDim ? .55 : 1; redraw(tool); Sound.pop(); }
   },
-  exit() { this.petT = 0; Sound.purr(false); },
+  selectEnd(c) { if (this.held === c) this.putBack(); },
+  exit() { this.petT = 0; Sound.purr(false); this.putBack(); this.sat = false; rig.position.y = 0; },
 };
 </script>
 <script>
@@ -889,6 +916,7 @@ async function enterVR() {
     s.addEventListener('end', () => { session = null; $('vrBtn').textContent = '🥽 Enter VR'; if (X[cur] && X[cur].exit) X[cur].exit();
       camera.position.set(0, EYE[cur] || 1.3, 0); camera.quaternion.identity(); camera.rotation.set(pitch, yaw, 0); camera.updateMatrixWorld(true); placeUI(uiRoot); redraw(tool); });
     await renderer.xr.setSession(s); session = s; vrUsed = true;
+    if (!Sound.on) Sound.toggle(cur);   // 🔊 rain, purrs and slurps are part of the fun in the headset
     try { const L = s.renderState.baseLayer; if (L && 'fixedFoveation' in L) L.fixedFoveation = 1; } catch (_) {}   // softer edges of your view = smoother
     $('vrBtn').textContent = '🚪 Exit VR'; placeIn = 20; setTool(true); redraw(tool);
   } catch (e) { console.warn(e); showSign('😮 VR did not start. Ask Dad to help!', 3500, true); }
