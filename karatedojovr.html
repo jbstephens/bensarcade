@@ -36,6 +36,7 @@
       <button class="pill" id="vrBtn" style="display:none">🥽 Enter VR</button>
       <button class="pill" id="sndBtn">🔈 Sound off</button>
       <button class="pill" id="menuBtn">🏠 Menu</button>
+      <a class="pill" id="allVRBtn" href="VR.html" style="text-decoration:none">🥽 All VR Games</a>
     </div>
   </div>
   <div id="noVR" style="display:none">🥽 Open this page in your Meta Quest browser at <b>bensgamefactory.com/karatedojovr.html</b> to punch with your real arms!</div>
@@ -777,9 +778,11 @@ function drawMenu(P, c) {
   c.fillStyle = '#fff'; c.textAlign = 'left'; fitText(c, best >= 7 ? '🏆 You are a BLACK BELT!' : `Best: ${BELTS[best].n} belt`, W / 2 - 80, 226, 470, 44, 900); c.textAlign = 'center';
   if (best > 0 && best < 7) {
     btn(P, 60, 300, W - 120, 160, `▶ Keep going: ${BELTS[best + 1].n} belt`, { k: 'start', L: best + 1 }, '#e65100');
-    btn(P, 60, 490, 560, 130, '🔁 Start at White', { k: 'start', L: 1 }, '');
   } else btn(P, 60, 300, W - 120, 190, best >= 7 ? '🔁 Train again!' : '🥋 Start training!', { k: 'start', L: 1 }, '#e65100');
-  btn(P, best > 0 && best < 7 ? 660 : 60, 520 - (best > 0 && best < 7 ? 30 : 0), best > 0 && best < 7 ? 560 : W - 120, 130, Sound.on ? '🔊 Sound on' : '🔈 Sound off', { k: 'sound' }, Sound.on ? 'on' : '');
+  const row = best > 0 && best < 7 ? [['🔁 Start at White', { k: 'start', L: 1 }, '']] : [];
+  row.push([Sound.on ? '🔊 Sound on' : '🔈 Sound off', { k: 'sound' }, Sound.on ? 'on' : ''], ['🥽 All VR Games', { k: 'exit' }, '']);
+  const rw = (W - 120 - 30 * (row.length - 1)) / row.length, ry = row.length > 2 ? 490 : 520;
+  row.forEach(([l, a, s], i) => btn(P, 60 + i * (rw + 30), ry, rw, 130, l, a, s));
   c.fillStyle = 'rgba(255,255,255,.85)'; fitText(c, inVR() ? '👉 Point and pull the trigger to pick' : '👆 Tap a button to pick', W / 2, 690, W - 100, 30, 700);
 }
 function drawBow(P, c) {
@@ -813,6 +816,7 @@ function act(a) {
   if (a.k === 'start') { if (!soundChosen && !Sound.on) Sound.set(true); Sound.chime(); train(a.L); }
   else if (a.k === 'sound') { soundChosen = true; Sound.set(!Sound.on); if (!Sound.on && window.speechSynthesis) speechSynthesis.cancel(); syncSoundBtn(); redraw(menuP); Sound.pop(); }
   else if (a.k === 'bow') doBow();
+  else if (a.k === 'exit') { Sound.pop(); try { if (session) session.end(); } catch (_) {} setTimeout(() => { location.href = 'VR.html'; }, 400); }   // 🥽 back to the list of ALL VR games
 }
 function syncSoundBtn() { $('sndBtn').textContent = Sound.on ? '🔊 Sound on' : '🔈 Sound off'; }
 function doBow() { if (bowState && bowState.ready && !bowState.done) { bowState.done = true; redraw(bowP); } }

@@ -36,6 +36,7 @@
       <button class="pill" id="starBtn">⭐ Star</button>
       <button class="pill" id="soundBtn">🔈 Sound</button>
       <button class="pill" id="clearBtn">🧹 Start over</button>
+      <a class="pill" id="allVRBtn" href="VR.html" style="text-decoration:none">🥽 All VR Games</a>
     </div>
   </div>
   <div id="hint">👆 Tap an ornament in the box, then tap the tree to hang it! Drag to look around.</div>
@@ -888,6 +889,7 @@ function drawTool(P, c) {
   B.push([clearArm > 0 ? '❓ Really?' : '🧹 Start over', { k: 'clear' }, false], ['🙈 Hide', { k: 'hide' }, false]);
   const w = (1240 - (B.length - 1) * 12) / B.length;
   B.forEach(([l, a, on], i) => btn(P, 20 + i * (w + 12), 150, w, 130, l, a, on ? 'on' : ''));
+  btn(P, W / 2 - 230, 296, 460, 90, '🥽 All VR Games', { k: 'exit' }, '');
 }
 function setTool(on) { toolOn = on; tool.mesh.visible = on && renderer.xr.isPresenting; if (on) placeUI(uiRoot, true); }
 function act(a) {
@@ -897,11 +899,12 @@ function act(a) {
   else if (a.k === 'star') floatStar();
   else if (a.k === 'clear') askClear();
   else if (a.k === 'hide') { setTool(false); showSign('👉 Press A or X to get the buttons back!', 2600, true); }
+  else if (a.k === 'exit') { Sound.pop(); try { if (session) session.end(); } catch (_) {} setTimeout(() => { location.href = 'VR.html'; }, 400); }   // 🥽 back to the list of ALL VR games
   redraw(tool);
 }
 function initUI() {
   uiRoot = new THREE.Group(); signRoot = new THREE.Group(); rig.add(uiRoot, signRoot);
-  tool = makePanel(1280, 300, .9, uiRoot, drawTool); tool.mesh.position.set(-.55, 0, -.72); tool.mesh.userData.face = -.42; tool.mesh.visible = false;
+  tool = makePanel(1280, 400, .9, uiRoot, drawTool); tool.mesh.position.set(-.55, 0, -.72); tool.mesh.userData.face = -.42; tool.mesh.visible = false;
   sign = makePanel(1280, 260, 1.5, signRoot, null); sign.mesh.position.set(0, 0, -1.7); sign.mesh.userData.face = .25; sign.mesh.visible = false; sign.mesh.renderOrder = 12;
 }
 

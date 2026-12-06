@@ -35,6 +35,7 @@
       <button class="pill" id="sndBtn">🔈 Sound</button>
       <button class="pill" id="againBtn">🔄 Start over</button>
       <button class="pill" id="vrBtn" style="display:none">🥽 Enter VR</button>
+      <a class="pill" id="allVRBtn" href="VR.html" style="text-decoration:none">🥽 All VR Games</a>
     </div>
   </div>
   <div id="hint">👆 Tap the glowing snow pile to make a snowball, then tap a friend to throw! Drag to look around.</div>
@@ -581,9 +582,10 @@ function drawBoard(P, c) {
   c.textAlign = 'right'; c.fillStyle = '#ffe066'; fitText(c, `❄️ ${G.hits} / ${WIN_HITS}`, W - 36, 70, 480, 68, 900);
   c.textAlign = 'center'; c.fillStyle = '#c8f1ff'; c.font = `800 38px ${FONT}`;
   wrapLines(c, instr(), W - 80).slice(0, 2).forEach((l, i, a) => c.fillText(l, W / 2, 175 + (i - (a.length - 1) / 2) * 46));
-  btn(P, 30, 275, 320, 100, Sound.on ? '🔊 Sound on' : '🔈 Sound off', { k: 'sound' }, Sound.on ? 'on' : '');
-  btn(P, 370, 275, 340, 100, G.sure > clockT ? '❓ Sure? Tap again' : '🔄 Start over', { k: 'again' }, G.sure > clockT ? 'on' : '');
-  c.fillStyle = '#fff'; c.textAlign = 'center'; fitText(c, `🏅 Best: ${G.save.best}${G.save.won ? '  🏆' : ''}`, 990, 325, 520, 44, 900);
+  btn(P, 30, 275, 270, 100, Sound.on ? '🔊 Sound on' : '🔈 Sound off', { k: 'sound' }, Sound.on ? 'on' : '');
+  btn(P, 315, 275, 300, 100, G.sure > clockT ? '❓ Sure? Tap again' : '🔄 Start over', { k: 'again' }, G.sure > clockT ? 'on' : '');
+  btn(P, 630, 275, 300, 100, '🥽 All VR Games', { k: 'exit' }, '');
+  c.fillStyle = '#fff'; c.textAlign = 'center'; fitText(c, `🏅 Best: ${G.save.best}${G.save.won ? '  🏆' : ''}`, 1090, 325, 310, 44, 900);
 }
 function instr() {
   const vr = renderer && renderer.xr.isPresenting;
@@ -869,6 +871,7 @@ function selectTag(h, Gl) {   // pointing (laser + trigger) or tapping on a scre
 function act(a) {
   Sound.prime();
   if (a.k === 'sound') { Sound.toggle(); updateSnd(); }
+  else if (a.k === 'exit') { Sound.pop(); try { if (session) session.end(); } catch (_) {} setTimeout(() => { location.href = 'VR.html'; }, 400); }   // 🥽 back to the list of ALL VR games
   else if (a.k === 'again') {   // ask once first, so a stray tap never wipes a good game
     Sound.pop();
     if (G.hits === 0 && G.blocks === 0 || (G.sure || 0) > clockT) { G.sure = 0; $('againBtn').textContent = '🔄 Start over'; restart(); }

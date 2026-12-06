@@ -31,6 +31,7 @@
     <div id="rightBtns">
       <button class="pill" id="vrBtn" style="display:none">🥽 Enter VR</button>
       <button class="pill" id="sndBtn">🔈 Sound off</button>
+      <a class="pill" id="allVRBtn" href="VR.html" style="text-decoration:none">🥽 All VR Games</a>
     </div>
   </div>
   <div id="hint">👆 Tap the dough to squish it!</div>
@@ -657,14 +658,16 @@ function drawBoard(P, c) {
   c.fillStyle = '#fff'; c.font = `800 34px ${FONT}`; const L = wrapLines(c, stepText(), 560).slice(0, 4); L.forEach((l, i) => c.fillText(l, 670, 150 + i * 46));
   c.fillStyle = '#ffe082'; c.textAlign = 'center';
   fitText(c, G.champ ? `🏆 Pizza Champion!   🍕 ${G.served} served   🪙 ${G.coins}   ⭐ ${G.stars}` : `🍕 Served ${G.served} of 8   🪙 ${G.coins}   ⭐ ${G.stars}`, W / 2, 420, W - 100, 46, 900);
-  btn(P, 60, 480, 340, 100, Sound.on ? '🔊 Sound on' : '🔈 Sound off', { k: 'sound' }, Sound.on ? 'on' : '');
-  if (xrOn()) btn(P, W - 460, 480, 400, 100, '📍 Kitchen to me', { k: 'align' }, '');
-  else { c.fillStyle = 'rgba(255,255,255,.75)'; fitText(c, save.bestStars ? `🏅 Best: ⭐ ${save.bestStars}  🪙 ${save.bestCoins || 0}` : '🏅 Best: make your first pizza!', W - 300, 530, 480, 32, 800); }
+  btn(P, 60, 480, 320, 100, Sound.on ? '🔊 Sound on' : '🔈 Sound off', { k: 'sound' }, Sound.on ? 'on' : '');
+  btn(P, 400, 480, 380, 100, '🥽 All VR Games', { k: 'exit' }, '');
+  if (xrOn()) btn(P, 800, 480, 420, 100, '📍 Kitchen to me', { k: 'align' }, '');
+  else { c.fillStyle = 'rgba(255,255,255,.75)'; fitText(c, save.bestStars ? `🏅 Best: ⭐ ${save.bestStars}  🪙 ${save.bestCoins || 0}` : '🏅 Best: make your first pizza!', 1010, 530, 420, 32, 800); }
 }
 function act(a) {
   Sound.prime();
   if (a.k === 'sound') { Sound.toggle(); sndLabel(); redraw(board); Sound.pop(); }
   else if (a.k === 'align') realign();
+  else if (a.k === 'exit') { Sound.pop(); try { if (session) session.end(); } catch (_) {} setTimeout(() => { location.href = 'VR.html'; }, 400); }   // 🥽 back to the list of ALL VR games
 }
 function sndLabel() { $('sndBtn').textContent = Sound.on ? '🔊 Sound on' : '🔈 Sound off'; }
 // ---- dough ----

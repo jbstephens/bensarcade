@@ -1179,7 +1179,7 @@ function act(a) {
   else if (a.k === 'auto') { autoOn = !autoOn; autoT = 0; Sound.pop(); redraw(menu); showSign(autoOn ? '🌙 Auto Chill on: a new place every 2 minutes.' : '🌙 Auto Chill off', 2400, true); }
   else if (a.k === 'music') { Sound.toggle(); redraw(menu); }
   else if (a.k === 'breathe') { breathOn = !breathOn; Sound.pop(); if (breathOn) { placeBreath(); hidePanel(); } breath.root.visible = breathOn; redraw(menu); }
-  else if (a.k === 'exit') { Sound.pop(); if (session) session.end(); else location.href = 'VR.html'; }   // 🚪 out of VR (or back to the VR games list)
+  else if (a.k === 'exit') { Sound.pop(); try { if (session) session.end(); } catch (_) {} setTimeout(() => { location.href = 'VR.html'; }, 400); }   // 🥽 back to the list of ALL VR games (Ben's ask)
   else if (a.k === 'hide') { hidePanel(); showSign(renderer.xr.isPresenting ? '👇 Look down at your lap (or press A / X) to get the buttons back.' : '👆 Tap 🎛️ Buttons to get them back.', 2800, true); }
 }
 function drawMenu(P, c) {
@@ -1202,7 +1202,7 @@ function drawMenu(P, c) {
   btn(P, bx(1), by, bw, 104, Sound.on ? '🎵 Music: on' : '🎵 Music', { k: 'music' }, Sound.on ? 'on' : '');
   btn(P, bx(2), by, bw, 104, breathOn ? '🫧 Breathe: on' : '🫧 Breathe', { k: 'breathe' }, breathOn ? 'on' : '');
   btn(P, bx(3), by, bw, 104, '🙈 Hide', { k: 'hide' }, '');
-  btn(P, bx(4), by, bw, 104, renderer && renderer.xr.isPresenting ? '🚪 Exit VR' : '🚪 Leave', { k: 'exit' }, '');   // Ben got stuck in the Chill Zone
+  btn(P, bx(4), by, bw, 104, '🥽 All VR Games', { k: 'exit' }, '');   // Ben got stuck in the Chill Zone
   c.fillStyle = 'rgba(255,255,255,.75)'; c.textAlign = 'center';
   fitText(c, renderer && renderer.xr.isPresenting ? '👉 Point and pull the trigger (or pinch) to pick' : '👆 Tap a place to go there', W / 2, 852, 1100, 26, 700);
 }
