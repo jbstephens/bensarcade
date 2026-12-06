@@ -31,6 +31,7 @@
     <div id="rightBtns">
       <button class="pill" id="vrBtn" style="display:none">🥽 Enter VR</button>
       <button class="pill" id="homeBtn">🏠 Menu</button>
+      <a class="pill" id="allVRBtn" href="VR.html" style="text-decoration:none">🥽 All VR Games</a>
     </div>
   </div>
   <div id="hint">👆 Drag to look around! Tap an animal or robot for a fact. Tap the ground to hop there.</div>
@@ -262,7 +263,8 @@ function setTool(on) { toolOn = on; if (cur !== 'home') { if (on) placeUI(uiRoot
 function act(a) {
   Sound.prime();
   if (a.k === 'go') { Sound.chime(); go(a.id); }
-  else if (a.k === 'home') { Sound.pop(); go('home'); }
+  else if (a.k === 'home') { Sound.pop(); if (cur === 'home' && !pendingGo) showSign("🥽 Tap 'All VR Games' to pick a different VR game!", 3000, true); else go('home'); }
+  else if (a.k === 'exit') { Sound.pop(); try { if (session) session.end(); } catch (_) {} setTimeout(() => { location.href = 'VR.html'; }, 400); }   // 🥽 back to the list of ALL VR games
   else if (a.k === 'sound') { Sound.toggle(cur); redraw(menu); redraw(tool); }
   else if (a.k === 'hide') { setTool(false); showSign(renderer.xr.isPresenting ? '👉 Press A or X to get the buttons back!' : '👆 Tap 🏠 Menu at the top to get the buttons back!', 2800, true); }
   else if (a.k === 'fact') fact(a.tag);
@@ -329,16 +331,18 @@ function drawMenu(P, c) {
     if (tried.has(id)) { c.font = '56px sans-serif'; c.fillText('⭐', x + w - 46, y + 50); }
   });
   btn(P, 30, 790, 300, 90, Sound.on ? '🔊 Sound on' : '🔈 Sound off', { k: 'sound' }, Sound.on ? 'on' : '');
+  btn(P, W - 330, 790, 300, 90, '🥽 All VR Games', { k: 'exit' }, '');   // back to the list of ALL VR games
   c.fillStyle = '#fff'; c.textAlign = 'center';
-  fitText(c, won ? '🏆 You got the trophy!' : `⭐ Visited ${tried.size} of 3 places`, 800, 818, 840, 34, 900);
-  c.fillStyle = 'rgba(255,255,255,.8)'; fitText(c, '👉 Point and pull the trigger to pick', 800, 862, 840, 26, 700);
+  fitText(c, won ? '🏆 You got the trophy!' : `⭐ Visited ${tried.size} of 3 places`, 640, 818, 580, 34, 900);
+  c.fillStyle = 'rgba(255,255,255,.8)'; fitText(c, '👉 Point and pull the trigger to pick', 640, 862, 580, 26, 700);
 }
 function drawTool(P, c) {
   const W = P.W, X1 = X[cur];
   c.fillStyle = 'rgba(8,24,44,.84)'; rr(c, 4, 4, W - 8, P.H - 8, 36); c.fill(); c.lineWidth = 4; c.strokeStyle = 'rgba(255,214,64,.55)'; c.stroke();
   btn(P, 20, 20, 200, 110, '🏠 Home', { k: 'home' }, '');
-  btn(P, W - 410, 20, 220, 110, Sound.on ? '🔊 On' : '🔈 Off', { k: 'sound' }, Sound.on ? 'on' : '');
-  btn(P, W - 180, 20, 160, 110, '🙈 Hide', { k: 'hide' }, '');
+  btn(P, W - 410, 20, 110, 110, Sound.on ? '🔊 On' : '🔈 Off', { k: 'sound' }, Sound.on ? 'on' : '');
+  btn(P, W - 290, 20, 150, 110, ['🥽', 'All VR Games'], { k: 'exit' }, '');
+  btn(P, W - 130, 20, 110, 110, '🙈 Hide', { k: 'hide' }, '');
   if (!X1) return;
   c.fillStyle = '#fff'; c.textAlign = 'center'; c.textBaseline = 'middle';
   fitText(c, X1.e + ' ' + X1.t, 545, 58, 600, 42, 900);
@@ -1338,7 +1342,7 @@ function initMouse() {
     }
   });
   addEventListener('mouseup', e => { if (drag && drag.moved < 8) clickAt(e); drag = null; });
-  $('homeBtn').addEventListener('click', e => { e.stopPropagation(); Sound.prime(); if (cur !== 'home' && !toolOn) setTool(true); else go('home'); });
+  $('homeBtn').addEventListener('click', e => { e.stopPropagation(); Sound.prime(); if (cur !== 'home' && !toolOn) setTool(true); else if (cur === 'home' && !pendingGo) showSign("🥽 Tap 'All VR Games' to pick a different VR game!", 3000, true); else go('home'); });
   $('vrBtn').addEventListener('click', e => { e.stopPropagation(); enterVR(); });
   addEventListener('keydown', e => {
     if (e.key === 'Escape') go('home'); else if ((e.key === 'Enter' || e.key === ' ') && cur !== 'home') setTool(!toolOn);

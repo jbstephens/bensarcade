@@ -36,6 +36,7 @@
     <div id="rightBtns">
       <button class="pill" id="vrBtn" style="display:none">🥽 Enter VR</button>
       <button class="pill" id="menuBtn">☰ Menu</button>
+      <a class="pill" id="allVRBtn" href="VR.html" style="text-decoration:none">🥽 All VR Games</a>
     </div>
   </div>
   <div id="hint">👆 Drag to look all around! Tap the floating menu to pick a place.</div>
@@ -341,11 +342,12 @@ function drawMenu() {
   const list = GROUPS[group].s, cols = 5, cw = (W - 40 - (cols - 1) * 12) / cols, ch = 118;
   list.forEach((i, j) => btn(c, 20 + (j % cols) * (cw + 12), 260 + Math.floor(j / cols) * (ch + 12), cw, ch, [SCENES[i].e, SCENES[i].t], { k: 'scene', i }, i === eng.want ? 'on' : ''));
   // back / next and how-to
-  btn(c, 20, 790, 230, 88, '◀ Back', { k: 'step', d: -1 }, '');
-  btn(c, W - 250, 790, 230, 88, 'Next ▶', { k: 'step', d: 1 }, '');
+  btn(c, 20, 790, 200, 88, '◀ Back', { k: 'step', d: -1 }, '');
+  btn(c, W - 440, 790, 200, 88, ['🥽', 'All VR Games'], { k: 'exit' }, '');   // back to the list of ALL VR games
+  btn(c, W - 220, 790, 200, 88, 'Next ▶', { k: 'step', d: 1 }, '');
   c.fillStyle = 'rgba(255,255,255,.85)'; c.textAlign = 'center';
-  fitText(c, '👉 Point and pull the trigger to pick!', W / 2, 815, 720, 28, 800);
-  fitText(c, '🕹️ Stick ◀ ▶ = next place   •   A = menu   •   B = fact', W / 2, 856, 720, 24, 700);
+  fitText(c, '👉 Point and pull the trigger to pick!', 530, 815, 580, 28, 800);
+  fitText(c, '🕹️ Stick ◀ ▶ = next place   •   A = menu   •   B = fact', 530, 856, 580, 24, 700);
   menu.userData.tex.needsUpdate = true;
 }
 function wrapLines(c, s, maxW) {
@@ -418,6 +420,7 @@ function act(a) {
   else if (a.k === 'fact') { factOn = !factOn; fact.visible = factOn; drawMenu(); }
   else if (a.k === 'sound') { soundOn = Sound.toggle(); drawMenu(); }
   else if (a.k === 'lit') { litOn = !litOn; drawMenu(); }
+  else if (a.k === 'exit') { Sound.chime(); try { if (session) session.end(); } catch (_) {} setTimeout(() => { location.href = 'VR.html'; }, 400); }   // 🥽 back to the list of ALL VR games
   else if (a.k === 'hide') { setMenu(false); showSign('👉 Pull the trigger to get the menu back!', 2600); }
 }
 function hitPanels(ray) {   // which button (or panel) a ray is pointing at
