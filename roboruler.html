@@ -2359,7 +2359,7 @@ function drawHat(id, cx, top, hw, face) {
   else if (id === 'sunhat') { for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 + frame * 0.01; ellipse(cx + Math.cos(a) * 11 * s, top - 9 * s + Math.sin(a) * 11 * s, 6 * s, 3 * s, '#ffd600', a); } circle(cx, top - 9 * s, 7 * s, '#6d4c41'); circle(cx - 2 * s, top - 11 * s, 1.5 * s, '#8d6e63'); }
   ctx.restore();
 }
-return { look(p, hat) { drawRoboBase(p, PAL_ROBO, hat || null); }, pal(p, k) { drawRoboBase(p, { robo: PAL_ROBO, r2: PAL_R2, pink: PAL_PINK, nega: PAL_NEGA, glint: PAL_GLINT, proto: PAL_PROTO }[k], null); }, time(x, y, w, h, face, o) { drawTimeRobo(x, y, w, h, face, o || {}); }, lock(x, y, w, h, face, o) { drawLockRobo(x, y, w, h, face, o || {}); }, dusty(x, y, o) { drawDusty(x, y, o || {}); }, setFrame(f) { frame = f; } };
+return { look(p, hat) { drawRoboBase(p, PAL_ROBO, hat || null); }, pal(p, k) { drawRoboBase(p, { robo: PAL_ROBO, r2: PAL_R2, pink: PAL_PINK, nega: PAL_NEGA, glint: PAL_GLINT, proto: PAL_PROTO }[k], null); }, raw(p, pal) { drawRoboBase(p, pal, null); }, time(x, y, w, h, face, o) { drawTimeRobo(x, y, w, h, face, o || {}); }, lock(x, y, w, h, face, o) { drawLockRobo(x, y, w, h, face, o || {}); }, dusty(x, y, o) { drawDusty(x, y, o || {}); }, setFrame(f) { frame = f; } };
 })();
 
 // ===== copied from robomovie.html: drawRobo, ROBO, ellipse, star, rrect, circle, roundRect, glow, clamp =====
@@ -2587,6 +2587,8 @@ const FAMILY = [
   { id: 'lock', name: 'Lock Robo', from: 'Robo Jump 8', fact: 'A padlock on his chest, a keyhole visor and a ring of keys.', draw: (c, f, h) => inBox(c, f, h * 46 / 40, 32, 46, p => RJ16.lock(0, 0, 32, 46, 1, { nice: true })) },
   { id: 'flip', name: 'Flip Robo', from: 'Robo Jump 15', fact: 'Half orange, half teal. He controls gravity!', draw: (c, f, h) => inBox(c, f, h * 46 / 40, 38, 46, p => RJ15.flip(0, 0, 38, 46, 1, { nice: true })) },
   { id: 'proto', name: 'Golden Prototype', from: 'Robo Jump 12', fact: 'A golden Robo with an orange X on his visor.', draw: (c, f, h) => inBox(c, f, h, 30, 40, p => RJ16.pal(p, 'proto')) },
+  { id: 'mini', name: 'Mini Robo', from: 'Mini Robo\'s Big Adventure', fact: 'A tiny robot in a GIANT house! He can double jump and hover.', draw: (c, f, h) => drawLook('mini', c, f, h) },
+  { id: 'mega', name: 'Mega Robo', from: 'Robo Jump 4', fact: 'Robo\'s biggest morph! He can SMASH giant blocks.', draw: (c, f, h) => drawVersion(3, c, f, h * 0.66) },
 ];
 const FAM = id => FAMILY.find(m => m.id === id);
 </script>
@@ -2862,6 +2864,9 @@ function pageMega8() {
 //   page i+1 (not first): cut on the dashed line at x=40, then lay it on the GLUE zone so the art lines up.
 // ======================================================================
 const TL = { step: 770, W: 3160, pages: 4, slot0: 205, slotW: 143 };
+let TLV = null;                                       // Robo Timeline 2.0: { list, title } (null = the first timeline)
+const tlList = () => TLV ? TLV.list : VERSIONS;
+VERSIONS[3].tlH = 92;                                  // MEGA Robo is extra big
 let CUR_NAME = 'Ben';                                  // the name picked with the name buttons (badge, fan club, certificate)
 function rulerStrip(x, y, w, h, opts = {}) {          // a yellow ruler with tick marks (the shop's logo shape)
   rr(x, y, w, h, Math.min(14, h / 3), opts.fill || '#ffd740', opts.edge || '#c79100', 3);
@@ -2874,7 +2879,7 @@ function rulerStrip(x, y, w, h, opts = {}) {          // a yellow ruler with tic
 }
 function tlSlot(i) { return TL.slot0 + i * TL.slotW; }
 function tlCard(i, cx, top) {                          // one Robo on the timeline: card + Robo + fact
-  const v = VERSIONS[i], w = 268, h = 352, x = cx - w / 2;
+  const v = tlList()[i], w = 268, h = 352, x = cx - w / 2;
   rr(x + 5, top + 7, w, h, 22, 'rgba(0,0,0,.25)');
   rr(x, top, w, h, 22, '#ffffff', v.col, 5);
   rr(x, top, w, 62, 22, v.col); ctx.fillStyle = v.col; ctx.fillRect(x, top + 40, w, 22);
@@ -2883,7 +2888,7 @@ function tlCard(i, cx, top) {                          // one Robo on the timeli
   const g = ctx.createRadialGradient(cx, top + 150, 10, cx, top + 150, 120); g.addColorStop(0, '#e3f2fd'); g.addColorStop(1, '#ffffff');
   ctx.fillStyle = g; ctx.fillRect(x + 6, top + 64, w - 12, 170);
   rr(cx - 60, top + 222, 120, 12, 6, '#cfd8dc');
-  drawVersion(i, cx, top + 226, i === 3 ? 92 : 104);
+  v.draw(cx, top + 226, v.tlH || 104);
   rr(x + 10, top + 238, w - 20, 26, 13, '#fff8e1');
   txt((i === 0 ? '' : 'NEW: ') + v.hatName, cx, top + 251, 15, '#6d4c00', 'center', true, w - 30);
   wrapTxt(v.fact, cx, top + 306, 15, w - 26, '#263238');
@@ -2896,29 +2901,30 @@ function drawTimelineWorld() {
   for (let i = 0; i < 18; i++) sparkle((i * 389 + 120) % TL.W, (i * 251) % 820 + 60, 8 + (i % 3) * 4, i % 2 ? '#fff59d' : '#80d8ff');
   // title (on page 1)
   rr(40, 30, 690, 128, 30, 'rgba(255,255,255,.12)', '#ffd740', 4);
-  txt('THE ROBO TIMELINE', 385, 82, 58, '#0a1a3f'); txt('THE ROBO TIMELINE', 382, 77, 58, '#ffd740');
+  const TT = TLV ? TLV.title : 'THE ROBO TIMELINE', NV = tlList().length;
+  txt(TT, 385, 82, 58, '#0a1a3f', 'center', true, 650); txt(TT, 382, 77, 58, '#ffd740', 'center', true, 650);
   txt('Every Robo, from the very first to the newest!', 385, 132, 22, '#fff');
   // the big swoosh path that connects every Robo
   ctx.save(); ctx.strokeStyle = 'rgba(128,216,255,.55)'; ctx.lineWidth = 10; ctx.setLineDash([2, 18]); ctx.lineCap = 'round'; ctx.beginPath();
-  for (let i = 0; i <= 19; i++) { const x = tlSlot(i), y = i % 2 ? 735 : 365; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); ctx.restore();
+  for (let i = 0; i <= NV; i++) { const x = tlSlot(i), y = i % 2 ? 735 : 365; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y); } ctx.stroke(); ctx.restore();
   // the ROBO RULER along the bottom (a nod to the shop name!)
   const ry = 950; rr(20, ry, TL.W - 40, 110, 20, '#ffd740', '#c79100', 5);
   ctx.strokeStyle = '#6d4c00';
   for (let x = 40; x < TL.W - 30; x += 14.3) { const k = Math.round((x - 40) / 14.3), big = k % 10 === 0, mid = k % 5 === 0;
     ctx.lineWidth = big ? 3 : 2; ctx.beginPath(); ctx.moveTo(x, ry + 5); ctx.lineTo(x, ry + (big ? 46 : mid ? 32 : 20)); ctx.stroke(); }
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i <= NV; i++) {
     const x = tlSlot(i), cardBottom = i % 2 ? 913 : 543;
     ctx.save(); ctx.strokeStyle = '#ffd740'; ctx.lineWidth = 4; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(x, cardBottom); ctx.lineTo(x, ry); ctx.stroke(); ctx.restore();
-    circ(x, ry + 70, 26, i < 19 ? VERSIONS[i].col : '#fff', '#6d4c00', 3); txt('v' + (i + 1), x, ry + 71, 20, i < 19 ? '#fff' : '#6d4c00');
+    circ(x, ry + 70, 26, i < NV ? tlList()[i].col : '#fff', '#6d4c00', 3); txt('v' + (i + 1), x, ry + 71, 20, i < NV ? '#fff' : '#6d4c00');
   }
-  txt('ROBO RULER', 3140, ry + 70, 22, '#6d4c00', 'right');
+  txt('ROBO RULER', TL.W - 20, ry + 70, 22, '#6d4c00', 'right');
   // the Robos (zig-zag: up, down, up, down...)
-  for (let i = 0; i < VERSIONS.length; i++) tlCard(i, tlSlot(i), i % 2 ? 560 : 190);
-  // v20: Ben's turn!
-  const cx = tlSlot(19), top = 560, w = 268;
+  for (let i = 0; i < NV; i++) tlCard(i, tlSlot(i), i % 2 ? 560 : 190);
+  // the next one: Ben's turn!
+  const cx = tlSlot(NV), top = NV % 2 ? 560 : 190, w = 268;
   rr(cx - w / 2, top, w, 352, 22, '#ffffff', '#ffd740', 5);
   ctx.save(); ctx.setLineDash([10, 8]); ctx.strokeStyle = '#90a4ae'; ctx.lineWidth = 3; ctx.strokeRect(cx - 110, top + 70, 220, 190); ctx.restore();
-  txt('Robo v20', cx, top + 30, 30, '#0d47a1'); txt('?????', cx, top + 165, 44, '#cfd8dc');
+  txt('Robo v' + (NV + 1), cx, top + 30, 30, '#0d47a1'); txt('?????', cx, top + 165, 44, '#cfd8dc');
   wrapTxt('What will the NEXT Robo look like? Draw him here, Ben!', cx, top + 305, 17, w - 30, '#263238');
 }
 function tlEdges(i) {                                  // glue zone + cut line for page i
@@ -2933,7 +2939,7 @@ function tlEdges(i) {                                  // glue zone + cut line f
     ctx.save(); ctx.translate(20, PH / 2); ctx.rotate(-Math.PI / 2); txt('CUT off this strip, then TAPE onto page ' + i, 0, 0, 15, '#424242'); ctx.restore();
     scissors(20, 60, 1.1);
   }
-  rr(i > 0 ? 50 : 10, PH - 30, 150, 24, 12, 'rgba(255,255,255,.85)'); txt('Timeline page ' + (i + 1) + ' of 4', (i > 0 ? 50 : 10) + 75, PH - 18, 13, '#0d47a1');
+  rr(i > 0 ? 50 : 10, PH - 30, 150, 24, 12, 'rgba(255,255,255,.85)'); txt('Timeline page ' + (i + 1) + ' of ' + TL.pages, (i > 0 ? 50 : 10) + 75, PH - 18, 13, '#0d47a1');
 }
 const timelinePage = i => () => { ctx.save(); ctx.translate(-i * TL.step, 0); drawTimelineWorld(); ctx.restore(); tlEdges(i); };
 const TIMELINE_PAGES = [0, 1, 2, 3].map(timelinePage);
@@ -3192,16 +3198,20 @@ function pageFamily() {
   pageHead('ROBO\'S FAMILY TREE', 'Robo\'s robot family and friends, each one just like in their game!');
   ctx.fillStyle = '#8d6e63'; ctx.beginPath(); ctx.moveTo(390, 1060); ctx.lineTo(460, 1060); ctx.lineTo(445, 560); ctx.lineTo(405, 560); ctx.closePath(); ctx.fill();
   ctx.strokeStyle = '#8d6e63'; ctx.lineCap = 'round';
-  const node = (id, x, y, r) => { const m = FAM(id); circ(x, y, r, '#fff', '#43a047', 6); ctx.save(); ctx.beginPath(); ctx.arc(x, y, r - 4, 0, 7); ctx.clip(); m.draw(x, y + r * 0.62, r * 0.95); ctx.restore();
-    rr(x - 100, y + r + 32, 200, 42, 10, 'rgba(255,255,255,.88)'); rr(x - 92, y + r + 4, 184, 26, 13, '#2e7d32'); txt(m.name, x, y + r + 17, 16, '#fff', 'center', true, 176); wrapTxt(m.fact, x, y + r + 52, 12, 190, '#1b5e20', 'center', 14); };
+  const node = (id, x, y, r, nm) => { const m = FAM(id); circ(x, y, r, '#fff', '#43a047', 6); ctx.save(); ctx.beginPath(); ctx.arc(x, y, r - 4, 0, 7); ctx.clip(); m.draw(x, y + r * 0.62, r * 0.95); ctx.restore();
+    rr(x - 100, y + r + 32, 200, 42, 10, 'rgba(255,255,255,.88)'); rr(x - 92, y + r + 4, 184, 26, 13, '#2e7d32'); txt(nm || m.name, x, y + r + 17, 16, '#fff', 'center', true, 176); wrapTxt(m.fact, x, y + r + 52, 12, 190, '#1b5e20', 'center', 14); };
   const br = (x1, y1, x2, y2, w) => { ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo((x1 + x2) / 2, y1 - 30, x2, y2); ctx.stroke(); };
-  for (const [x, y] of [[150, 330], [700, 330], [120, 600], [730, 600], [260, 830], [590, 830], [425, 330]]) br(425, 640, x, y, 18);
+  // 11 Robos in 4 rows (each node + its name + fact is about 125 tall)
+  const ROWS = [[['glitch', 140, 240, 46], ['prime', 425, 240, 54], ['mega', 710, 240, 46]],
+    [['nega', 140, 470, 46], ['robo', 425, 482, 60], ['r2', 710, 470, 46]],
+    [['pink', 140, 705, 46], ['mini', 425, 715, 46], ['glint', 710, 705, 46]],
+    [['zero', 260, 920, 44], ['proto', 590, 920, 44]]];
+  for (const row of ROWS) for (const [id, x, y] of row) if (id !== 'robo') br(425, 640, x, y, id === 'prime' ? 18 : 14);
   for (let k = 0; k < 40; k++) circ(60 + (k * 97) % 730, 200 + (k * 53) % 700, 22 + (k % 3) * 8, k % 2 ? 'rgba(102,187,106,.35)' : 'rgba(129,199,132,.3)');
-  node('prime', 425, 230, 62); rr(310, 150, 230, 22, 11, '#ffd740'); txt('THE VERY FIRST', 425, 161, 14, '#6d4c00');
-  node('robo', 425, 520, 70); rr(330, 432, 190, 22, 11, '#1565c0'); txt('OUR HERO', 425, 443, 14, '#fff');
-  node('nega', 150, 360, 52); node('r2', 700, 360, 52); node('pink', 120, 630, 52); node('glint', 730, 630, 52);
-  node('zero', 260, 860, 50); node('proto', 590, 860, 50);
-  txt('Robo\'s twin', 150, 292, 14, '#b71c1c'); txt('Glitch Robo, fixed!', 700, 292, 14, '#00873e');
+  for (const row of ROWS) for (const [id, x, y, r] of row) node(id, x, y, r, id === 'glint' ? 'Glint (Mirror Robo)' : null);
+  rr(330, 160, 190, 22, 11, '#ffd740'); txt('THE VERY FIRST', 425, 171, 14, '#6d4c00');
+  rr(340, 397, 170, 22, 11, '#1565c0'); txt('OUR HERO', 425, 408, 14, '#fff');
+  txt('Robo\'s twin', 140, 408, 14, '#b71c1c'); txt('Glitch Robo, fixed!', 710, 408, 14, '#00873e');
   pageFoot();
 }
 // 🏷️ STICKER SHEET
@@ -3584,6 +3594,383 @@ function pageGlasses() {
 
 <script>
 // ======================================================================
+// 🎄 NEW PRINTABLES: Robo Ornaments, Paper VR Goggles, Robo Timeline 2.0
+// The new Robo looks are Robo's own game drawing (RJ16) + a few extra parts on top.
+// ======================================================================
+const PAL_SUN = { head: '#ffd740', body: '#ffe57f', visor: '#3e2723', eye: '#fff59d', legs: '#ff8f00', pod: '#ffab00' };
+const PAL_SANTA = { head: '#ffffff', body: '#e53935', visor: '#111827', eye: '#40c4ff', legs: '#212121', pod: '#2979ff' };
+// extra parts, drawn in Robo's own 30 x 40 box (head = y 0..22, body = y 20..36)
+function antennaBall() { ctx.save(); ctx.strokeStyle = '#90a4ae'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(15, -7); ctx.stroke(); ctx.restore(); circ(15, -9, 2.8, '#ff1744', '#b71c1c', 0.8); }
+function sunAntenna() {                                // ☀️ the Lost Sun on his antenna
+  ctx.save(); ctx.strokeStyle = '#ff8f00'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(15, 0); ctx.lineTo(15, -7); ctx.stroke(); ctx.restore();
+  const cx = 15, cy = -13;
+  for (let k = 0; k < 10; k++) { const a = k * Math.PI / 5; poly([[cx + Math.cos(a - 0.22) * 4.6, cy + Math.sin(a - 0.22) * 4.6], [cx + Math.cos(a) * 8.2, cy + Math.sin(a) * 8.2], [cx + Math.cos(a + 0.22) * 4.6, cy + Math.sin(a + 0.22) * 4.6]], k % 2 ? '#ffab00' : '#ffea00'); }
+  circ(cx, cy, 4.8, '#ffd600', '#ff6f00', 0.9);
+  ctx.save(); ctx.strokeStyle = '#e65100'; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.arc(cx, cy + 0.6, 2.2, 0.3, Math.PI - 0.3); ctx.stroke(); ctx.restore();
+  circ(cx - 1.6, cy - 1, 0.6, '#e65100'); circ(cx + 1.6, cy - 1, 0.6, '#e65100');
+}
+function santaHat() {                                  // 🎅 red hat, white fur band, white pom-pom
+  poly([[1, -1], [9, -11], [20, -14], [30, -9], [35, -4], [29, -1]], '#e53935', '#b71c1c', 0.8);
+  rr(-2, -3, 34, 6, 3, '#ffffff', '#cfd8dc', 0.6);
+  circ(35, -4, 3.4, '#ffffff', '#cfd8dc', 0.6);
+}
+function santaSuit() {                                 // red suit with white fur, a black belt and a GOLD buckle
+  rr(2, 20, 26, 3.4, 1.7, '#ffffff');
+  ctx.fillStyle = '#212121'; ctx.fillRect(2, 26.5, 26, 4.6);
+  rr(11.2, 25.4, 7.6, 6.8, 1.2, '#ffd740', '#c79100', 0.8); ctx.fillStyle = '#212121'; ctx.fillRect(13.6, 27.6, 2.8, 2.4);
+  rr(2, 33.6, 26, 2.6, 1.3, '#ffffff');
+}
+function vrHeadset() {                                 // 🥽 Robo's VR headset
+  rr(-3, 7, 36, 4.5, 2, '#263238');
+  rr(0.5, 3.2, 29, 14.6, 4, '#4527a0', '#1a0d4d', 0.8);
+  ctx.save(); ctx.shadowColor = '#00e5ff'; ctx.shadowBlur = 8;
+  const g = ctx.createLinearGradient(0, 6, 0, 15); g.addColorStop(0, '#e0f7fa'); g.addColorStop(1, '#00b8d4');
+  rr(3, 6, 24, 9, 3.5, g); ctx.restore();
+  rr(5, 7, 8.5, 6.8, 3, 'rgba(255,255,255,.55)'); rr(16.5, 7, 8.5, 6.8, 3, 'rgba(255,255,255,.55)');
+  circ(25.6, 4.8, 0.9, '#76ff03'); circ(23.2, 4.8, 0.9, '#ff4081');
+}
+function glowGloves() {                                // 🧤 clear blue glowing gloves (one waving up high)
+  ctx.save(); ctx.strokeStyle = '#90a4ae'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(3, 25); ctx.lineTo(-5, 30); ctx.moveTo(27, 24); ctx.lineTo(35, 17); ctx.stroke(); ctx.restore();
+  for (const [gx, gy] of [[-7, 31], [37, 15]]) {
+    ctx.save(); ctx.shadowColor = '#00e5ff'; ctx.shadowBlur = 10;
+    for (const [fx, fy] of [[-2.6, -3.6], [0, -4.6], [2.6, -3.6]]) circ(gx + fx, gy + fy, 1.5, 'rgba(128,222,255,.65)', '#00e5ff', 0.7);
+    circ(gx + 3.9, gy - 0.4, 1.4, 'rgba(128,222,255,.65)', '#00e5ff', 0.7);
+    circ(gx, gy, 3.7, 'rgba(128,222,255,.6)', '#00e5ff', 0.9);
+    ctx.restore(); circ(gx - 1.2, gy - 1.2, 0.9, 'rgba(255,255,255,.9)');
+  }
+}
+// draw a Robo look by its CENTER-x and FEET-y with a height
+function drawLook(id, cx, feetY, h) {
+  if (id === 'mega') return drawVersion(3, cx, feetY, h * 0.8);
+  if (['prime', 'nega', 'r2', 'pink', 'glint', 'glitch', 'zero'].includes(id)) return FAM(id).draw(cx, feetY, h);
+  if (id === 'mini') h *= 0.78;                        // Mini Robo: a small, simple Robo
+  inBox(cx, feetY, h, 30, 40, p => {
+    RJ16.raw(p, id === 'sun' ? PAL_SUN : id === 'santa' ? PAL_SANTA : PAL_ROBO);
+    if (id === 'sun') sunAntenna();
+    if (id === 'santa') { santaSuit(); santaHat(); }
+    if (id === 'santahat') santaHat();
+    if (id === 'vr') { vrHeadset(); antennaBall(); glowGloves(); }
+    if (id === 'mini') antennaBall();
+  });
+}
+
+// ---------- ☀️ ROBO TIMELINE 2.0: the first timeline + the 3 newest Robo eras ----------
+const NEW_ERAS = [
+  { game: 'Robo and the Lost Sun', short: 'Lost Sun', col: '#ff8f00', hatName: 'Golden Sun Antenna', label: 'Robo v20', fact: 'The Sun cracked into 7 color pieces and the world went gray. Golden Robo sets off to bring the colors home!', draw: (c, f, h) => drawLook('sun', c, f, h * 0.86) },
+  { game: 'Game Factory VR', short: 'VR', col: '#00b0ff', hatName: 'VR Headset + Glow Gloves', label: 'Robo v21', fact: 'Robo put on a VR headset and clear blue glowing gloves. In VR he floats high above the Earth!', draw: (c, f, h) => drawLook('vr', c, f, h * 0.86) },
+  { game: 'Santa Robo', short: 'Christmas', col: '#c62828', hatName: 'Santa Hat + Gold Buckle', label: 'Robo v22', fact: 'A red suit, a gold buckle and a Santa hat! On a foggy Christmas Eve, a kitty with a bright nose led his sleigh.', draw: (c, f, h) => drawLook('santa', c, f, h * 0.86) },
+];
+const TL2 = { step: 770, W: 4 * 770 + 850, pages: 5, slot0: 205, slotW: 160 };
+function withTL2(fn) {                                 // draw with the longer 2.0 timeline, then put everything back
+  const old = Object.assign({}, TL), oldV = TLV;
+  Object.assign(TL, TL2); TLV = { list: VERSIONS.concat(NEW_ERAS), title: 'THE ROBO TIMELINE 2.0' };
+  try { fn(); } finally { Object.assign(TL, old); TLV = oldV; }
+}
+const TIMELINE2_PAGES = [0, 1, 2, 3, 4].map(i => () => withTL2(timelinePage(i)));
+function pageTimeline2How() {
+  pageHead('THE ROBO TIMELINE 2.0', 'A GIANT poster: 5 pages taped in a row = over 1 meter long!');
+  rr(40, 150, 470, 150, 20, '#fffde7', '#ffd740', 3);
+  txt('YOU NEED:', 60, 178, 22, '#6d4c00', 'left');
+  ['5 sheets of printer paper (print in color!)', 'Scissors (a grown-up helps)', 'Tape or a glue stick'].forEach((s, i) => { circ(70, 215 + i * 28, 6, '#ffab00'); txt(s, 84, 215 + i * 28, 17, '#333', 'left', true, 410); });
+  const k = 280 / TL2.W; withTL2(() => { ctx.save(); ctx.translate(540, 160); ctx.scale(k, k); drawTimelineWorld(); ctx.restore(); });
+  rr(538, 158, 284, 1100 * k + 4, 4, null, '#0d47a1', 3); txt('the finished poster', 680, 258, 16, '#0d47a1');
+  const st = [['Print all 5 pages. Lay them in a row: 1, 2, 3, 4, 5.', (cx, by) => { for (let j = 0; j < 5; j++) { rr(cx - 160 + j * 64, by - 110, 58, 78, 4, '#e3f2fd', '#0d47a1', 2); txt(String(j + 1), cx - 131 + j * 64, by - 71, 26, '#0d47a1'); } }],
+    ['On pages 2, 3, 4 and 5, cut off the thin strip on the LEFT side.', (cx, by) => { rr(cx - 60, by - 120, 100, 110, 4, '#e3f2fd', '#0d47a1', 2); dashLine(cx - 44, by - 120, cx - 44, by - 10, '#424242', 3, [8, 6]); scissors(cx - 44, by - 128, 1.4); }],
+    ['Lay each page on the TAPE HERE strip. Line up the art!', (cx, by) => { rr(cx - 130, by - 115, 110, 100, 4, '#e3f2fd', '#0d47a1', 2); ctx.fillStyle = '#ffcdd2'; ctx.fillRect(cx - 34, by - 115, 14, 100); rr(cx - 34, by - 110, 110, 100, 4, '#fff8e1', '#c79100', 2); }],
+    ['Tape it on the back. Hang it up. Robo v1 to v22!', (cx, by) => { rr(cx - 160, by - 95, 320, 60, 8, '#0d47a1'); for (let j = 0; j < 6; j++) R2at(cx - 130 + j * 52, by - 45, 36, { pal: PAL_ROBO }); }]];
+  st.forEach((s, i) => stepBox(i + 1, 40 + (i % 2) * 395, 320 + Math.floor(i / 2) * 225, 375, 210, s[0], s[1]));
+  rr(40, 780, 770, 270, 22, '#fff3e0', '#ff8f00', 3);
+  txt('NEW IN 2.0: THE 3 NEWEST ROBOS!', 425, 808, 24, '#e65100');
+  NEW_ERAS.forEach((v, i) => { const cx = 170 + i * 255;
+    rr(cx - 115, 828, 230, 212, 18, '#fff', v.col, 4); rr(cx - 115, 828, 230, 34, 18, v.col); ctx.fillStyle = v.col; ctx.fillRect(cx - 115, 848, 230, 14);
+    txt(v.label + ': ' + v.short, cx, 846, 17, '#fff', 'center', true, 215);
+    circ(cx, 935, 62, '#e3f2fd'); v.draw(cx, 990, 84);
+    txt(v.hatName, cx, 1015, 14, '#6d4c00', 'center', true, 215); });
+  pageFoot();
+}
+
+// ---------- 🎄 ROBO ORNAMENTS: front + back joined at the top (fold line on the gold cap) ----------
+const ORN = { r: 95, nh: 20, nw: 56 };                // circle radius, neck height (fold to circle top), neck width
+const ORN_LIST = [
+  { id: 'santahat', name: 'SANTA HAT ROBO', col: '#c62828', col2: '#ef5350' },
+  { id: 'mini', name: 'MINI ROBO', col: '#0288d1', col2: '#4fc3f7' },
+  { id: 'nega', name: 'NEGA-ROBO', col: '#311b92', col2: '#7e57c2' },
+  { id: 'r2', name: 'ROBO 2.0', col: '#00897b', col2: '#69f0ae' },
+  { id: 'pink', name: 'PINK ROBO', col: '#d81b60', col2: '#f48fb1' },
+  { id: 'mega', name: 'MEGA ROBO', col: '#e65100', col2: '#ffb74d' },
+  { id: 'glint', name: 'GLINT', col: '#00838f', col2: '#f8bbd0' },
+  { id: 'glitch', name: 'GLITCH ROBO', col: '#4a148c', col2: '#00e676' },
+  { id: 'prime', name: 'ROBO PRIME', col: '#2e7d32', col2: '#ffd740' },
+  { id: 'sun', name: 'LOST SUN ROBO', col: '#ef6c00', col2: '#fff176' },
+  { id: 'vr', name: 'VR ROBO', col: '#1a237e', col2: '#00e5ff' },
+  { id: 'santa', name: 'SANTA ROBO', col: '#1b5e20', col2: '#e53935' },
+];
+// one half (circle + neck), drawn with the FOLD at (0, 0) and the circle going DOWN
+function ornHalfPath(r, nh, nw) {
+  const a = Math.asin(nw / 2 / r), cy = nh + r, yj = cy - Math.sqrt(r * r - nw * nw / 4);
+  ctx.beginPath(); ctx.moveTo(nw / 2, 0); ctx.lineTo(nw / 2, yj); ctx.arc(0, cy, r, -Math.PI / 2 + a, Math.PI * 1.5 - a); ctx.lineTo(-nw / 2, 0); ctx.closePath();
+}
+function goldCap(nh, nw) {                             // 🟡 the gold cap at the top of the ornament
+  const g = ctx.createLinearGradient(-nw / 2, 0, nw / 2, 0); g.addColorStop(0, '#c79100'); g.addColorStop(0.35, '#fff59d'); g.addColorStop(0.6, '#ffd740'); g.addColorStop(1, '#b28704');
+  ctx.fillStyle = g; ctx.fillRect(-nw / 2, 0, nw, nh + 8);
+  ctx.strokeStyle = 'rgba(109,76,0,.55)'; ctx.lineWidth = 1.5;
+  for (let k = 1; k < 6; k++) { const x = -nw / 2 + k * nw / 6; ctx.beginPath(); ctx.moveTo(x, 2); ctx.lineTo(x, nh + 6); ctx.stroke(); }
+  ctx.fillStyle = '#8d6e00'; ctx.fillRect(-nw / 2, nh + 5, nw, 3);
+}
+function ornSide(o, back, R = ORN.r, NH = ORN.nh, NW = ORN.nw) {
+  const cy = NH + R;
+  ctx.save(); ornHalfPath(R, NH, NW); ctx.clip();
+  const g = ctx.createRadialGradient(-R * 0.3, cy - R * 0.35, R * 0.1, 0, cy, R * 1.05); g.addColorStop(0, o.col2); g.addColorStop(0.55, o.col); g.addColorStop(1, o.col);
+  ctx.fillStyle = g; ctx.fillRect(-R - 4, 0, 2 * R + 8, NH + 2 * R + 4);
+  if (back) {                                          // the back: candy stripes + snowflakes
+    ctx.save(); ctx.globalAlpha = 0.22; ctx.strokeStyle = '#fff'; ctx.lineWidth = R * 0.12;
+    for (let k = -4; k <= 4; k++) { ctx.beginPath(); ctx.moveTo(k * R * 0.32 - R, cy - R); ctx.lineTo(k * R * 0.32 + R, cy + R); ctx.stroke(); }
+    ctx.restore();
+  } else {                                             // the front: a glowing ring + a band of gold dots
+    ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, cy, R * 0.86, 0, 7); ctx.stroke(); ctx.restore();
+    for (let k = 0; k < 14; k++) { const a = k * Math.PI / 7; circ(Math.cos(a) * R * 0.93, cy + Math.sin(a) * R * 0.93, R * 0.03, '#ffd740'); }
+  }
+  for (let k = 0; k < 12; k++) circ(((k * 53) % (2 * R)) - R + 6, cy - R + 14 + ((k * 37) % Math.round(1.6 * R)), 1.6 + (k % 3), 'rgba(255,255,255,.7)');
+  sparkle(-R * 0.58, cy - R * 0.42, R * 0.1, '#fff59d'); sparkle(R * 0.6, cy - R * 0.3, R * 0.08, '#fff');
+  // Robo
+  const s = R / 95;
+  circ(0, cy - 6 * s, 52 * s, 'rgba(255,255,255,.22)');
+  drawLook(o.id, 0, cy + 40 * s, (o.id === 'mega' ? 76 : o.id === 'sun' ? 70 : 84) * s);
+  // name banner
+  rr(-R * 0.78, cy + 46 * s, R * 1.56, 26 * s, 13 * s, '#ffffff', o.col, 2);
+  txt(back ? 'MERRY CHRISTMAS' : o.name, 0, cy + 59.5 * s, Math.round((back ? 13 : 15) * s), o.col, 'center', true, R * 1.44);
+  goldCap(NH, NW);
+  ctx.restore();
+}
+function ornament(o, cx, f) {                          // front below the fold, back above it (upside down, so it is right side up after folding)
+  ctx.save(); ctx.translate(cx, f); ornSide(o, false); ctx.restore();
+  ctx.save(); ctx.translate(cx, f); ctx.rotate(Math.PI); ornSide(o, true); ctx.restore();
+  // cut line around the whole thing
+  const { r, nh, nw } = ORN, a = Math.asin(nw / 2 / r), yj = nh + r - Math.sqrt(r * r - nw * nw / 4);
+  ctx.save(); ctx.translate(cx, f); ctx.setLineDash([10, 7]); ctx.strokeStyle = CUTC; ctx.lineWidth = 2.2; ctx.beginPath();
+  ctx.moveTo(nw / 2, -yj); ctx.lineTo(nw / 2, yj); ctx.arc(0, nh + r, r, -Math.PI / 2 + a, Math.PI * 1.5 - a); ctx.lineTo(-nw / 2, -yj); ctx.arc(0, -nh - r, r, Math.PI / 2 + a, Math.PI * 2.5 - a); ctx.closePath(); ctx.stroke(); ctx.restore();
+  foldL(cx - nw / 2, f, cx + nw / 2, f);
+  txt('FOLD', cx + nw / 2 + 22, f, 13, FOLDC);
+}
+function miniOrn(x, y, r, col, id) {                   // a little finished ornament for the how-to pictures
+  rr(x - r * 0.3, y - r - r * 0.28, r * 0.6, r * 0.36, 3, '#ffd740', '#c79100', 1.5);
+  circ(x, y, r, col, '#0a1a3f', 2);
+  if (id) { ctx.save(); ctx.beginPath(); ctx.arc(x, y, r - 2, 0, 7); ctx.clip(); drawLook(id, x, y + r * 0.6, r * 1.15); ctx.restore(); }
+}
+function loopStrip(x, y, w, h, c1) {                   // a candy-striped hanging loop with TAPE HERE on both ends
+  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.fillStyle = '#fff'; ctx.fillRect(x, y, w, h);
+  ctx.strokeStyle = c1; ctx.lineWidth = 7; for (let k = -2; k < w / 14 + 2; k++) { ctx.beginPath(); ctx.moveTo(x + k * 14, y + h); ctx.lineTo(x + k * 14 + h, y); ctx.stroke(); }
+  ctx.restore();
+  for (const tx of [x, x + w - 64]) { rr(tx + 2, y + 2, 60, h - 4, 4, '#e8e8e8', '#9e9e9e', 1); txt('TAPE HERE', tx + 32, y + h / 2 + 1, 10, '#555'); }
+  cutBox(x, y, w, h);
+}
+function pageOrnHow() {
+  pageHead('ROBO CHRISTMAS ORNAMENTS', 'Page 1 of 3: how to make them + 12 hanging loops');
+  rr(40, 150, 470, 150, 20, '#fffde7', '#ffd740', 3);
+  txt('YOU NEED:', 60, 178, 22, '#6d4c00', 'left');
+  ['3 sheets of printer paper (print in color!)', 'Scissors (a grown-up helps)', 'Glue stick or tape', 'Crayons, to color the backs of the loops'].forEach((s, i) => { circ(70, 208 + i * 26, 6, '#ffab00'); txt(s, 84, 208 + i * 26, 16, '#333', 'left', true, 410); });
+  rr(530, 150, 280, 150, 20, '#e8f5e9', '#43a047', 3);   // a finished ornament on a branch
+  ctx.save(); ctx.strokeStyle = '#2e7d32'; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(545, 172); ctx.quadraticCurveTo(670, 160, 795, 182); ctx.stroke();
+  ctx.strokeStyle = '#43a047'; ctx.lineWidth = 4; for (let k = 0; k < 10; k++) { const bx = 560 + k * 24; ctx.beginPath(); ctx.moveTo(bx, 170); ctx.lineTo(bx + 10, 186); ctx.moveTo(bx, 170); ctx.lineTo(bx + 12, 158); ctx.stroke(); }
+  ctx.strokeStyle = '#e53935'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(670, 180, 7, 14, 0, 0, 7); ctx.stroke(); ctx.restore();
+  miniOrn(670, 242, 40, '#c62828', 'santahat'); txt('done!', 760, 276, 16, '#2e7d32');
+  legend(312);
+  const st = [
+    ['Cut out each ornament on the gray dashes. Keep the two circles joined!', (cx, by) => {
+      ctx.save(); ctx.translate(cx + 30, by - 75); ctx.scale(0.3, 0.3); ornament(ORN_LIST[1], 0, 0); ctx.restore(); scissors(cx - 100, by - 100, 2.2); }],
+    ['Fold on the blue line in the gold cap. The top circle goes BEHIND.', (cx, by) => {
+      miniOrn(cx - 40, by - 50, 42, '#0288d1', 'mini');
+      ctx.save(); ctx.strokeStyle = '#ff6f00'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx + 40, by - 95, 40, -Math.PI * 0.9, Math.PI * 0.35); ctx.stroke(); ctx.restore();
+      poly([[cx + 62, by - 70], [cx + 76, by - 54], [cx + 52, by - 52]], '#ff6f00'); txt('fold back', cx + 110, by - 130, 15, '#ff6f00'); }],
+    ['Glue the plain insides together and press flat. Robo is on BOTH sides!', (cx, by) => {
+      miniOrn(cx - 70, by - 50, 42, '#311b92', 'nega'); miniOrn(cx + 60, by - 50, 42, '#311b92', null);
+      txt('front', cx - 70, by - 2, 14, '#333'); txt('back', cx + 60, by - 2, 14, '#333');
+      rr(cx - 10, by - 118, 22, 50, 6, '#ab47bc', '#4a148c', 2); rr(cx - 10, by - 128, 22, 14, 4, '#fff', '#4a148c', 2); }],
+    ['Tape both ends of a loop onto the gold cap. Hang it up!', (cx, by) => {
+      poly([[cx, by - 122], [cx - 70, by - 10], [cx + 70, by - 10]], '#2e7d32', '#1b5e20', 2); rr(cx - 10, by - 12, 20, 12, 2, '#6d4c41');
+      star(cx, by - 124, 12, '#ffd740', '#c79100');
+      [[-25, -55, '#c62828', 'santahat'], [25, -32, '#00897b', 'r2'], [-5, -85, '#d81b60', 'pink']].forEach(([dx, dy, c, id]) => miniOrn(cx + dx, by + dy, 14, c, id)); }],
+  ];
+  st.forEach((s, i) => stepBox(i + 1, 40 + (i % 2) * 395, 370 + Math.floor(i / 2) * 225, 375, 212, s[0], s[1]));
+  txt('HANGING LOOPS: cut these out too (one for each ornament)', 425, 838, 18, '#c62828');
+  const LC = ['#e53935', '#43a047', '#ffb300', '#1e88e5', '#8e24aa', '#e53935', '#43a047', '#ffb300', '#1e88e5', '#8e24aa', '#e53935', '#43a047'];
+  for (let k = 0; k < 12; k++) loopStrip(45 + (k % 3) * 260, 858 + Math.floor(k / 3) * 50, 240, 32, LC[k]);
+  pageFoot('Tip: glue the halves together BEFORE you tape on the loop!');
+}
+const pageOrnaments = pg => () => {
+  pageHead('ROBO CHRISTMAS ORNAMENTS', 'Page ' + (pg + 2) + ' of 3: cut out, fold on the gold cap, glue!');
+  ORN_LIST.slice(pg * 6, pg * 6 + 6).forEach((o, k) => ornament(o, 155 + (k % 3) * 270, 370 + Math.floor(k / 3) * 460));
+  pageFoot();
+};
+const ORN_PAGES = [pageOrnHow, pageOrnaments(0), pageOrnaments(1)];
+
+// ---------- 🥽 PAPER VR GOGGLES ----------
+// Front (600 x 240) + side flaps (60 wide) + 2 bottom flaps (55 tall). Side + bottom flaps fold BACK and
+// get taped at the corners, which makes a pocket on the back. A VR SCREEN card slides into the pocket from the top.
+// Lenses: centers 140 left/right of the middle, 180 x 120, 115 down from the top. The cards use the same spots.
+const GOG = { W: 600, H: 240, side: 60, flap: 55, lx: 140, ly: 115, lw: 180, lh: 120, notchW: 120, notchH: 70 };
+function noseNotch(cx, by, w, h) { ctx.bezierCurveTo(cx + w * 0.32, by - h * 1.05, cx - w * 0.32, by - h * 1.05, cx - w / 2, by); }   // from (cx + w/2, by) up and over to (cx - w/2, by)
+function gogFrontPath(x, y) {                          // the front with a nose notch at the bottom
+  const { W, H, notchW, notchH } = GOG, r = 46;
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + W - r, y); ctx.arcTo(x + W, y, x + W, y + r, r); ctx.lineTo(x + W, y + H); ctx.lineTo(x + W / 2 + notchW / 2, y + H);
+  noseNotch(x + W / 2, y + H, notchW, notchH); ctx.lineTo(x, y + H); ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.closePath();
+}
+function glowLens(cx, cy, w, h) {
+  ctx.save(); ctx.shadowColor = '#00e5ff'; ctx.shadowBlur = 22; rr(cx - w / 2, cy - h / 2, w, h, 44, '#00b8d4'); ctx.restore();
+  const g = ctx.createRadialGradient(cx - w * 0.15, cy - h * 0.2, 4, cx, cy, w * 0.6); g.addColorStop(0, '#e0f7fa'); g.addColorStop(0.45, '#4dd0e1'); g.addColorStop(1, '#0277bd');
+  rr(cx - w / 2, cy - h / 2, w, h, 44, g, '#00e5ff', 4);
+  ctx.save(); ctx.globalAlpha = 0.55; ctx.strokeStyle = '#fff'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(cx - w * 0.3, cy - h * 0.18); ctx.lineTo(cx - w * 0.1, cy - h * 0.34); ctx.stroke(); ctx.restore();
+}
+function gogglePiece(x, y) {                           // x, y = top-left of the FRONT
+  const { W, H, side, flap, lx, ly, lw, lh } = GOG, mid = x + W / 2;
+  // side flaps (fold back) - straps get taped here
+  for (const d of [-1, 1]) {
+    const ex = d < 0 ? x : x + W, ox = ex + d * side;
+    poly([[ex, y + 30], [ox, y + 50], [ox, y + H - 30], [ex, y + H - 12]], '#b39ddb', '#7e57c2', 2);
+    ctx.save(); ctx.translate((ex + ox) / 2, y + H / 2 + 4); ctx.rotate(d * Math.PI / 2); txt('TAPE STRAP ' + (d < 0 ? '1' : '2') + ' HERE', 0, 0, 12, '#4527a0'); ctx.restore();
+  }
+  // bottom flaps (fold back) with TAPE corners
+  for (const [a, b] of [[x + 16, mid - 92], [mid + 92, x + W - 16]]) {
+    poly([[a, y + H], [b, y + H], [b - 14, y + H + flap], [a + 14, y + H + flap]], '#d1c4e9', '#7e57c2', 2);
+    txt('FOLD BACK', (a + b) / 2, y + H + 20, 12, '#4527a0');
+    const tx = a < mid ? a + 16 : b - 58; rr(tx, y + H + 32, 42, 18, 3, '#e8e8e8', '#9e9e9e', 1); txt('TAPE', tx + 21, y + H + 41, 10, '#666');
+  }
+  // the front: Robo's headset look
+  ctx.save(); gogFrontPath(x, y); ctx.clip();
+  const g = ctx.createLinearGradient(0, y, 0, y + H); g.addColorStop(0, '#5e35b1'); g.addColorStop(1, '#311b92'); ctx.fillStyle = g; ctx.fillRect(x, y, W, H);
+  for (let k = 0; k < 26; k++) circ(x + 10 + (k * 89) % (W - 20), y + 8 + (k * 47) % (H - 16), 1.2 + (k % 3) * 0.6, 'rgba(179,229,252,.5)');
+  ctx.fillStyle = '#00e5ff'; ctx.fillRect(x, y + 12, W, 5); ctx.fillRect(x, y + H - 10, W, 4);
+  ctx.restore();
+  gogFrontPath(x, y); ctx.strokeStyle = '#1a0d4d'; ctx.lineWidth = 3; ctx.stroke();
+  for (const d of [-1, 1]) {
+    glowLens(mid + d * lx, y + ly, lw, lh);
+    ctx.save(); ctx.setLineDash([8, 6]); ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 2; ctx.beginPath();
+    const wx = mid + d * lx - lw / 2 + 22, wy = y + ly - lh / 2 + 18; ctx.roundRect ? ctx.roundRect(wx, wy, lw - 44, lh - 36, 28) : ctx.rect(wx, wy, lw - 44, lh - 36); ctx.stroke(); ctx.restore();
+  }
+  rr(mid - 46, y + 26, 92, 26, 13, '#1a0d4d', '#00e5ff', 2); txt('ROBO VR', mid, y + 40, 15, '#00e5ff');
+  circ(mid - 30, y + 68, 4, '#76ff03'); circ(mid - 16, y + 68, 4, '#ff4081'); circ(mid - 2, y + 68, 4, '#ffd740');
+  txt('optional: cut the lens windows to peek at the screen', mid, y + H + 74 + 4, 13, '#5e35b1');
+  // cut + fold lines
+  ctx.save(); ctx.setLineDash([10, 7]); ctx.strokeStyle = CUTC; ctx.lineWidth = 2.2; ctx.beginPath();
+  const r = 46, nB = mid + 92, nA = mid - 92;
+  ctx.moveTo(x + r, y); ctx.lineTo(x + W - r, y); ctx.arcTo(x + W, y, x + W, y + r, r); ctx.lineTo(x + W, y + 30); ctx.lineTo(x + W + side, y + 50); ctx.lineTo(x + W + side, y + H - 30); ctx.lineTo(x + W, y + H - 12);
+  ctx.lineTo(x + W, y + H); ctx.lineTo(x + W - 16, y + H); ctx.lineTo(x + W - 30, y + H + flap); ctx.lineTo(nB + 14, y + H + flap); ctx.lineTo(nB, y + H); ctx.lineTo(mid + GOG.notchW / 2, y + H);
+  noseNotch(mid, y + H, GOG.notchW, GOG.notchH);
+  ctx.lineTo(nA, y + H); ctx.lineTo(nA - 14, y + H + flap); ctx.lineTo(x + 30, y + H + flap); ctx.lineTo(x + 16, y + H); ctx.lineTo(x, y + H); ctx.lineTo(x, y + H - 12);
+  ctx.lineTo(x - side, y + H - 30); ctx.lineTo(x - side, y + 50); ctx.lineTo(x, y + 30); ctx.lineTo(x, y + r); ctx.arcTo(x, y, x + r, y, r); ctx.stroke(); ctx.restore();
+  foldL(x, y + 30, x, y + H - 12); foldL(x + W, y + 30, x + W, y + H - 12);
+  foldL(x + 16, y + H, nA, y + H); foldL(nB, y + H, x + W - 16, y + H);
+}
+// 🏙️ the little VR scenes
+function sceneCity(x, y, w, h, night) {
+  const g = ctx.createLinearGradient(0, y, 0, y + h); if (night) { g.addColorStop(0, '#0d1b4d'); g.addColorStop(1, '#4a148c'); } else { g.addColorStop(0, '#4fc3f7'); g.addColorStop(1, '#e1f5fe'); }
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+  if (night) { for (let k = 0; k < 22; k++) circ(x + (k * 37) % w, y + (k * 19) % (h * 0.5), 1 + (k % 2), '#fff'); circ(x + w * 0.82, y + h * 0.2, 12, '#fff9c4'); circ(x + w * 0.85, y + h * 0.17, 10, '#0d1b4d'); }
+  else { circ(x + w * 0.85, y + h * 0.2, 14, '#ffeb3b'); rr(x + w * 0.1, y + h * 0.15, 40, 12, 6, '#fff'); rr(x + w * 0.5, y + h * 0.1, 34, 10, 5, '#fff'); }
+  const cols = ['#ff7043', '#42a5f5', '#ab47bc', '#26a69a', '#ffca28', '#ec407a', '#5c6bc0'];
+  for (let k = 0; k < 7; k++) { const bw = w / 7 + 2, bh = h * (0.35 + ((k * 37) % 5) * 0.08), bx = x + k * w / 7 - 1, byy = y + h * 0.86 - bh;
+    rr(bx, byy, bw, bh + 4, 4, night ? '#283593' : cols[k]);
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 2; c++) {
+      const wy = byy + 8 + r * 13; if (wy >= y + h * 0.8) continue;
+      ctx.fillStyle = night ? ((r + c + k) % 3 ? '#ffee58' : '#3949ab') : 'rgba(255,255,255,.75)'; ctx.fillRect(bx + 5 + c * (bw / 2), wy, bw / 2 - 9, 7);
+    } }
+  ctx.fillStyle = '#455a64'; ctx.fillRect(x, y + h * 0.86, w, h * 0.14); ctx.fillStyle = '#ffd740'; for (let k = 0; k < 6; k++) ctx.fillRect(x + 6 + k * w / 6, y + h * 0.92, w / 12, 3);
+  rr(x + w / 2 - 44, y + 4, 88, 18, 9, night ? '#ff4081' : '#1565c0'); txt('ROBO CITY', x + w / 2, y + 13, 11, '#fff');
+  FAM('robo').draw(x + w * 0.5, y + h * 0.95, h * 0.42);
+}
+function sceneSpace(x, y, w, h) {
+  ctx.fillStyle = '#050a24'; ctx.fillRect(x, y, w, h);
+  for (let k = 0; k < 30; k++) circ(x + (k * 41) % w, y + (k * 23) % h, 0.8 + (k % 3) * 0.6, '#fff');
+  circ(x + w * 0.5, y + h * 1.35, h * 0.75, '#1e88e5'); ctx.save(); ctx.beginPath(); ctx.arc(x + w * 0.5, y + h * 1.35, h * 0.75, 0, 7); ctx.clip();
+  for (const [dx, dy, r] of [[-0.25, -0.5, 0.18], [0.1, -0.62, 0.12], [0.3, -0.45, 0.16]]) circ(x + w * (0.5 + dx), y + h * (1.35 + dy), h * r, '#43a047'); ctx.restore();
+  ctx.save(); ctx.strokeStyle = 'rgba(128,216,255,.6)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + w * 0.5, y + h * 1.35, h * 0.78, 0, 7); ctx.stroke(); ctx.restore();
+  drawLook('vr', x + w * 0.5, y + h * 0.66, h * 0.44);
+  sparkle(x + w * 0.18, y + h * 0.25, 7, '#fff59d'); sparkle(x + w * 0.82, y + h * 0.3, 6, '#80d8ff');
+}
+function vrCard(x, y, n, title, scene) {                // x, y = top-left. 570 x 200, nose notch at the bottom
+  const W = 570, H = 200, mid = x + W / 2, top = y;
+  ctx.save(); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + W, y); ctx.lineTo(x + W, y + H); ctx.lineTo(mid + GOG.notchW / 2, y + H); noseNotch(mid, y + H, GOG.notchW, GOG.notchH); ctx.lineTo(x, y + H); ctx.closePath();
+  ctx.fillStyle = '#1a0d4d'; ctx.fill(); ctx.clip();
+  // the 2 eye views line up with the lenses (lens middle = 75 down from the card top)
+  for (const d of [-1, 1]) { const vx = mid + d * GOG.lx - 95, vy = top + 75 - 65;
+    ctx.save(); rr(vx, vy, 190, 130, 30, scene ? '#000' : '#fff'); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(vx, vy, 190, 130, 30) : ctx.rect(vx, vy, 190, 130); ctx.clip();
+    if (scene) scene(vx + (d < 0 ? 3 : -3), vy, 190, 130); else { txt('draw here', vx + 95, vy + 65, 18, '#cfd8dc'); } ctx.restore();
+    rr(vx, vy, 190, 130, 30, null, '#00e5ff', 3); }
+  txt('SCREEN', mid, top + 50, 12, '#00e5ff'); txt(String(n), mid, top + 78, 30, '#fff');
+  txt('this side', mid, top + 104, 10, '#b39ddb'); txt('faces you', mid, top + 116, 10, '#b39ddb');
+  ctx.restore();
+  ctx.save(); ctx.setLineDash([10, 7]); ctx.strokeStyle = CUTC; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + W, y); ctx.lineTo(x + W, y + H); ctx.lineTo(mid + GOG.notchW / 2, y + H); noseNotch(mid, y + H, GOG.notchW, GOG.notchH); ctx.lineTo(x, y + H); ctx.closePath(); ctx.stroke(); ctx.restore();
+  txt('VR SCREEN ' + n + ': ' + title, mid, y - 14, 16, '#4527a0');
+}
+function strap(x, y, w, h, n, ruler) {                 // a headband strap with TAPE HERE ends
+  const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#7e57c2'); g.addColorStop(1, '#4527a0'); rr(x, y, w, h, 0, g);
+  ctx.fillStyle = '#00e5ff'; ctx.fillRect(x, y + 6, w, 3); ctx.fillRect(x, y + h - 9, w, 3);
+  for (const tx of [x, x + w - 92]) { rr(tx + 4, y + 12, 84, h - 24, 5, '#e8e8e8', '#9e9e9e', 1); txt('TAPE HERE', tx + 46, y + h / 2, 12, '#555'); }
+  txt('STRAP ' + n, x + w / 2, y + h / 2, 22, '#fff');
+  if (ruler) {                                         // inch marks to see how much you overlap
+    ctx.strokeStyle = '#fff59d'; ctx.lineWidth = 2;
+    for (let k = 1; k * 50 < w - 190; k++) { const tx = x + 92 + k * 50; ctx.beginPath(); ctx.moveTo(tx, y + 10); ctx.lineTo(tx, y + (k % 2 ? 18 : 24)); ctx.stroke(); }
+  }
+  cutBox(x, y, w, h);
+}
+function pageVRHow() {
+  pageHead('PAPER VR GOGGLES', 'Page 1 of 3: make Robo\'s VR headset and wear it!');
+  rr(40, 150, 470, 150, 20, '#fffde7', '#ffd740', 3);
+  txt('YOU NEED:', 60, 178, 22, '#6d4c00', 'left');
+  ['3 sheets of printer paper (print in color!)', 'Scissors (a grown-up helps)', 'Tape', 'Crayons, to draw your OWN VR screen'].forEach((s, i) => { circ(70, 208 + i * 26, 6, '#ffab00'); txt(s, 84, 208 + i * 26, 16, '#333', 'left', true, 410); });
+  rr(530, 150, 280, 150, 20, '#0d1b4d'); for (let k = 0; k < 14; k++) circ(545 + (k * 47) % 250, 160 + (k * 29) % 130, 1.5, '#fff');
+  drawLook('vr', 670, 292, 100); txt('Just like Robo!', 750, 166, 14, '#00e5ff');
+  legend(312);
+  const mini = (cx, cy, s, flaps) => { ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s);
+    if (flaps) { poly([[-150, -45], [-180, -35], [-180, 35], [-150, 45]], '#b39ddb', '#7e57c2', 3); poly([[150, -45], [180, -35], [180, 35], [150, 45]], '#b39ddb', '#7e57c2', 3); }
+    rr(-150, -60, 300, 120, 24, '#4527a0', '#1a0d4d', 3); rr(-120, -35, 95, 62, 22, '#4dd0e1', '#00e5ff', 3); rr(25, -35, 95, 62, 22, '#4dd0e1', '#00e5ff', 3); ctx.restore(); };
+  const st = [
+    ['Cut out the goggles, the 3 straps and the VR screen cards.', (cx, by) => { mini(cx + 20, by - 70, 0.55, true); dashLine(cx - 100, by - 115, cx + 140, by - 115, CUTC, 2.2, [10, 7]); scissors(cx - 125, by - 115, 2); }],
+    ['Fold the side flaps and the bottom flaps BACK on the blue lines.', (cx, by) => { mini(cx, by - 70, 0.55, false);
+      poly([[cx - 83, by - 95], [cx - 112, by - 110], [cx - 112, by - 55], [cx - 83, by - 45]], '#d1c4e9', '#7e57c2', 2); poly([[cx + 83, by - 95], [cx + 112, by - 110], [cx + 112, by - 55], [cx + 83, by - 45]], '#d1c4e9', '#7e57c2', 2);
+      txt('back', cx - 122, by - 20, 15, '#ff6f00'); txt('back', cx + 122, by - 20, 15, '#ff6f00'); }],
+    ['Tape the bottom flaps to the side flaps. Now it has a pocket!', (cx, by) => {
+      rr(cx - 90, by - 130, 180, 90, 14, '#d1c4e9', '#7e57c2', 3); rr(cx - 90, by - 70, 180, 30, 4, '#b39ddb', '#7e57c2', 2); rr(cx - 108, by - 130, 18, 90, 4, '#b39ddb', '#7e57c2', 2); rr(cx + 90, by - 130, 18, 90, 4, '#b39ddb', '#7e57c2', 2);
+      rr(cx - 104, by - 76, 26, 14, 2, '#e8e8e8', '#9e9e9e', 1); rr(cx + 78, by - 76, 26, 14, 2, '#e8e8e8', '#9e9e9e', 1); txt('the back side', cx, by - 14, 14, '#4527a0'); }],
+    ['Slide a SCREEN card into the pocket. Picture side faces YOU!', (cx, by) => {
+      rr(cx - 90, by - 90, 180, 70, 14, '#d1c4e9', '#7e57c2', 3); rr(cx - 70, by - 142, 140, 56, 8, '#1a0d4d', '#00e5ff', 2);
+      ctx.save(); ctx.beginPath(); ctx.rect(cx - 64, by - 137, 128, 46); ctx.clip(); sceneCity(cx - 64, by - 137, 128, 46, false); ctx.restore();
+      poly([[cx + 100, by - 140], [cx + 120, by - 140], [cx + 120, by - 100], [cx + 132, by - 100], [cx + 110, by - 76], [cx + 88, by - 100], [cx + 100, by - 100]], '#ff6f00'); }],
+    ['Tape STRAP 1 on the left side flap and STRAP 2 on the right side flap.', (cx, by) => { mini(cx, by - 75, 0.42, true);
+      rr(cx - 175, by - 85, 100, 18, 3, '#7e57c2'); rr(cx + 75, by - 85, 100, 18, 3, '#7e57c2'); txt('1', cx - 140, by - 76, 13, '#fff'); txt('2', cx + 140, by - 76, 13, '#fff'); }],
+    ['Put them on. Tape STRAP 3 across the back. Too loose? Overlap more!', (cx, by) => {
+      ctx.save(); ctx.strokeStyle = '#7e57c2'; ctx.lineWidth = 12; ctx.beginPath(); ctx.ellipse(cx, by - 78, 70, 58, 0, 0, 7); ctx.stroke(); ctx.restore();
+      circ(cx, by - 78, 52, '#ffe0b2', '#8d6e63', 2); txt('your head', cx, by - 78, 14, '#6d4c41');
+      rr(cx - 60, by - 142, 120, 20, 6, '#4527a0', '#00e5ff', 2); txt('goggles', cx, by - 132, 12, '#fff');
+      txt('STRAP 3', cx, by - 4, 13, '#4527a0');
+      ctx.save(); ctx.strokeStyle = '#ff6f00'; ctx.lineWidth = 3; for (const d of [-1, 1]) { ctx.beginPath(); ctx.moveTo(cx + d * 84, by - 40); ctx.lineTo(cx + d * 40, by - 24); ctx.stroke(); } ctx.restore(); }],
+  ];
+  st.forEach((s, i) => stepBox(i + 1, 40 + (i % 2) * 395, 370 + Math.floor(i / 2) * 230, 375, 220, s[0], s[1]));
+  pageFoot('Fits kids AND grown-ups: just overlap the straps more or less!');
+}
+function pageVRParts() {
+  pageHead('PAPER VR GOGGLES', 'Page 2 of 3: the goggles + 2 VR screen cards');
+  txt('THE GOGGLES', 425, 162, 18, '#4527a0');
+  gogglePiece(125, 180);
+  vrCard(140, 590, 1, 'ROBO CITY', (x, y, w, h) => sceneCity(x, y, w, h, false));
+  vrCard(140, 845, 2, 'ROBO CITY AT NIGHT', (x, y, w, h) => sceneCity(x, y, w, h, true));
+  pageFoot();
+}
+function pageVRStraps() {
+  pageHead('PAPER VR GOGGLES', 'Page 3 of 3: 3 headband straps + 2 more VR screen cards');
+  [1, 2, 3].forEach((n, i) => strap(45, 160 + i * 85, 760, 70, n, n === 3));
+  rr(40, 425, 770, 100, 20, '#ede7f6', '#7e57c2', 3);
+  txt('MAKE IT FIT YOUR HEAD', 425, 448, 21, '#4527a0');
+  wrapTxt('Hold the goggles on your eyes. Wrap the straps around your head and tape STRAP 3 over them in the back. Too big? Overlap more. Too small? Overlap less!', 425, 492, 16, 720, '#333');
+  vrCard(140, 568, 3, 'FLOATING IN SPACE', sceneSpace);
+  vrCard(140, 818, 4, 'DRAW YOUR OWN!', null);
+  pageFoot();
+}
+const VR_PAGES = [pageVRHow, pageVRParts, pageVRStraps];
+</script>
+<script>
+// ======================================================================
 // 🎁 MEGA SETS + the PRODUCT LIST
 // ======================================================================
 function pageRowIntro() {
@@ -3660,7 +4047,7 @@ const PRODUCTS = [
   { k: 'blueprint', cat: 'art', name: 'Robo Blueprint Poster', price: 45, pages: [pageBlueprint], blurb: 'A real technical drawing: every Robo part labeled, with measurements!', revs: [R('Robo Prime', 5, 'Just like the drawings from the old days.'), R('Lock Robo', 4, 'Very precise. I approve.')] },
   { k: 'comic', cat: 'art', name: 'Robo Comic: Meets ALL the Robos', price: 40, pages: [pageComic], blurb: 'A 6-picture comic: a Time Portal opens and every Robo pops out!', revs: [R('Time Robo', 5, 'A Time Portal! My favorite kind of portal.'), R('Pink Robo', 5, 'Panel 6 made me so happy!')] },
   { k: 'coloring', cat: 'art', name: 'Robo Coloring Book', price: 45, pages: COLOR_PAGES, blurb: '4 pages to color: Robo jumping, Robo and his family, Robo at the arcade!', revs: [R('Baby Gloop', 5, 'I colored Robo purple! Like me!'), R('Glint', 5, 'Pink and aqua Robo looks great too.')] },
-  { k: 'family', cat: 'art', name: 'Robo\'s Family Tree', price: 50, pages: [pageFamily], blurb: 'Robo Prime, Robo, Robo 2.0, Pink Robo, Nega-Robo, Robo Zero and more!', revs: [R('Robo Zero', 5, 'I am on a tree! My wind-up key is so happy.'), R('Nega-Robo', 5, 'It says I am his twin. Correct.')] },
+  { k: 'family', cat: 'art', name: 'Robo\'s Family Tree', price: 50, pages: [pageFamily], blurb: '11 Robos: Robo Prime, Mini Robo, Mega Robo, Robo 2.0, Pink Robo, Nega-Robo, Glint, Glitch Robo and more!', revs: [R('Robo Zero', 5, 'I am on a tree! My wind-up key is so happy.'), R('Nega-Robo', 5, 'It says I am his twin. Correct.')] },
   { k: 'bookmarks', cat: 'cards', name: 'Robo Bookmark Set', price: 30, pages: [pageBookmarks], blurb: '4 bookmarks with a little inch ruler on the side!', revs: [R('Dusty', 5, 'I keep my place AND measure things!')] },
   { k: 'door', cat: 'wear', name: 'Robo Door Hanger', price: 35, pages: [pageDoor], blurb: 'ROBO ZONE on one side, RECHARGING on the other!', revs: [R('Robo 2.0', 5, 'Now everyone knows when I am recharging.'), R('King Gloop', 5, 'I need one that says GLOOP ZONE.')] },
   { k: 'badge', cat: 'wear', named: true, name: 'Robo Name Badge', price: 30, pages: [pageBadge], blurb: 'HELLO! I AM A ROBO FAN! Pick a name: Ben, Mom, Dad and more!', revs: [R('Pink Robo', 5, 'The little pink one is for a friend!')] },
@@ -3675,6 +4062,15 @@ const PRODUCTS = [
   { k: 'trivia', cat: 'games', name: 'Robo Trivia Cards', price: 30, pages: [pageTrivia], blurb: '12 question cards about Robo. Answers on the back!', revs: [R('Duke Googool', 4, 'I knew the Star Engines one. Obviously.')] },
   { k: 'pixel', cat: 'art', name: 'Robo Pixel Art', price: 20, pages: [pagePixel], blurb: 'Color by number to make a pixel Robo!', revs: [R('Robo 2.0', 5, 'Pixels! I used to be made of glitchy pixels!')] },
   { k: 'glasses', cat: 'wear', name: 'Robo Visor Glasses', price: 35, pages: [pageGlasses], blurb: 'Wear Robo\'s dark visor with glowing blue eyes!', revs: [R('Glint', 5, 'Very stylish visor.'), R('Dusty', 5, 'Now YOU have blue eyes like Robo!')] },
+  { k: 'ornaments', cat: 'fold', isNew: true, name: 'Robo Christmas Ornaments', price: 60, pages: ORN_PAGES, thumb: ORN_PAGES[1], hello: 'Robo ornaments! Me in a Santa hat! Ho ho beep boop!',
+    blurb: '12 fold-over ornaments: Santa Hat Robo, Mini Robo, Nega-Robo, Robo 2.0, Pink Robo, Mega Robo and more! Robo on BOTH sides, a gold cap and loops to hang them.',
+    revs: [R('Pink Robo', 5, 'Mine is on the tree, right next to the star!'), R('Nega-Robo', 5, 'My ornament is the shiniest. Obviously.'), R('Mini Robo', 5, 'Finally something MY size!')] },
+  { k: 'vrgoggles', cat: 'wear', isNew: true, name: 'Paper VR Goggles', price: 55, pages: VR_PAGES, thumb: VR_PAGES[1], hello: 'VR goggles! Just like mine! Glowing blue lenses! Beep!',
+    blurb: 'Robo\'s VR headset in paper: glowing blue lenses, a headband that fits any head, and 4 VR screen cards to slide in!',
+    revs: [R('Robo 2.0', 5, 'I am in Robo City! Wait... I am in my room. Still fun!'), R('Glint', 5, 'The night city card sparkles!'), R('Dusty', 5, 'I drew a VR screen of my broom closet!')] },
+  { k: 'timeline2', cat: 'art', isNew: true, name: 'THE ROBO TIMELINE 2.0', price: 180, pages: [pageTimeline2How].concat(TIMELINE2_PAGES), thumb: TIMELINE2_PAGES[4], hello: 'Timeline 2.0! Now with Lost Sun me, VR me and SANTA me!',
+    blurb: 'The GIANT timeline on 5 pages, now with the 3 newest Robos: Lost Sun Robo, VR Robo and Santa Robo!',
+    revs: [R('Robo Prime', 5, 'v22 already! He has grown so much.'), R('Time Robo', 5, 'A longer timeline! My favorite kind!'), R('King Gloop', 5, 'GLOOP! Even longer than before!')] },
 ];
 const CATS = [['all', '🛍️ ALL'], ['fold', '⭐ Fold-Ups'], ['art', '🎨 Posters & Art'], ['games', '🎮 Games'], ['cards', '🃏 Cards & Stickers'], ['wear', '🕶️ Wear It'], ['mega', '🎁 Mega Sets']];
 const P = k => PRODUCTS.find(p => p.k === k);
