@@ -19,11 +19,11 @@
     gtag('js', new Date()); gtag('config', 'G-TWC9EQD7FH');
   }
 </script>
-<meta name="description" content="536 games made by a kid: platformers, racing, monsters, quizzes and more. Tap to play!">
+<meta name="description" content="538 games made by a kid: platformers, racing, monsters, quizzes and more. Tap to play!">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="The Game Factory">
 <meta property="og:title" content="The Game Factory">
-<meta property="og:description" content="536 games made by a kid: platformers, racing, monsters, quizzes and more. Tap to play!">
+<meta property="og:description" content="538 games made by a kid: platformers, racing, monsters, quizzes and more. Tap to play!">
 <meta property="og:url" content="https://bensgamefactory.com/">
 <meta property="og:image" content="https://bensgamefactory.com/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -923,6 +923,9 @@
   @keyframes grainMove { 50% { transform: translateX(37px); } }
   .oldCard { position: fixed; z-index: 36; left: 50%; top: 8%; transform: translateX(-50%); background: #000; color: #fff; font: italic bold 22px Georgia, serif; padding: 8px 22px; border: 3px double #fff; pointer-events: none; }
   .magicBall { position: absolute; z-index: 7; font-size: 18px; cursor: pointer; opacity: .65; }
+  .wnCard { background: linear-gradient(160deg,#4527a0,#00838f); border: 4px solid #ffd740; border-radius: 26px; padding: 16px 20px; width: min(92vw, 620px); max-height: 86vh; overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .wnList { text-align: left; font-size: 17px; line-height: 1.35; margin: 4px 0; padding-left: 22px; } .wnList li { margin: 3px 0; }
+  .wnGames { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; } .wnGame { background: rgba(255,255,255,.9); color: #333; border-radius: 14px; padding: 5px 10px; font-size: 15px; cursor: pointer; }
   .wordBox { position: fixed; inset: 0; z-index: 56; background: rgba(40,0,70,.85); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; text-align: center; }
   .wordBox input { font: bold 30px monospace; text-transform: uppercase; text-align: center; width: 260px; border-radius: 14px; border: 4px solid #ea80fc; padding: 6px; }
   body.bouncy #fit { animation: boing .5s ease-in-out infinite alternate; }
@@ -3812,6 +3815,10 @@ const GAMES = [
     desc: "Step into VR to play fetch with puppies, toss fish to penguins, feed a giraffe and help the animals on the farm!", ctrl: "🥽 Enter VR on a Meta Quest • throw, pet and feed with your gloves • tap on iPad/computer" },
   { file: "airumble.html", name: "Ultimate AI Rumble", icon: "🥊", minis: ["🤖", "🏆", "🔔", "🃏"], c: "linear-gradient(160deg,#1a237e,#6a1b9a 55%,#ff4081)", t: "#ffd740",
     desc: "Who would win? 15 real AI helpers (ChatGPT, Claude, Gemini, Copilot, Siri, Alexa, Grok, Meta AI, Perplexity, Kimi, Pi, DeepSeek, Bixby, Qwen and Midjourney) plus Robo face off in a friendly tournament! Chatterbot announces, Dusty referees and Nega-Robo rings the bell. YOU pick each winner, crown a champion, and print your own 40-page who-would-win BOOK or fold-up booklet!", ctrl: "tap ▶ Next match • tap who wins • 🔀 new bracket • 🎲 computer picks • 🖨️ print" },
+  { file: "cookiedecorator.html", name: "Santa Robo's Cookie Kitchen", icon: "🍪", minis: ["🎅", "🎄", "⛄", "🥛"], c: "linear-gradient(135deg,#e53935,#2e7d32)", t: "#ffffff",
+    desc: "Decorate Christmas cookies with icing, sprinkles and gumdrops, then give a plate to Santa Robo! Print your cookies, coloring pages and a placemat.", ctrl: "pick a shape • drag to squeeze icing • tap toppings • 🍽️ plate • 🖨️ print" },
+  { file: "giftwrapshop.html", name: "The Gift Wrap Factory", icon: "🎀", minis: ["🎁", "🦌", "❄️", "🏷️"], c: "linear-gradient(135deg,#d32f2f,#ffd740)", t: "#ffffff",
+    desc: "Shop with Bow Bucks for Christmas wrapping paper, gift tags, bows, boxes and cards you can print!", ctrl: "tap ADD TO CART • 🛒 checkout • 📦 MY ORDERS → 🖨️ print" },
   { file: 'rainbowjump.html', name: 'Rainbow Jump', icon: '🌈', minis: ['⭐', '🦄', '✨', '👑'], secret: true, c: 'linear-gradient(160deg,#ff5252,#ffd740,#69f0ae,#40c4ff,#e040fb)', t: '#d500f9',
     desc: 'The SECRET game! Play as ANY character, all in rainbow colors, and beat rainbow bosses from every game!', ctrl: '← → move • SPACE jump (hold to hover) • M music' },
 ];
@@ -3882,14 +3889,14 @@ function coverHTML() {
     ${SEASON ? `<div class="seasonHi">${SEASON.hi}</div>` : ''}
     ${SEASON ? `<span class="coverWeb" style="left:3%;top:12%">${SEASON.deco[0]}</span><span class="coverWeb" style="right:5%;bottom:3%">${SEASON.deco[1]}</span>${SEASON.id === 'halloween' ? '<span class="spider"></span>' : ''}` : ''}
     <p>A book of games made by</p><p><b>Ben &amp; his brother</b></p>
-    <div class="open">Press ▶ to open the book!</div>${bookFaceHTML()}</div>`;
+    ${xmCoverHTML()}<div class="open">Press ▶ to open the book!</div>${bookFaceHTML()}</div>`;
 }
 function contentsHTML() {
   if (ulMode) return ulContentsHTML();
   if (musicMode) return mfContentsHTML();
   if (foodMode) return ffContentsHTML();
   if (xfMode) return xfContentsHTML();
-  return `<div class="page contents"><h2>📖 Contents</h2><div class="tropBtns tcBtns${tcOpen ? '' : ' tcShort'}"><span class="tropBtn" data-realism="1" style="background:linear-gradient(135deg,#0d1b4a,#ff7043,#26c6da);color:#fff">✨ Realism</span><span class="tropBtn" data-realpage="realismvr.html" style="background:linear-gradient(135deg,#7c4dff,#00b0ff);color:#fff">🥽 Realism VR</span><span class="tropBtn tcKeep" data-realpage="VR.html" style="background:linear-gradient(135deg,#4a2a9e,#ff4081);color:#fff">🥽 All VR Games</span><span class="tropBtn" data-realpage="safari.html" style="background:linear-gradient(135deg,#33691e,#fbc02d);color:#fff">🐾 Safari</span><span class="tropBtn" data-realpage="dinoworld.html" style="background:linear-gradient(135deg,#2e7d32,#795548);color:#fff">🦖 Dino World</span><span class="tropBtn" data-realpage="weathermachine.html" style="background:linear-gradient(135deg,#1565c0,#90caf9);color:#fff">🌦️ Weather</span><span class="tropBtn" data-realpage="spacetelescope.html" style="background:linear-gradient(135deg,#0d0b33,#7c4dff);color:#fff">🔭 Telescope</span><span class="tropBtn" data-realpage="spinglobe.html" style="background:linear-gradient(135deg,#0277bd,#43a047);color:#fff">🌍 Globe</span><span class="tropBtn" data-realpage="soundgarden.html" style="background:linear-gradient(135deg,#6a1b9a,#26a69a);color:#fff">🎵 Sound Garden</span><span class="tropBtn" data-realpage="tinyworld.html" style="background:linear-gradient(135deg,#00838f,#c0ca33);color:#fff">🔬 Tiny World</span><span class="tropBtn" data-realpage="treehouseclub.html" style="background:linear-gradient(135deg,#5d4037,#8bc34a);color:#fff">🌳 Treehouse Club</span><span class="tropBtn" data-realpage="arcaderoom.html" style="background:linear-gradient(135deg,#311b92,#e91e63);color:#fff">🕹️ Arcade Room</span><span class="tropBtn" data-realpage="giantpuzzlebook.html" style="background:linear-gradient(135deg,#ef6c00,#ffca28);color:#fff">📚 Giant Puzzle Book</span><span class="tropBtn" data-realpage="volcanolab.html" style="background:linear-gradient(135deg,#b71c1c,#ff9800);color:#fff">🌋 Volcano Lab</span><span class="tropBtn" data-realpage="nightsky.html" style="background:linear-gradient(135deg,#0d0b33,#3949ab);color:#fff">🌌 Night Sky</span><span class="tropBtn" data-realpage="fishtank.html" style="background:linear-gradient(135deg,#006064,#4fc3f7);color:#fff">🐠 Fish Tank</span><span class="tropBtn" data-realpage="rocketlaunch.html" style="background:linear-gradient(135deg,#0d47a1,#ff6d00);color:#fff">🚀 Rocket Launch</span><span class="tropBtn" data-realpage="realsciencelab.html" style="background:linear-gradient(135deg,#00bfa5,#7c4dff);color:#fff">🧪 Science Lab</span><span class="tropBtn" data-realpage="growgarden.html" style="background:linear-gradient(135deg,#558b2f,#ffca28);color:#fff">🌱 Grow a Garden</span><span class="tropBtn" data-realpage="bugexplorer.html" style="background:linear-gradient(135deg,#ef6c00,#2e7d32);color:#fff">🦋 Bug Explorer</span><span class="tropBtn" data-realpage="buildcity.html" style="background:linear-gradient(135deg,#546e7a,#ffb300);color:#fff">🏗️ Build a City</span><span class="tropBtn" data-realpage="backstage.html" style="background:linear-gradient(135deg,#b71c1c,#ffd740);color:#fff">🎭 Backstage</span><span class="tropBtn tcKeep" data-go="${TROPHY_PAGE()}">🏆 Trophies</span><span class="tropBtn" data-go="${PUZZLE_PAGE()}">🧩 Puzzle</span><span class="tropBtn tcKeep" data-go="${JUKEBOX_PAGE()}">🎶 Jukebox</span><span class="tropBtn" data-go="${HEROES_PAGE()}">🦸 Heroes</span><span class="tropBtn" data-go="${CLUB_PAGE()}">🛋️ Clubhouse</span><span class="tropBtn" data-go="${JOKE_PAGE()}">😂 Jokes</span><span class="tropBtn" data-go="${FORTUNE_PAGE()}">🔮 Fortune</span><span class="tropBtn" data-go="${AQUA_PAGE()}">🐠 Aquarium</span><span class="tropBtn" data-go="${BUNDLE_PAGE()}">🎁 Bundles</span><span class="tropBtn" data-go="${FOLDER_PAGE()}">📁 Folders</span><span class="tropBtn" data-go="${BOOTH_PAGE()}">📸 Photos</span><span class="tropBtn" data-go="${STICKER_PAGE()}">⭐ Stickers</span><span class="tropBtn" data-go="${MAKER_PAGE()}">🛠️ Game Maker</span><span class="tropBtn" data-go="${PET_PAGE()}">🐣 Pet</span><span class="tropBtn" data-go="${RECORDS_PAGE()}">🥇 Records</span><span class="tropBtn" data-go="${FILES_PAGE()}">💾 Files</span><span class="tropBtn" data-go="${ART_PAGE()}">🖼️ Art Wall</span><span class="tropBtn" data-go="${REPLAY_PAGE()}">🎬 Replays</span><span class="tropBtn" data-go="${STUFFY_PAGE()}">🧸 Stuffy Hospital</span><span class="tropBtn" data-go="${MAIL_PAGE()}">💌 Mail</span><span class="tropBtn" data-go="${SNAP_PAGE()}">📸 Friends Booth</span><span class="tropBtn" data-go="${DREAM_PAGE()}">🌙 Dreams</span><span class="tropBtn" data-go="${BDAY_PAGE()}">🎂 Birthdays</span><span class="tropBtn" data-go="${MOON_PAGE()}">⏰ Time Rooms</span><span class="tropBtn tcKeep" data-search="1" style="background:#fff59d">🔍 Search</span><span class="tropBtn" data-myname="1" style="background:#b9f6ca">📛 My Name</span><span class="tropBtn tcKeep" data-store="1" style="background:linear-gradient(135deg,#ff80ab,#ffd740);color:#4a148c">🛍️ Store</span><span class="tropBtn" data-dj="1" style="background:linear-gradient(135deg,#7c4dff,#00e5ff);color:#fff">🎧 DJ</span><span class="tropBtn tcKeep" data-explore="1" style="background:#80deea">🧭 Explore</span><span class="tropBtn tcKeep tcMore" data-tcmore="1" style="background:#fff;color:#6a1b9a;border:2px dashed #ab47bc">${tcOpen ? '➖ Fewer buttons' : '➕ More buttons'}</span></div><ul class="toc">
+  return `<div class="page contents"><h2>📖 Contents</h2><div class="tropBtns tcBtns${tcOpen ? '' : ' tcShort'}"><span class="tropBtn" data-realism="1" style="background:linear-gradient(135deg,#0d1b4a,#ff7043,#26c6da);color:#fff">✨ Realism</span><span class="tropBtn" data-realpage="realismvr.html" style="background:linear-gradient(135deg,#7c4dff,#00b0ff);color:#fff">🥽 Realism VR</span><span class="tropBtn tcKeep" data-realpage="VR.html" style="background:linear-gradient(135deg,#4a2a9e,#ff4081);color:#fff">🥽 All VR Games</span><span class="tropBtn" data-realpage="safari.html" style="background:linear-gradient(135deg,#33691e,#fbc02d);color:#fff">🐾 Safari</span><span class="tropBtn" data-realpage="dinoworld.html" style="background:linear-gradient(135deg,#2e7d32,#795548);color:#fff">🦖 Dino World</span><span class="tropBtn" data-realpage="weathermachine.html" style="background:linear-gradient(135deg,#1565c0,#90caf9);color:#fff">🌦️ Weather</span><span class="tropBtn" data-realpage="spacetelescope.html" style="background:linear-gradient(135deg,#0d0b33,#7c4dff);color:#fff">🔭 Telescope</span><span class="tropBtn" data-realpage="spinglobe.html" style="background:linear-gradient(135deg,#0277bd,#43a047);color:#fff">🌍 Globe</span><span class="tropBtn" data-realpage="soundgarden.html" style="background:linear-gradient(135deg,#6a1b9a,#26a69a);color:#fff">🎵 Sound Garden</span><span class="tropBtn" data-realpage="tinyworld.html" style="background:linear-gradient(135deg,#00838f,#c0ca33);color:#fff">🔬 Tiny World</span><span class="tropBtn" data-realpage="treehouseclub.html" style="background:linear-gradient(135deg,#5d4037,#8bc34a);color:#fff">🌳 Treehouse Club</span><span class="tropBtn" data-realpage="arcaderoom.html" style="background:linear-gradient(135deg,#311b92,#e91e63);color:#fff">🕹️ Arcade Room</span><span class="tropBtn" data-realpage="giantpuzzlebook.html" style="background:linear-gradient(135deg,#ef6c00,#ffca28);color:#fff">📚 Giant Puzzle Book</span><span class="tropBtn" data-realpage="volcanolab.html" style="background:linear-gradient(135deg,#b71c1c,#ff9800);color:#fff">🌋 Volcano Lab</span><span class="tropBtn" data-realpage="nightsky.html" style="background:linear-gradient(135deg,#0d0b33,#3949ab);color:#fff">🌌 Night Sky</span><span class="tropBtn" data-realpage="fishtank.html" style="background:linear-gradient(135deg,#006064,#4fc3f7);color:#fff">🐠 Fish Tank</span><span class="tropBtn" data-realpage="rocketlaunch.html" style="background:linear-gradient(135deg,#0d47a1,#ff6d00);color:#fff">🚀 Rocket Launch</span><span class="tropBtn" data-realpage="realsciencelab.html" style="background:linear-gradient(135deg,#00bfa5,#7c4dff);color:#fff">🧪 Science Lab</span><span class="tropBtn" data-realpage="growgarden.html" style="background:linear-gradient(135deg,#558b2f,#ffca28);color:#fff">🌱 Grow a Garden</span><span class="tropBtn" data-realpage="bugexplorer.html" style="background:linear-gradient(135deg,#ef6c00,#2e7d32);color:#fff">🦋 Bug Explorer</span><span class="tropBtn" data-realpage="buildcity.html" style="background:linear-gradient(135deg,#546e7a,#ffb300);color:#fff">🏗️ Build a City</span><span class="tropBtn" data-realpage="backstage.html" style="background:linear-gradient(135deg,#b71c1c,#ffd740);color:#fff">🎭 Backstage</span><span class="tropBtn tcKeep" data-go="${TROPHY_PAGE()}">🏆 Trophies</span><span class="tropBtn" data-go="${PUZZLE_PAGE()}">🧩 Puzzle</span><span class="tropBtn tcKeep" data-go="${JUKEBOX_PAGE()}">🎶 Jukebox</span><span class="tropBtn" data-go="${HEROES_PAGE()}">🦸 Heroes</span><span class="tropBtn" data-go="${CLUB_PAGE()}">🛋️ Clubhouse</span><span class="tropBtn" data-go="${JOKE_PAGE()}">😂 Jokes</span><span class="tropBtn" data-go="${FORTUNE_PAGE()}">🔮 Fortune</span><span class="tropBtn" data-go="${AQUA_PAGE()}">🐠 Aquarium</span><span class="tropBtn" data-go="${BUNDLE_PAGE()}">🎁 Bundles</span><span class="tropBtn" data-go="${FOLDER_PAGE()}">📁 Folders</span><span class="tropBtn" data-go="${BOOTH_PAGE()}">📸 Photos</span><span class="tropBtn" data-go="${STICKER_PAGE()}">⭐ Stickers</span><span class="tropBtn" data-go="${MAKER_PAGE()}">🛠️ Game Maker</span><span class="tropBtn" data-go="${PET_PAGE()}">🐣 Pet</span><span class="tropBtn" data-go="${RECORDS_PAGE()}">🥇 Records</span><span class="tropBtn" data-go="${FILES_PAGE()}">💾 Files</span><span class="tropBtn" data-go="${ART_PAGE()}">🖼️ Art Wall</span><span class="tropBtn" data-go="${REPLAY_PAGE()}">🎬 Replays</span><span class="tropBtn" data-go="${STUFFY_PAGE()}">🧸 Stuffy Hospital</span><span class="tropBtn" data-go="${MAIL_PAGE()}">💌 Mail</span><span class="tropBtn" data-go="${SNAP_PAGE()}">📸 Friends Booth</span><span class="tropBtn" data-go="${DREAM_PAGE()}">🌙 Dreams</span><span class="tropBtn" data-go="${BDAY_PAGE()}">🎂 Birthdays</span><span class="tropBtn" data-go="${MOON_PAGE()}">⏰ Time Rooms</span>${xmOn() ? `<span class="tropBtn tcKeep" data-go="${SANTA_PAGE()}" style="background:linear-gradient(135deg,#c62828,#2e7d32);color:#fff">🎄 Christmas</span><span class="tropBtn tcKeep" data-realpage="christmasjazz.html" style="background:linear-gradient(135deg,#1a237e,#c62828);color:#ffd740">🎷 Christmas Jazz</span>` : ''}<span class="tropBtn tcKeep" data-search="1" style="background:#fff59d">🔍 Search</span><span class="tropBtn" data-myname="1" style="background:#b9f6ca">📛 My Name</span><span class="tropBtn tcKeep" data-store="1" style="background:linear-gradient(135deg,#ff80ab,#ffd740);color:#4a148c">🛍️ Store</span><span class="tropBtn" data-dj="1" style="background:linear-gradient(135deg,#7c4dff,#00e5ff);color:#fff">🎧 DJ</span><span class="tropBtn tcKeep" data-explore="1" style="background:#80deea">🧭 Explore</span><span class="tropBtn tcKeep tcMore" data-tcmore="1" style="background:#fff;color:#6a1b9a;border:2px dashed #ab47bc">${tcOpen ? '➖ Fewer buttons' : '➕ More buttons'}</span></div><ul class="toc">
     ${GAMES.map((g, i) => `<li data-go="${i + 2}"><span class="tn">${g.secret && !secretOpen() ? '🔒 ???' : g.icon + ' ' + g.name}</span><span class="dots"></span>${i + 3}</li>`).join('')}
     </ul><div class="pageNum">2</div><div class="corner"></div></div>`;
 }
@@ -4833,6 +4840,10 @@ const TROPHIES = [
   ["🔳", "Print Master VR", "Print 3 things and make 1 idea card in the VR Print Zone", t => t.vrPrintZone],
   ["🐾", "Animal Helper", "Do every job in all 4 places of the VR Animal Zone", t => t.vrAnimalZone],
   ["🥊", "Rumble Champion", "Crown a champion in the Ultimate AI Rumble!", t => t.aiRumble],
+  ["🛷", "Present Catcher", "Catch 3 presents from Santa Robo's sleigh in December", t => t.presentCatcher],
+  ["📬", "Dear Santa Robo", "Send a letter to Santa Robo in December", t => t.dearSantaRobo],
+  ["🍪", "Cookie Kitchen", "Give your first plate of cookies to Santa Robo", t => t.cookieDecorator],
+  ["🎀", "Gift Wrap Factory", "Place your first order at the Gift Wrap Factory", t => t.giftWrapShop],
 ];
 const PUZZLE_PIECES = 20;
 const BOOK_BOSS_NEED = () => TROPHIES.length - 10;   // 📖 the Book Boss wakes up when you have almost ALL the trophies
@@ -4849,7 +4860,7 @@ function trophyHTML() {
     <div class="troInfo">Tap a trophy to see how to win it!</div><div class="shelf">${TROPHIES.map((x, i) => `<div class="tro ${got[i] ? 'yes' : 'no'}" data-tro="${i}"><span class="ic">${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
     <div class="pageNum">${GAMES.length + 3}</div></div>`;
 }
-const TROPHY_PAGE = () => GAMES.length + 2, PUZZLE_PAGE = () => GAMES.length + 3, JUKEBOX_PAGE = () => GAMES.length + 4, HEROES_PAGE = () => GAMES.length + 5, CLUB_PAGE = () => GAMES.length + 6, JOKE_PAGE = () => GAMES.length + 7, FORTUNE_PAGE = () => GAMES.length + 8, AQUA_PAGE = () => GAMES.length + 9, BUNDLE_PAGE = () => GAMES.length + 10, FOLDER_PAGE = () => GAMES.length + 11, BOOTH_PAGE = () => GAMES.length + 12, STICKER_PAGE = () => GAMES.length + 13, DOOR_PAGE = () => GAMES.length + 14, LAB_PAGE = () => GAMES.length + 15, GALAXY_PAGE = () => GAMES.length + 16, GLITCH_PAGE = () => GAMES.length + 17, MAKER_PAGE = () => GAMES.length + 18, INK_PAGE = () => GAMES.length + 19, PIT_PAGE = () => GAMES.length + 20, DARK_PAGE = () => GAMES.length + 21, JOURNAL_PAGE = () => GAMES.length + 22, GUEST_PAGE = () => GAMES.length + 23, PET_PAGE = () => GAMES.length + 24, RECORDS_PAGE = () => GAMES.length + 25, FILES_PAGE = () => GAMES.length + 26, ART_PAGE = () => GAMES.length + 27, REPLAY_PAGE = () => GAMES.length + 28, STUFFY_PAGE = () => GAMES.length + 29, MAIL_PAGE = () => GAMES.length + 30, SNAP_PAGE = () => GAMES.length + 31, DREAM_PAGE = () => GAMES.length + 32, BDAY_PAGE = () => GAMES.length + 33, MOON_PAGE = () => GAMES.length + 34, FISHY_PAGE = () => GAMES.length + 35, SUNRISE_PAGE = () => GAMES.length + 36, STAIR_PAGE = () => GAMES.length + 37, SNOW_PAGE = () => GAMES.length + 38;   // ⏰ the 5 secret time rooms
+const TROPHY_PAGE = () => GAMES.length + 2, PUZZLE_PAGE = () => GAMES.length + 3, JUKEBOX_PAGE = () => GAMES.length + 4, HEROES_PAGE = () => GAMES.length + 5, CLUB_PAGE = () => GAMES.length + 6, JOKE_PAGE = () => GAMES.length + 7, FORTUNE_PAGE = () => GAMES.length + 8, AQUA_PAGE = () => GAMES.length + 9, BUNDLE_PAGE = () => GAMES.length + 10, FOLDER_PAGE = () => GAMES.length + 11, BOOTH_PAGE = () => GAMES.length + 12, STICKER_PAGE = () => GAMES.length + 13, DOOR_PAGE = () => GAMES.length + 14, LAB_PAGE = () => GAMES.length + 15, GALAXY_PAGE = () => GAMES.length + 16, GLITCH_PAGE = () => GAMES.length + 17, MAKER_PAGE = () => GAMES.length + 18, INK_PAGE = () => GAMES.length + 19, PIT_PAGE = () => GAMES.length + 20, DARK_PAGE = () => GAMES.length + 21, JOURNAL_PAGE = () => GAMES.length + 22, GUEST_PAGE = () => GAMES.length + 23, PET_PAGE = () => GAMES.length + 24, RECORDS_PAGE = () => GAMES.length + 25, FILES_PAGE = () => GAMES.length + 26, ART_PAGE = () => GAMES.length + 27, REPLAY_PAGE = () => GAMES.length + 28, STUFFY_PAGE = () => GAMES.length + 29, MAIL_PAGE = () => GAMES.length + 30, SNAP_PAGE = () => GAMES.length + 31, DREAM_PAGE = () => GAMES.length + 32, BDAY_PAGE = () => GAMES.length + 33, MOON_PAGE = () => GAMES.length + 34, FISHY_PAGE = () => GAMES.length + 35, SUNRISE_PAGE = () => GAMES.length + 36, STAIR_PAGE = () => GAMES.length + 37, SNOW_PAGE = () => GAMES.length + 38, SANTA_PAGE = () => GAMES.length + 39;   // 📬 Letter to Santa Robo (open in December)   // ⏰ the 5 secret time rooms
 
 // ---- puzzle room: every trophy uncovers one piece of a secret picture ----
 let puzzlePic = null;
@@ -7409,12 +7420,12 @@ function sayLine(line, glitch) {
 }
 // karaoke words in the jukebox: k = which half-beat we're on (one line every 8 beats = 16 half-beats)
 function jbLyrics(S, k) {
-  const el = document.querySelector('.jbLyrics'); if (!el) return;
-  const line = Math.floor(k / 16), p = (k % 16) / 16;
+  const el = document.querySelector('.page.top .jbLyrics') || document.querySelector('.jbLyrics'); if (!el) return;   // 🎄 (the Christmas Eve Show has its own words box on the cover)
+  const LS = S.lineSteps || 16, line = Math.floor(k / LS), p = (k % LS) / LS;   // 🎁 a 3/4 carol uses 12 steps a line
   const LW = S.words || HYPER_WORDS;
   if ((!S.edm && !S.words) || line >= LW.length) { el.className = 'jbLyrics'; return; }
   if (k % 2 && !S.glitch) return;   // update a couple of times a beat
-  if (k % 16 === 0) sayLine(LW[line], S.glitch);   // the voice says each line as it starts
+  if (k % LS === 0) sayLine(LW[line], S.glitch);   // the voice says each line as it starts
   const words = LW[line].split(' ').map((w, i) => S.glitch ? glitchWord(w, i) : w), lit = Math.ceil(p * words.length * 1.15);
   el.className = 'jbLyrics on' + (S.glitch ? ' glitchy' : '');
   el.innerHTML = '🎤 ' + words.map((w, i) => i < lit ? `<span class="lit">${w}</span>` : w).join(' ');
@@ -7482,10 +7493,12 @@ function jbPlay(id, copyOnly) {   // copyOnly = play the book's copy of the tune
   else if (id.startsWith('g')) {   // music from a game: plays forever until you stop it
     const T = JUKE[+id.slice(1)]; stepDur = T.step;
     if (!copyOnly && JB_REAL[T.name] && jbReal(id, JB_REAL[T.name])) { jbShow(id); return; }   // 🎮 the game's REAL music
-    steps = T.words ? T.words.length * 16 : Infinity;   // 🎤 a song with words plays once, one line every 16 steps
+    steps = T.words ? T.words.length * (T.lineSteps || 16) : Infinity;   // 🎤 a song with words plays once, one line every 16 steps
     play = (k, at) => {
       if (T.words && k % 2 === 0) setTimeout(() => { if (jb && jb.id === id) jbLyrics(T, k); }, Math.max(0, (at - a.currentTime) * 1000));
-      const m = T.mel[k % T.mel.length]; if (m) jbNote(m + (T.shift || 0) + (T.glitch && Math.random() < 0.04 ? 12 : 0), at, stepDur * T.len, T.wave, T.vol || 0.06);
+      const m = T.mel[k % T.mel.length]; if (m > 0) { let n = 1; if (T.legato) while (n < 16 && T.mel[(k + n) % T.mel.length] === 0) n++;   // 🎄 legato songs: 0 = keep holding the note, -1 = a rest
+        jbNote(m + (T.shift || 0) + (T.glitch && Math.random() < 0.04 ? 12 : 0), at, T.legato ? stepDur * n * 0.92 : stepDur * T.len, T.wave, T.vol || 0.06); }
+      if (T.guitar) xmGuitar(T, k, at, stepDur);   // 🎸 strummed nylon guitar (Feliz Navimeow)
       if (T.chords) { const ch = T.chords[Math.floor(k / 8) % 4]; const ai = T.arp[k % 8]; jbNote(ai === 3 ? ch[0] + 12 : ch[ai], at, stepDur * 0.8, 'triangle', 0.03); if (T.bass[k % 8]) jbNote(ch[0] - (T.bass[k % 8] === 1 ? 24 : T.bass[k % 8] === 3 ? 17 : 12), at, stepDur * 0.9, 'triangle', 0.08); }
       if (T.bassEvery && k % T.bassEvery === 0) jbNote(T.bassLine[Math.floor(k / T.bassEvery) % T.bassLine.length], at, stepDur * T.bassEvery * 0.75, 'sine', 0.1);
     };
@@ -7510,13 +7523,14 @@ function jbPlay(id, copyOnly) {   // copyOnly = play the book's copy of the tune
 }
 function jbShow(id) {   // light up the song and show "Now playing"
   const el = document.querySelector(`.track[data-track="${id}"]`); if (el) el.classList.add('on');
-  const np = document.querySelector('.nowPlaying'); if (np && el) np.innerHTML = `<span class="eq">${'<span></span>'.repeat(5).replace(/<span><\/span>/g, (m, i) => `<span style="animation-delay:-${(i % 7) / 10}s"></span>`)}</span> Now playing: <b>${el.textContent}</b>`;
+  const np = document.querySelector('.nowPlaying'); if (np && el) np.innerHTML = `<span class="eq">${'<span></span>'.repeat(5).replace(/<span><\/span>/g, (m, i) => `<span style="animation-delay:-${(i % 7) / 10}s"></span>`)}</span> Now playing: <b>${el.textContent}</b>${/^g\d+$/.test(id) && JUKE[+id.slice(1)].words ? ` <span class="xmLyrBtn" data-xmlyrics="${id.slice(1)}">🖨️ Print lyrics</span>` : ''}`;   // 🖨️ songs with words
 }
 function jukeboxHTML() {
   const mine = myBeatSongs();
   const btn = (id, icon, name) => `<div class="track" data-track="${id}">${icon} ${name}</div>`;
   return `<div class="page jukebox"><h2>🎶 Jukebox</h2><div class="nowPlaying">Tap a song to play it! 🎵</div><div class="jbLyrics"></div>
-    <div class="jbGroup">🎮 Music from your games (scroll for more! 👇)</div><div class="tracks jbScroll">${JUKE.map((t, i) => btn('g' + i, t.icon, t.name)).join('')}</div>
+    <div class="jbGroup">🎮 Music from your games (scroll for more! 👇)</div><div class="tracks jbScroll">${JUKE.map((t, i) => t.carol ? '' : btn('g' + i, t.icon, t.name)).join('')}</div>
+    ${JUKE.some(t => t.carol) ? `<div class="jbGroup">🎄 Christmas songs (only in December!)</div><div class="tracks jbScroll">${JUKE.map((t, i) => t.carol ? btn('g' + i, t.icon, t.name) : '').join('')}</div>` : ''}${xmLyricsRow()}
     <div class="jbGroup">🎵 Beat Party songs</div><div class="tracks jbScroll bp">${BP_SONGS.map((b, i) => btn('b' + i, b[0], b[1])).join('')}</div>
     <div class="jbGroup">🎼 Songs YOU made</div><div class="tracks jbScroll mine">${mine.length ? mine.map((m, i) => btn('m' + i, m.icon, m.name)).join('') : '<div class="track" style="opacity:.5;cursor:default">Make one in Beat Party!</div>'}</div>
     ${typeof sv5SongHTML === 'function' ? sv5SongHTML() : ''}<div class="jbStop" data-jbstop="1">⏹ Stop</div>
@@ -8072,7 +8086,7 @@ function showHero(i) {
 
 // ---- 🛋️ Clubhouse: decorate your own room! Every trophy unlocks a thing for it ----
 // one thing for each trophy (same order as TROPHIES), plus 3 starter things everyone gets
-const CLUB_ITEMS = ['🤖', '🗝️', '🐶', '🐉', '🏎️', '🥊', '🧟', '🦊', '🐠', '🖼️', '🧱', '🚀', '🍕', '🏰', '📚', '🕹️', '⚽', '💡', '📻', '👑', '🎸', '🌌', '👾', '🧱', '📦', '🛸', '🦾', '🏎️', '⚔️', '🏝️', '🦄', '🪩', '💎', '🌠', '🛰️', '🧪', '👾', '🦴', '🐟', '🎟️', '🎬', '🪺', '🪑', '🏴‍☠️', '🤝', '🕵️', '⚙️', '🌙', '🕰️', '🎼', '🪨', '🕸️', '🚫', '🍬', '🔔', '🔥', '🧯', '🔦', '⛄', '👽', '🪄', '🎈', '🏰', '🦕', '🎼', '🧩', '🧪', '💎', '🎆', '🕯️', '✏️', '📖', '🫧', '📚', '🛠️', '⭐', '🎬', '🌙', '🎄', '🎁', '🎲', '🌀', '🎹', '🎧', '⭐', '🌌', '🔮', '💫', '🪩', '👟', '⚓', '🔍', '🎱', '🧸', '🐾', '🖍️', '✂️', '🃏', '💳', '📚', '🧶', '🎟️', '🏁', '🎤', '✈️', '🖼️', '🎭', '👻', '🌟', '📻', '🍳', '📐', '🎳', '💯', '🧩', '🟦', '🪴', '🔬', '🧹', '🔍', '🛋️', '🧭', '💌', '🥇', '🕶️', '🎤', '💥', '♟️', '💵', '☂️', '🌟', '🗝️', '🗿', '🗓️', '🎣', '🐟', '🎁', '🎈', '🎂', '🕹️', '🎯', '📬', '🏙️', '🎲', '🎪', '🔍', '🎭', '🚀', '🎀', '🐲', '🎉', '🎊', '🏮', '🌟', '💫', '✨', '🎞️', '🏌️', '🎠', '🔦', '📺', '🍝', '⛺', '⚙️', '🦜', '🛸', '🧩', '🕸️', '🥁', '🩹', '⌛', '🥅', '🍋', '🤹', '🪄', '🍰', '🏰', '🚃', '⛄', '🧯', '🦕', '🖍️', '📓', '📝', '🌀', '🔎', '🛡️', '🦜', '🍄', '🚧', '📬', '💾', '🐣', '🥇', '✨', '🖼️', '💻', '🪣', '🐟', '🎭', '🧩', '🔐', '📖', '🎺', '🍿', '🧳', '👾', '🫙', '🌙', '🌋', '🛋️', '🖼️', '🐾', '🥸', '🙌', '🏌️', '🗺️', '🤪', '👾', '⚙️', '📏', '🖍️', '📈', '🫧', '⏰', '🔐', '🔓', '🗝️', '🛡️', '🤝', '🗄️', '📍', '📏', '🏁', '⭐', '🏁', '🔍', '🔮', '📅', '🧐', '🎞️', '😃', '🦢', '🌀', '🪞', '🧟', '✏️', '🏎️', '🎀', '🛎️', '🤿', '🐴', '📞', '👟', '🥣', '🎵', '🦸', '🧃', '🍫', '🧸', '🕹️', '🍦', '📐', '🗞️', '🎢', '🍪', '🍕', '🥫', '🎒', '🏁', '⚗️', '🧶', '🦾', '🪀', '📻', '🎳', '🥤', '🥚', '🧴', '🪥', '🥡', '⚙️', '💗', '⏳', '🪞', '🕹️', '🛰️', '🛡️', '🤖', '🛸', '📻', '🎧', '🏪', '⌚', '📷', '👾', '🌟', '🎼', '🎬', '🔔', '🥒', '🍼', '☃️', '🏕️', '🍿', '🥇', '🦖', '⚙️', '🚂', '🧁', '💡', '🏮', '🌽', '🦜', '🦇', '🌅', '🌈', '🖌️', '📜', '🗺️', '🤡', '🏅', '🎼', '💿', '🍭', '🥔', '🛒', '🧺', '🐷', '🧠', '🧹', '🎛️', '🏆', '🌟', '🖨️', '🚪', '🔥', '💡', '🏛️', '🦢', '🐱', '💻', '🌙', '💎', '🌟', '🎁', '🛒', '🚗', '🚀', '🦸', '🪐', '🏠', '🎢', '🐾', '🎂', '💎', '🛸', '🗝️', '🎸', '🦴', '🪁', '🏰', '🎩', '🐸', '🏮', '🦕', '⚙️', '💠', '⚔️', '🌗', '✨', '🏢', '🛗', '✂️', '🎧', '💿', '🎬', '🏗️', '🛂', '🦀', '🧶', '🛝', '🌟', '⚙️', '🗄️', '🌟', '🖤', '🥈', '🦾', '🧹', '🤫', '⛺', '🎂', '🎡', '🎤', '🛌', '📹', '🧦', '🫧', '🎥', '🍱', '🫑', '🧁', '🧪', '🛎️', '💥', '👾', '💾', '📺', '⚡', '🔀', '📏', '🙃', '🧭', '🧗', '🛋️', '🌠', '🏮', '🧲', '🛶', '🌛', '🔦', '✏️', '🪙', '🦸', '💎', '🎏', '🍀', '📔', '🔷', '🖍️', '📐', '🏰', '🔮', '🧭', '🧺', '🕰️', '🎡', '📸', '🦭', '🐝', '🍯', '🐜', '🫙', '🪵', '🔭', '🪐', '☄️', '🔖', '🛩️', '🦀', '🦾', '🫧', '🪙', '🏙️', '🐶', '🚗', '📷', '⛺', '🚩', '🛸', '🎡', '💗', '🪞', '👑', '🏟️', '🖼️', '🏔️', '🧸', '🌙', '🛞', '🧑‍🚀', '🌍', '🗼', '🐟', '⛴️', '🧳', '🌧️', '🛷', '⛄', '🏮', '🧤', '🌟', '📖', '👑', '⚠️', '🗽', '⛺', '🎈', '⚓', '⛵', '🚤', '🛟', '🐙', '🌲', '🏭', '🧶', '🐾', '⛅', '🎐', '🔭', '🗺️', '🦒', '🦕', '🔍', '🌳', '🕹️', '📚', '🌋', '🌌', '🐠', '💎', '🎵', '🐓', '🦢', '🚂', '🛰️', '⚗️', '🌻', '🐞', '🏙️', '🎡', '🫙', '🎃', '🕯️', '🔦', '🏮', '🦁', '🦇', '🕸️', '☁️', '⭐', '🏮', '🪡', '🦴', '🐹', '🎃', '🎧', '🥁', '🪩', '🪄', '🌈', '⛄', '🌈', '🌟', '❓', '🔑', '🪸', '⚙️', '☀️', '🦌', '🎬', '🏡', '🧸', '🦩', '🛋️', '🌳', '🐾', '🔩', '📱', '🔔', '📷', '🗿', '🕹️', '🖼️', '📲', '☎️', '🪀', '🐚', '🦴', '🛰️', '🍬', '🧶', '🎪', '🧺', '🪐', '🛁', '🦕', '🏠', '🔭', '🧱', '🖋️', '⛄', '🧀', '🗼', '🏆', '💎', '🐴', '🏛️', '🐢', '🐚', '🦁', '🌵', '🔋', '🌩️', '🚪', '🔐', '🐞', '🗺️', '💚', '💙', '💍', '🥈', '🪙', '🌋', '🔮', '🧶', '🍂', '🔎', '🎈', '🧸', '🎂', '🗺️', '🏅', '🏭', '🔭', '🏕️', '🌠', '🪧', '📜', '🎴', '🧠', '💝', '🪀', '🎭', '🧭', '🗯️', '🎖️', '💞', '🎛️', '🎆', '🌈', '🛎️', '🌀', '🛏️', '📮', '💌', '🏕️', '🛩️', '🪂', '🎈', '🌈', '💰', '🎩', '🎀', '🔍', '🌻', '🎁', '🎚️', '🪡', '🎚️', '📀', '🌼', '🐰', '🎀', '🏟️', '🕵️', '🎫', '🔠', '🌌', '🖼️', '🥽', '🏭', '⛄', '🧲', '🔩', '🧊', '🪖', '🕶️', '🏮', '🕹️', '🐋', '🔭', '🪞', '🐕', '🪛', '🧋', '🍧', '🥶', '🚪', '🎱', '👑', '🌟', '🖍️', '🌟', '🧩', '🎀', '🔫', '🛌', '🎨', '🗼', '🤝', '🏅', '🗺️', '🎤', '🔑', '🥊', '🦸', '⏱️', '🛡️', '🐱', '🍿', '🏰', '🎪', '🕶️', '🧭', '⚗️', '☕', '🧰', '🔥', '🤠', '🥇', '🧱', '🤖', '🧸', '🖍️', '🏺', '🪞', '🎨', '🪩', '🍾', '📝', '⏲️', '🧡', '🪑', '🔭', '🐚', '🧸', '🎩', '🚂', '🎞️', '🦕', '🐱', '🛰️', '💡', '🧱', '🌍', '🌛', '🎹', '🐾', '🙃', '🎂', '🗝️', '📔', '💫', '🪐', '🛌', '😀', '⌨️', '🏺', '🛏️', '🖋️', '🪟', '🖍️', '👕', '📋', '🎪', '🦜', '🦃', '🐰', '🔮', '🏆', '🔮', '👑', '🧬', '🏅', '💗', '🍼', '📷', '🛏️', '🎙️', '🍎', '🪙', '🥅', '🤖', '👑', '📜', '🕹️', '🔀', '🎄', '🎭', '📚', '🎲', '🃏', '🛍️', '🔮', '💎', '🧩', '🖼️', '🎧', '📊', '⛰️', '🎯', '🔄', '🌍', '🏎️', '🎉', '🐾', '🏁', '🎲', '🎀', '🦾', '🦹', '🥇', '🎩', '🧙', '🕰️', '🔮', '🏺', '⛄', '⛸️', '🏰', '✨', '🧢', '📒', '🛒', '👒', '🌟', '🗺️', '💗', '😤', '🎙️', '🍿', '🌿', '📜', '💖', '✂️', '🎠', '🎊', '⚙️', '🛡️', '🌪️', '🔴', '🎙️', '🚀', '🎥', '🖼️', '🧸', '💌', '📷', '🌙', '🎂', '🌕', '🐟', '🌻', '🪜', '⛄', '🏭', '📜', '🔐', '🗝️', '🦋', '🕵️', '🧺', '🎼', '🌠', '🎙️', '🫧', '🥋', '🏮', '🚀', '🫧', '👾', '💡', '🏆', '🔦', '💕', '💌', '🧺', '⛵', '💝', '📫', '💐', '🍨', '🎄', '🌟', '🏮', '🍕', '⛄', '🛋️', '🎁', '🥚', '🎷', '🔭', '🔊', '🐉', '🏺', '🏀', '🖨️', '🦒', '🥊'];
+const CLUB_ITEMS = ['🤖', '🗝️', '🐶', '🐉', '🏎️', '🥊', '🧟', '🦊', '🐠', '🖼️', '🧱', '🚀', '🍕', '🏰', '📚', '🕹️', '⚽', '💡', '📻', '👑', '🎸', '🌌', '👾', '🧱', '📦', '🛸', '🦾', '🏎️', '⚔️', '🏝️', '🦄', '🪩', '💎', '🌠', '🛰️', '🧪', '👾', '🦴', '🐟', '🎟️', '🎬', '🪺', '🪑', '🏴‍☠️', '🤝', '🕵️', '⚙️', '🌙', '🕰️', '🎼', '🪨', '🕸️', '🚫', '🍬', '🔔', '🔥', '🧯', '🔦', '⛄', '👽', '🪄', '🎈', '🏰', '🦕', '🎼', '🧩', '🧪', '💎', '🎆', '🕯️', '✏️', '📖', '🫧', '📚', '🛠️', '⭐', '🎬', '🌙', '🎄', '🎁', '🎲', '🌀', '🎹', '🎧', '⭐', '🌌', '🔮', '💫', '🪩', '👟', '⚓', '🔍', '🎱', '🧸', '🐾', '🖍️', '✂️', '🃏', '💳', '📚', '🧶', '🎟️', '🏁', '🎤', '✈️', '🖼️', '🎭', '👻', '🌟', '📻', '🍳', '📐', '🎳', '💯', '🧩', '🟦', '🪴', '🔬', '🧹', '🔍', '🛋️', '🧭', '💌', '🥇', '🕶️', '🎤', '💥', '♟️', '💵', '☂️', '🌟', '🗝️', '🗿', '🗓️', '🎣', '🐟', '🎁', '🎈', '🎂', '🕹️', '🎯', '📬', '🏙️', '🎲', '🎪', '🔍', '🎭', '🚀', '🎀', '🐲', '🎉', '🎊', '🏮', '🌟', '💫', '✨', '🎞️', '🏌️', '🎠', '🔦', '📺', '🍝', '⛺', '⚙️', '🦜', '🛸', '🧩', '🕸️', '🥁', '🩹', '⌛', '🥅', '🍋', '🤹', '🪄', '🍰', '🏰', '🚃', '⛄', '🧯', '🦕', '🖍️', '📓', '📝', '🌀', '🔎', '🛡️', '🦜', '🍄', '🚧', '📬', '💾', '🐣', '🥇', '✨', '🖼️', '💻', '🪣', '🐟', '🎭', '🧩', '🔐', '📖', '🎺', '🍿', '🧳', '👾', '🫙', '🌙', '🌋', '🛋️', '🖼️', '🐾', '🥸', '🙌', '🏌️', '🗺️', '🤪', '👾', '⚙️', '📏', '🖍️', '📈', '🫧', '⏰', '🔐', '🔓', '🗝️', '🛡️', '🤝', '🗄️', '📍', '📏', '🏁', '⭐', '🏁', '🔍', '🔮', '📅', '🧐', '🎞️', '😃', '🦢', '🌀', '🪞', '🧟', '✏️', '🏎️', '🎀', '🛎️', '🤿', '🐴', '📞', '👟', '🥣', '🎵', '🦸', '🧃', '🍫', '🧸', '🕹️', '🍦', '📐', '🗞️', '🎢', '🍪', '🍕', '🥫', '🎒', '🏁', '⚗️', '🧶', '🦾', '🪀', '📻', '🎳', '🥤', '🥚', '🧴', '🪥', '🥡', '⚙️', '💗', '⏳', '🪞', '🕹️', '🛰️', '🛡️', '🤖', '🛸', '📻', '🎧', '🏪', '⌚', '📷', '👾', '🌟', '🎼', '🎬', '🔔', '🥒', '🍼', '☃️', '🏕️', '🍿', '🥇', '🦖', '⚙️', '🚂', '🧁', '💡', '🏮', '🌽', '🦜', '🦇', '🌅', '🌈', '🖌️', '📜', '🗺️', '🤡', '🏅', '🎼', '💿', '🍭', '🥔', '🛒', '🧺', '🐷', '🧠', '🧹', '🎛️', '🏆', '🌟', '🖨️', '🚪', '🔥', '💡', '🏛️', '🦢', '🐱', '💻', '🌙', '💎', '🌟', '🎁', '🛒', '🚗', '🚀', '🦸', '🪐', '🏠', '🎢', '🐾', '🎂', '💎', '🛸', '🗝️', '🎸', '🦴', '🪁', '🏰', '🎩', '🐸', '🏮', '🦕', '⚙️', '💠', '⚔️', '🌗', '✨', '🏢', '🛗', '✂️', '🎧', '💿', '🎬', '🏗️', '🛂', '🦀', '🧶', '🛝', '🌟', '⚙️', '🗄️', '🌟', '🖤', '🥈', '🦾', '🧹', '🤫', '⛺', '🎂', '🎡', '🎤', '🛌', '📹', '🧦', '🫧', '🎥', '🍱', '🫑', '🧁', '🧪', '🛎️', '💥', '👾', '💾', '📺', '⚡', '🔀', '📏', '🙃', '🧭', '🧗', '🛋️', '🌠', '🏮', '🧲', '🛶', '🌛', '🔦', '✏️', '🪙', '🦸', '💎', '🎏', '🍀', '📔', '🔷', '🖍️', '📐', '🏰', '🔮', '🧭', '🧺', '🕰️', '🎡', '📸', '🦭', '🐝', '🍯', '🐜', '🫙', '🪵', '🔭', '🪐', '☄️', '🔖', '🛩️', '🦀', '🦾', '🫧', '🪙', '🏙️', '🐶', '🚗', '📷', '⛺', '🚩', '🛸', '🎡', '💗', '🪞', '👑', '🏟️', '🖼️', '🏔️', '🧸', '🌙', '🛞', '🧑‍🚀', '🌍', '🗼', '🐟', '⛴️', '🧳', '🌧️', '🛷', '⛄', '🏮', '🧤', '🌟', '📖', '👑', '⚠️', '🗽', '⛺', '🎈', '⚓', '⛵', '🚤', '🛟', '🐙', '🌲', '🏭', '🧶', '🐾', '⛅', '🎐', '🔭', '🗺️', '🦒', '🦕', '🔍', '🌳', '🕹️', '📚', '🌋', '🌌', '🐠', '💎', '🎵', '🐓', '🦢', '🚂', '🛰️', '⚗️', '🌻', '🐞', '🏙️', '🎡', '🫙', '🎃', '🕯️', '🔦', '🏮', '🦁', '🦇', '🕸️', '☁️', '⭐', '🏮', '🪡', '🦴', '🐹', '🎃', '🎧', '🥁', '🪩', '🪄', '🌈', '⛄', '🌈', '🌟', '❓', '🔑', '🪸', '⚙️', '☀️', '🦌', '🎬', '🏡', '🧸', '🦩', '🛋️', '🌳', '🐾', '🔩', '📱', '🔔', '📷', '🗿', '🕹️', '🖼️', '📲', '☎️', '🪀', '🐚', '🦴', '🛰️', '🍬', '🧶', '🎪', '🧺', '🪐', '🛁', '🦕', '🏠', '🔭', '🧱', '🖋️', '⛄', '🧀', '🗼', '🏆', '💎', '🐴', '🏛️', '🐢', '🐚', '🦁', '🌵', '🔋', '🌩️', '🚪', '🔐', '🐞', '🗺️', '💚', '💙', '💍', '🥈', '🪙', '🌋', '🔮', '🧶', '🍂', '🔎', '🎈', '🧸', '🎂', '🗺️', '🏅', '🏭', '🔭', '🏕️', '🌠', '🪧', '📜', '🎴', '🧠', '💝', '🪀', '🎭', '🧭', '🗯️', '🎖️', '💞', '🎛️', '🎆', '🌈', '🛎️', '🌀', '🛏️', '📮', '💌', '🏕️', '🛩️', '🪂', '🎈', '🌈', '💰', '🎩', '🎀', '🔍', '🌻', '🎁', '🎚️', '🪡', '🎚️', '📀', '🌼', '🐰', '🎀', '🏟️', '🕵️', '🎫', '🔠', '🌌', '🖼️', '🥽', '🏭', '⛄', '🧲', '🔩', '🧊', '🪖', '🕶️', '🏮', '🕹️', '🐋', '🔭', '🪞', '🐕', '🪛', '🧋', '🍧', '🥶', '🚪', '🎱', '👑', '🌟', '🖍️', '🌟', '🧩', '🎀', '🔫', '🛌', '🎨', '🗼', '🤝', '🏅', '🗺️', '🎤', '🔑', '🥊', '🦸', '⏱️', '🛡️', '🐱', '🍿', '🏰', '🎪', '🕶️', '🧭', '⚗️', '☕', '🧰', '🔥', '🤠', '🥇', '🧱', '🤖', '🧸', '🖍️', '🏺', '🪞', '🎨', '🪩', '🍾', '📝', '⏲️', '🧡', '🪑', '🔭', '🐚', '🧸', '🎩', '🚂', '🎞️', '🦕', '🐱', '🛰️', '💡', '🧱', '🌍', '🌛', '🎹', '🐾', '🙃', '🎂', '🗝️', '📔', '💫', '🪐', '🛌', '😀', '⌨️', '🏺', '🛏️', '🖋️', '🪟', '🖍️', '👕', '📋', '🎪', '🦜', '🦃', '🐰', '🔮', '🏆', '🔮', '👑', '🧬', '🏅', '💗', '🍼', '📷', '🛏️', '🎙️', '🍎', '🪙', '🥅', '🤖', '👑', '📜', '🕹️', '🔀', '🎄', '🎭', '📚', '🎲', '🃏', '🛍️', '🔮', '💎', '🧩', '🖼️', '🎧', '📊', '⛰️', '🎯', '🔄', '🌍', '🏎️', '🎉', '🐾', '🏁', '🎲', '🎀', '🦾', '🦹', '🥇', '🎩', '🧙', '🕰️', '🔮', '🏺', '⛄', '⛸️', '🏰', '✨', '🧢', '📒', '🛒', '👒', '🌟', '🗺️', '💗', '😤', '🎙️', '🍿', '🌿', '📜', '💖', '✂️', '🎠', '🎊', '⚙️', '🛡️', '🌪️', '🔴', '🎙️', '🚀', '🎥', '🖼️', '🧸', '💌', '📷', '🌙', '🎂', '🌕', '🐟', '🌻', '🪜', '⛄', '🏭', '📜', '🔐', '🗝️', '🦋', '🕵️', '🧺', '🎼', '🌠', '🎙️', '🫧', '🥋', '🏮', '🚀', '🫧', '👾', '💡', '🏆', '🔦', '💕', '💌', '🧺', '⛵', '💝', '📫', '💐', '🍨', '🎄', '🌟', '🏮', '🍕', '⛄', '🛋️', '🎁', '🥚', '🎷', '🔭', '🔊', '🐉', '🏺', '🏀', '🖨️', '🦒', '🥊', '🛷', '📬', '🥛', '🎁'];
 const CLUB_FREE = ['🛋️', '🪴', '🧸'];
 const WALLS = ['#81d4fa', '#ce93d8', '#a5d6a7', '#ffcc80', '#f48fb1', '#fff59d', '#90a4ae'];
 function clubSave() { return readSave('gfClubhouse') || { placed: {}, wall: 0 }; }
@@ -9087,7 +9101,7 @@ const LOOK_NAMES = { halloween: 'Halloween', thanks: 'Thanksgiving', xmas: 'Chri
 function lookName(x) { return x.name || LOOK_NAMES[x.id] || x.id; }
 function seasonNow() {
   const forced = (location.search.match(/[?&]season=(\w+)/) || [])[1];
-  if (forced) return SEASONS.find(x => x.id === forced) || null;
+  if (forced) return SEASONS.find(x => x.id === forced.replace(/^xmas(eve|day)$/, 'xmas')) || null;   // 🎄 ?season=xmaseve / xmasday peek at Christmas Eve / Day
   let pick = 'auto'; try { pick = localStorage.getItem('gfCoverLook') || 'auto'; } catch (_) {}   // 🎨 Ben's pick from the Cover look button
   if (pick === 'plain') return null;
   if (pick !== 'auto') { const p = SEASONS.find(x => x.id === pick); if (p) return p; }
@@ -10497,7 +10511,7 @@ function holdStop() {
   document.querySelectorAll('.cover.holding').forEach(c => c.classList.remove('holding'));
 }
 document.getElementById('book').addEventListener('pointerdown', e => {
-  if (cur !== 0 || backMode || endMode || !e.target.closest('.cover') || e.target.closest('.talkBar') || e.target.closest('h1') || e.target.closest('.ci') || e.target.closest('.mfSwitch') || e.target.closest('.tmScroll')) return;
+  if (cur !== 0 || backMode || endMode || !e.target.closest('.cover') || e.target.closest('.talkBar') || e.target.closest('h1') || e.target.closest('.ci') || e.target.closest('.mfSwitch') || e.target.closest('.tmScroll') || e.target.closest('.xmStage')) return;   // 🎄 (not on the Christmas stage's buttons)
   holdStop();
   const cv = e.target.closest('.cover'); cv.classList.add('holding');
   let left = 3;
@@ -12308,7 +12322,7 @@ function openSearch() {
     let q = inp.value.trim().toLowerCase();
     if (/\b(apple music|spotify|youtube music|songs?|tunes|radio|playlist)\b/.test(q)) q = 'music';   // 🎶 'Apple Music' & friends → the music rooms and games
     if (!q) { res.innerHTML = '<div style="text-align:center;opacity:.7">Start typing, like <b>robo</b>, <b>cat</b> or <b>art wall</b>!</div>'; return; }
-    const rooms = crystalRooms().concat([[FOLDER_PAGE(), '📁 Folders'], [BOOTH_PAGE(), '📸 Photo Booth'], [FILES_PAGE(), '💾 Files'], [MAKER_PAGE(), '🛠️ Game Maker'], [1, '📖 Contents'], [GUEST_PAGE(), '📝 Guest Book'], [JOURNAL_PAGE(), "📔 Secret Hunter's Journal"], [LAB_PAGE(), '🧪 Mad Science Lab'], ['STORE', '🛍️ Store'], [STUFFY_PAGE(), '🧸 Stuffy Hospital'], [MAIL_PAGE(), '💌 Mail Room'], [SNAP_PAGE(), '📸 Friends Photo Booth'], [DREAM_PAGE(), '🌙 Dream Room'], [BDAY_PAGE(), '🎂 Birthday Room'], [MOON_PAGE(), '🌕 Full Moon Room'], [FISHY_PAGE(), "🐟 Fishy Friday Shop"], [SUNRISE_PAGE(), '🌅 Sunrise Garden'], [STAIR_PAGE(), '🔢 Staircase Minute'], [SNOW_PAGE(), '❄️ Snow Day Room']])
+    const rooms = crystalRooms().concat([[FOLDER_PAGE(), '📁 Folders'], [BOOTH_PAGE(), '📸 Photo Booth'], [FILES_PAGE(), '💾 Files'], [MAKER_PAGE(), '🛠️ Game Maker'], [1, '📖 Contents'], [GUEST_PAGE(), '📝 Guest Book'], [JOURNAL_PAGE(), "📔 Secret Hunter's Journal"], [LAB_PAGE(), '🧪 Mad Science Lab'], ['STORE', '🛍️ Store'], [STUFFY_PAGE(), '🧸 Stuffy Hospital'], [MAIL_PAGE(), '💌 Mail Room'], [SNAP_PAGE(), '📸 Friends Photo Booth'], [DREAM_PAGE(), '🌙 Dream Room'], [BDAY_PAGE(), '🎂 Birthday Room'], [MOON_PAGE(), '🌕 Full Moon Room'], [FISHY_PAGE(), "🐟 Fishy Friday Shop"], [SUNRISE_PAGE(), '🌅 Sunrise Garden'], [STAIR_PAGE(), '🔢 Staircase Minute'], [SNOW_PAGE(), '❄️ Snow Day Room']].concat(xmOn() ? [[SANTA_PAGE(), '📬 Letter to Santa Robo'], [SANTA_PAGE(), '🎄 Christmas Mailbox'], ['christmasjazz.html', '🎷 Christmas Jazz Lounge']] : []))
       .concat(srSpecials())
       .map(([pg, label]) => { const icon = label.split(' ')[0], name = label.slice(icon.length + 1); return { pg, icon, name, sc: searchScore(q, { name, desc: 'room' }) + 40 + (name === 'Jukebox' && /^(mus|son|tun|jam|lis)/.test(q) ? 300 : 0) }; }).filter(x => x.sc >= 115).sort((a, b) => b.sc - a.sc).slice(0, 4);
     const roomHits = rooms.map(x => `<div class="srHit" ${typeof x.pg === 'string' ? `data-srfile="${x.pg}" data-srname="${escHTML(x.name)}"` : `data-srpage="${x.pg}"`} style="cursor:pointer;padding:6px 10px;margin:4px 0;border-radius:12px;background:#fff3c4;color:#333;font-size:18px">${x.icon} <b>${x.name}</b> <span style="opacity:.6;font-size:14px">(a room in the book)</span></div>`).join('');
@@ -12765,7 +12779,7 @@ document.getElementById('book').addEventListener('pointerup', e => {
 function endHTML() {
   return `<div class="page end"><h2>The End!</h2><p>…or is it? 🤔</p>
     <p>Every game in this book was dreamed up by Ben &amp; his brother.</p>
-    <p>What game will you make next? 🚀 <span class="tropBtn" data-go="${MAKER_PAGE()}">🛠️ Make one!</span></p><div class="pageNum">${GAMES.length + 40}</div></div>`;
+    <p>What game will you make next? 🚀 <span class="tropBtn" data-go="${MAKER_PAGE()}">🛠️ Make one!</span></p><div class="pageNum">${GAMES.length + 41}</div></div>`;
 }
 // ---- 🐣 PET ROOM: a little Gloop-Robo pet that grows every time you play a game from the book (saved in localStorage.gfPet) ----
 const PET_STAGES = [[0, 'Egg', '🥚'], [5, 'Hatchling', '🐣'], [15, 'Baby', '👶'], [40, 'Kid', '🧒'], [80, 'Teen', '😎'], [150, 'GIANT', '🦖'], [300, 'LEGENDARY', '🌟']];
@@ -13753,7 +13767,7 @@ function buddyStart() {
   } catch (_) {}
 }
 
-let PAGES = [coverHTML, contentsHTML, ...GAMES.map((g, i) => () => gameHTML(i)), trophyHTML, puzzleHTML, jukeboxHTML, heroesHTML, clubHTML, jokeHTML, fortuneHTML, aquaHTML, bundleHTML, folderHTML, boothHTML, stickersHTML, doorHTML, labHTML, galaxyHTML, glitchHTML, makerHTML, inkHTML, pitHTML, darkHTML, journalHTML, guestHTML, petRoomHTML, recordsHTML, filesHTML, artHTML, replayHTML, stuffyHTML, mailHTML, snapHTML, dreamHTML, bdayHTML, moonRoomHTML, fishyHTML, sunriseHTML, stairHTML, snowHTML, endHTML];   // the trophy page is worked out fresh each time it's shown
+let PAGES = [coverHTML, contentsHTML, ...GAMES.map((g, i) => () => gameHTML(i)), trophyHTML, puzzleHTML, jukeboxHTML, heroesHTML, clubHTML, jokeHTML, fortuneHTML, aquaHTML, bundleHTML, folderHTML, boothHTML, stickersHTML, doorHTML, labHTML, galaxyHTML, glitchHTML, makerHTML, inkHTML, pitHTML, darkHTML, journalHTML, guestHTML, petRoomHTML, recordsHTML, filesHTML, artHTML, replayHTML, stuffyHTML, mailHTML, snapHTML, dreamHTML, bdayHTML, moonRoomHTML, fishyHTML, sunriseHTML, stairHTML, snowHTML, santaHTML, endHTML];   // the trophy page is worked out fresh each time it's shown
 
 // ---- sounds ----
 let actx = null;
@@ -14580,6 +14594,7 @@ function show(i) {
   sv5AfterShow(i);   // 🐾 the Paw Print Trail, 🎼 the Secret Song in the Jukebox, ⭐ the End page stars
   sv4AfterShow(i);   // 🗝️ a golden key, 🕵️ Agent Mini Max, the 🔐 Vault button
   s8AfterShow(i);   // ✨🔦😴 Midnight Mode 2: the Robo constellation, flashlight smiley stars, goodnight reset
+  xmAfterShow(i);   // 🎄⛄ Christmas: the snow pile, the Christmas Day surprise
 }
 function updateButtons() { prevB.disabled = false; prevB.classList.toggle('off', cur === 0); nextB.disabled = false; nextB.classList.toggle('off', cur === PAGES.length - 1); }
 
@@ -14633,6 +14648,7 @@ nextB.addEventListener('click', () => {
 });
 book.addEventListener('click', e => {
   if (s7Click(e)) return;   // 🐾 pawprints, 🎹 piano strip, 📔 journal buttons
+  if (xmClick(e)) return;   // 🎄📬 Letter to Santa Robo, the Christmas Eve Show, 🖨️ Print lyrics
   if (ulClick(e)) return;   // ⚡ the Ultimate Factory's buttons (and its secret switch in the Files room)
   if (secretsClick(e)) return;   // 🚪 secret door knock, 👀 pals, 🗺️ map scrolls
   if (e.target.closest('[data-lookpick]')) { lookPickOpen(); return; }   // 🎨 Ben's Cover look chooser
@@ -15584,7 +15600,7 @@ function sv4Sparkle(x, y, n) {
 // 🕵️ Agent Mini Max: hides on a different page every day (game pages + rooms, never the cover, Contents, End or a locked page)
 function sv4AgentPages() {
   const out = []; GAMES.forEach((g, k) => { if (!g.secret) out.push(k + 2); });
-  const skip = [GLITCH_PAGE(), MOON_PAGE(), FISHY_PAGE(), SUNRISE_PAGE(), STAIR_PAGE(), SNOW_PAGE()];
+  const skip = [GLITCH_PAGE(), MOON_PAGE(), FISHY_PAGE(), SUNRISE_PAGE(), STAIR_PAGE(), SNOW_PAGE()].concat(xmOn() ? [] : [SANTA_PAGE()]);
   for (let p = TROPHY_PAGE(); p < PAGES.length - 1; p++) if (!skip.includes(p)) out.push(p);
   return out;
 }
@@ -15956,7 +15972,566 @@ function sv5VaultBox() {
   document.head.appendChild(st);
 })();
 
-seasonStart(); birthdayStart(); goldenStart(); weatherStart(); nightCheck();
+// ---- 🎄🎅📬⛄ CHRISTMAS: all of December, every year (Santa Robo's sleigh, the Letter to Santa Robo room, the Christmas Eve Show, carols, the snow pile) ----
+// 🧪 Peek any time: ?season=xmas (December), ?season=xmaseve (Dec 24 show), ?season=xmasday (Dec 25 surprise). ?fakedate=YYYY-MM-DD pretends the date. Peeks and fake dates NEVER save anything.
+const XM_Q = new URLSearchParams(location.search);
+const XM_PEEK = (XM_Q.get('season') || '').toLowerCase();
+const XM_FAKE = /^(\d{4})-(\d{2})-(\d{2})$/.exec(XM_Q.get('fakedate') || '');
+const XM_TEST = !!(XM_PEEK || XM_FAKE);
+function xmNow() { const n = new Date(); if (XM_FAKE) n.setFullYear(+XM_FAKE[1], +XM_FAKE[2] - 1, +XM_FAKE[3]); return n; }
+function xmOn() { if (XM_PEEK) return /^xmas(eve|day)?$/.test(XM_PEEK); return xmNow().getMonth() === 11; }
+function xmDay() { if (XM_PEEK === 'xmaseve') return 24; if (XM_PEEK === 'xmasday') return 25; const n = xmNow(); return n.getMonth() === 11 ? n.getDate() : 12; }
+function xmEve() { return xmOn() && xmDay() === 24; }
+function xmXday() { return xmOn() && xmDay() === 25; }
+function xmKey(d) { d = d || xmNow(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+const xmMem = {};   // peeks keep things here instead of saving
+function xmGet(k) { if (k in xmMem) return xmMem[k]; const v = readSave(k); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+function xmPut(k, v) { xmMem[k] = v; if (!XM_TEST) try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) {} }
+function xmTrophy(id, name) { if (!XM_TEST) secTrophy(id, name); }
+function xmBells(v = 0.022) { [1568, 2093, 1760, 2349, 2093].forEach((f, k) => r5Tone(f, 0.45, v, 'sine', k * 0.11)); }   // a soft little jingle
+const xmEsc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// ---- the drawings: 🎅🤖 Santa Robo (Robo + a Santa hat) and 🦌🐱 Sammy the Red-Nosed Reindeer (brown tabby, black stripes, YELLOW eyes, little antlers, glowing red nose) ----
+function xmRoboG() {
+  return '<line x1="74" y1="24" x2="80" y2="7" stroke="#90a4ae" stroke-width="4"/><circle cx="80" cy="7" r="6" fill="#ff5252"/>'
+    + '<rect x="5" y="42" width="13" height="24" rx="5" fill="#2979ff"/><rect x="82" y="42" width="13" height="24" rx="5" fill="#2979ff"/>'
+    + '<rect x="13" y="21" width="74" height="66" rx="22" fill="#f4f7fb" stroke="#37474f" stroke-width="3"/><rect x="23" y="36" width="54" height="31" rx="12" fill="#1d2836"/>'
+    + '<circle cx="39" cy="51" r="7" fill="#40c4ff"/><circle cx="61" cy="51" r="7" fill="#40c4ff"/><circle cx="41" cy="49" r="2" fill="#fff"/><circle cx="63" cy="49" r="2" fill="#fff"/>'
+    + '<path d="M40 76 Q50 82 60 76" stroke="#37474f" stroke-width="3" fill="none"/>'
+    + '<path d="M17 28 Q22 4 46 2 Q62 2 68 28 Z" fill="#e53935" stroke="#b71c1c" stroke-width="2"/><path d="M30 10 Q14 6 8 20" stroke="#e53935" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="8" cy="22" r="7" fill="#fff"/><rect x="12" y="23" width="60" height="11" rx="5.5" fill="#fff" stroke="#e0e0e0"/>';
+}
+function xmSammyG() {
+  return '<defs><radialGradient id="xmGlow"><stop offset="0" stop-color="#ff5252" stop-opacity=".8"/><stop offset="1" stop-color="#ff5252" stop-opacity="0"/></radialGradient></defs>'
+    + '<path d="M24 46 Q6 40 10 20" stroke="#c98a4a" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M14 33 l6 2 M11 26 l6 1" stroke="#1b1209" stroke-width="3" stroke-linecap="round"/>'
+    + '<g stroke="#b07436" stroke-width="8" stroke-linecap="round"><line x1="34" y1="58" x2="26" y2="76"/><line x1="46" y1="60" x2="46" y2="80"/><line x1="70" y1="60" x2="74" y2="80"/><line x1="82" y1="57" x2="92" y2="74"/></g>'
+    + '<g fill="#3e2410"><circle cx="26" cy="77" r="4"/><circle cx="46" cy="81" r="4"/><circle cx="74" cy="81" r="4"/><circle cx="92" cy="75" r="4"/></g>'
+    + '<ellipse cx="58" cy="48" rx="34" ry="17" fill="#c98a4a" stroke="#4e2f14" stroke-width="2"/>'
+    + '<path d="M40 33 Q44 46 38 60 M52 31 Q56 46 51 64 M64 31 Q68 46 63 64 M76 33 Q79 45 75 60" stroke="#1b1209" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+    + '<path d="M26 46 Q58 60 88 42" stroke="#c62828" stroke-width="4" fill="none"/><circle cx="46" cy="53" r="3.5" fill="#ffd54f" stroke="#8d6e63"/><circle cx="60" cy="56" r="3.5" fill="#ffd54f" stroke="#8d6e63"/><circle cx="74" cy="52" r="3.5" fill="#ffd54f" stroke="#8d6e63"/>'
+    + '<g stroke="#6d4c22" stroke-width="3" stroke-linecap="round" fill="none"><path d="M91 18 L85 3 M88 10 L80 8 M85 3 L83 -6 M85 3 L91 -4"/><path d="M106 17 L112 2 M110 9 L118 7 M112 2 L110 -7 M112 2 L119 -3"/></g>'
+    + '<path d="M86 24 L88 9 L96 19 Z M102 19 L110 9 L111 25 Z" fill="#c98a4a" stroke="#4e2f14" stroke-width="2"/><path d="M89 21 L89.5 13 L93 18 Z M105 18 L109 13 L109 22 Z" fill="#f8bbd0"/>'
+    + '<circle cx="98" cy="35" r="17" fill="#c98a4a" stroke="#4e2f14" stroke-width="2"/>'
+    + '<path d="M93 20 L95 27 M99 19 L99 27 M105 20 L103 27 M82 35 L88 36 M83 41 L88 40" stroke="#1b1209" stroke-width="2.5" stroke-linecap="round"/>'
+    + '<ellipse cx="93" cy="33" rx="4" ry="4.6" fill="#ffd600" stroke="#1b1209" stroke-width="1.2"/><ellipse cx="93.3" cy="33.4" rx="1.3" ry="3.5" fill="#1b1209"/>'
+    + '<ellipse cx="105" cy="33" rx="4" ry="4.6" fill="#ffd600" stroke="#1b1209" stroke-width="1.2"/><ellipse cx="105.3" cy="33.4" rx="1.3" ry="3.5" fill="#1b1209"/>'
+    + '<ellipse cx="106" cy="43" rx="9" ry="6" fill="#f3e0c0"/><circle cx="114" cy="41" r="12" fill="url(#xmGlow)"/><circle cx="114" cy="41" r="4.6" fill="#ff1744" stroke="#b71c1c" stroke-width="1"/><circle cx="112.6" cy="39.6" r="1.3" fill="#fff" opacity=".85"/>'
+    + '<path d="M102 47 Q106 50 110 47" stroke="#4e2f14" stroke-width="1.5" fill="none"/><path d="M110 45 L124 43 M110 47 L124 49" stroke="#4e2f14" stroke-width="1"/>';
+}
+const xmRoboSVG = w => `<svg viewBox="0 0 100 92" width="${w}" height="${w * .92}" aria-label="Santa Robo">${xmRoboG()}</svg>`;
+const xmSammySVG = w => `<svg viewBox="0 -12 130 100" width="${w}" height="${w * 100 / 130}" aria-label="Sammy the Red-Nosed Reindeer">${xmSammyG()}</svg>`;
+const XM_HAT = '<g transform="translate(52 14) rotate(-14)"><path d="M-24 8 Q-10 -24 20 -18 Q6 -8 24 8 Z" fill="#e53935" stroke="#b71c1c" stroke-width="2"/><circle cx="20" cy="-18" r="6" fill="#fff"/><rect x="-28" y="3" width="54" height="10" rx="5" fill="#fff"/></g>';
+const xmFriend = (k, w) => `<svg viewBox="0 -6 100 106" width="${w}" height="${w * 1.06}">${MK_GF_SVG[k]}${XM_HAT}</svg>`;
+function xmSammyFace(w) {   // 🖨️ for the lyric sheet: Sammy's face, big, with a Santa hat (all shapes, no emoji)
+  return `<svg viewBox="0 0 200 200" width="${w}" height="${w}"><path d="M40 92 L46 40 L86 70 Z M160 92 L154 40 L114 70 Z" fill="#c98a4a" stroke="#4e2f14" stroke-width="4"/><path d="M50 80 L53 54 L76 72 Z M150 80 L147 54 L124 72 Z" fill="#f8bbd0"/>
+    <ellipse cx="100" cy="118" rx="68" ry="60" fill="#c98a4a" stroke="#4e2f14" stroke-width="4"/>
+    <path d="M88 64 L92 88 M100 62 L100 90 M112 64 L108 88 M34 112 L52 116 M36 128 L52 126 M166 112 L148 116 M164 128 L148 126" stroke="#1b1209" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="74" cy="112" rx="14" ry="16" fill="#ffd600" stroke="#1b1209" stroke-width="3"/><ellipse cx="126" cy="112" rx="14" ry="16" fill="#ffd600" stroke="#1b1209" stroke-width="3"/>
+    <ellipse cx="74" cy="114" rx="4.5" ry="12" fill="#1b1209"/><ellipse cx="126" cy="114" rx="4.5" ry="12" fill="#1b1209"/><circle cx="69" cy="106" r="3.5" fill="#fff"/><circle cx="121" cy="106" r="3.5" fill="#fff"/>
+    <ellipse cx="100" cy="148" rx="26" ry="18" fill="#f3e0c0"/><path d="M92 138 L108 138 L100 148 Z" fill="#f06292" stroke="#ad1457" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M100 148 V154 M100 154 Q92 162 84 156 M100 154 Q108 162 116 156" stroke="#4e2f14" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M78 146 L30 140 M78 152 L32 156 M122 146 L170 140 M122 152 L168 156" stroke="#4e2f14" stroke-width="2"/>
+    <path d="M46 70 Q60 6 118 14 Q160 22 156 70 Z" fill="#e53935" stroke="#b71c1c" stroke-width="4"/><path d="M80 22 Q40 10 26 44" stroke="#e53935" stroke-width="18" fill="none" stroke-linecap="round"/>
+    <circle cx="25" cy="48" r="14" fill="#fff" stroke="#ddd" stroke-width="2"/><rect x="36" y="60" width="128" height="22" rx="11" fill="#fff" stroke="#ddd" stroke-width="2"/></svg>`;
+}
+function xmSleighSVG() {
+  return `<svg viewBox="0 0 290 118" width="290" height="118">
+    <g transform="translate(36 2) scale(.62)">${xmRoboG()}</g>
+    <rect x="20" y="40" width="16" height="16" rx="2" fill="#43a047"/><rect x="26" y="40" width="4" height="16" fill="#ffd740"/><rect x="88" y="44" width="14" height="14" rx="2" fill="#1e88e5"/><rect x="88" y="49" width="14" height="4" fill="#fff"/>
+    <path d="M8 56 L116 56 Q124 92 92 94 L30 94 Q8 92 8 56 Z" fill="#d32f2f" stroke="#7f0000" stroke-width="3"/><path d="M14 62 L112 62" stroke="#ffd740" stroke-width="3"/>
+    <path d="M30 94 L28 106 M90 94 L92 106" stroke="#ffca28" stroke-width="4"/><path d="M2 106 L116 106 Q134 106 132 90" stroke="#ffca28" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M116 64 Q150 74 186 66" stroke="#8d6e63" stroke-width="2.5" fill="none"/>
+    <g transform="translate(150 20) scale(1.02)">${xmSammyG()}</g></svg>`;
+}
+
+// ---- 🎅 Santa Robo's Sleigh Flyover: every 3–6 minutes (and once soon after the book opens) ----
+const XM_JOKES = [
+  ['What does Santa Robo say when he lands on a roof?', 'Ho ho HOVER! 🛷'],
+  ['Why does Sammy the reindeer have a red nose?', 'He sniffed the hot cocoa too close! ☕'],
+  ['What do snowmen eat for breakfast?', 'Frosted Flakes! ⛄'],
+  ['What do you call a cat on the beach at Christmas?', 'Sandy Claws! 🐱🏖️'],
+  ["What is Santa Robo's favorite snack?", 'Micro-CHIPS and milk! 🍪'],
+  ['Why did the gingerbread man go to the doctor?', 'He was feeling CRUMMY! 🍪'],
+  ['What do elves learn in school?', 'The ELF-abet! 🔤'],
+  ['How does a snowman get around?', 'He rides an ICE-cycle! 🚲'],
+  ['What did the Christmas tree say to the ornament?', 'Quit hanging around! 🎄'],
+  ['What does Sammy sing at Christmas?', 'Feliz Navi-MEOW! 🎶'],
+  ["Why is Santa Robo's sleigh so fast?", 'It has ROBO-tic reindeer power... and one very speedy cat! 🐱'],
+  ['What falls in winter but never gets hurt?', 'Snow! ❄️'],
+];
+let xmSleighT = 0, xmGiftT = 0;
+function xmSleighPlan(first) { clearTimeout(xmSleighT); if (!xmOn()) return; xmSleighT = setTimeout(xmSleighGo, first ? 25000 + Math.random() * 20000 : (180 + Math.random() * 180) * 1000); }
+function xmSleighGo() {
+  if (!xmOn()) return;
+  if (document.hidden || player.classList.contains('open') || document.querySelector('.xmSleigh')) { clearTimeout(xmSleighT); xmSleighT = setTimeout(xmSleighGo, 20000); return; }
+  const s = document.createElement('div'); s.className = 'xmSleigh'; s.dataset.xmsleigh = '1'; s.title = 'Tap Santa Robo for a present!';
+  s.style.top = (6 + Math.random() * 16) + 'vh';
+  s.innerHTML = xmSleighSVG();
+  s.addEventListener('click', e => { e.stopPropagation(); xmDrop(s, e); });
+  document.body.appendChild(s); xmBells(0.018);
+  setTimeout(() => s.remove(), 17000);
+  xmSleighPlan(false);
+}
+function xmDrop(s, e) {
+  if (s.dataset.dropped) return; s.dataset.dropped = '1';
+  const r = s.getBoundingClientRect(), g = document.createElement('div'); g.className = 'xmGift';
+  g.innerHTML = '<svg viewBox="0 0 40 40" width="44" height="44"><rect x="4" y="14" width="32" height="24" rx="3" fill="#e53935" stroke="#7f0000" stroke-width="2"/><rect x="2" y="9" width="36" height="9" rx="2" fill="#ef5350" stroke="#7f0000" stroke-width="2"/><rect x="17" y="9" width="6" height="29" fill="#ffd740"/><path d="M20 9 Q10 0 8 6 Q8 10 20 9 Q30 0 32 6 Q32 10 20 9" fill="#ffd740" stroke="#f9a825" stroke-width="1.5"/></svg>';
+  g.style.left = (r.left + r.width * 0.25) + 'px'; g.style.top = (r.top + r.height * 0.4) + 'px';
+  document.body.appendChild(g); r5Notes([1319, 1175, 1047, 880], 0.09, 0.025, 'sine');
+  requestAnimationFrame(() => requestAnimationFrame(() => { g.style.transform = `translate(${(innerWidth / 2 - r.left - r.width * 0.25 - 22)}px, ${(innerHeight * 0.5 - r.top - r.height * 0.4)}px) rotate(14deg)`; }));
+  setTimeout(() => { g.remove(); xmGift(e && e.isTrusted); }, 1300);
+}
+function xmGift(real) {
+  const sv = xmGet('gfSantaSleigh'); sv.caught = (sv.caught || 0) + 1; xmPut('gfSantaSleigh', sv);
+  if (sv.caught >= 3) xmTrophy('presentCatcher', 'Present Catcher');
+  let html, talk;
+  if (Math.random() < 0.5) {
+    if (real && !XM_TEST) addFish("Santa Robo's sleigh");   // 🐠 only a real tap (never a peek or a test) puts a fish in the tank
+    html = `<div class="xmGBig">🐠</div><b>A new fish!</b><div>Santa Robo dropped a fish into your Aquarium! Go say hi!</div>`; talk = 'Ho ho ho! Beep boop! A new fish for your aquarium!';
+  } else {
+    const [q, a] = XM_JOKES[Math.floor(Math.random() * XM_JOKES.length)];
+    html = `<div class="xmGBig">😂</div><b>A Christmas joke!</b><div>${xmEsc(q)}</div><div class="xmGPunch">${xmEsc(a)}</div>`; talk = q + ' ... ' + a;
+  }
+  document.querySelectorAll('.xmGiftCard').forEach(n => n.remove());
+  const c = document.createElement('div'); c.className = 'xmGiftCard';
+  c.innerHTML = `<div class="xmGIn">${xmRoboSVG(56)}${html}<small>🛷 Presents caught: ${sv.caught}${XM_TEST ? ' · 🧪 peek (nothing saved)' : ''}</small><span class="xmBtn">Yay! 🎁</span></div>`;
+  c.addEventListener('click', () => c.remove()); document.body.appendChild(c);
+  xmBells(); speak(talk, 1.25, 0.95);
+  clearTimeout(xmGiftT); xmGiftT = setTimeout(() => c.remove(), 9000);
+}
+
+// ---- ⛄ Snow Piles Up: a snow pile on the bottom edge of the book grows every day (small on Dec 1, BIG by Dec 25). Tap it for a tiny snowman! ----
+function xmSnowH() { return Math.round(10 + (Math.min(25, Math.max(1, xmDay())) - 1) / 24 * 38); }
+function xmSnowPlace() {
+  let el = document.getElementById('xmSnow');
+  if (!xmOn()) { if (el) el.remove(); return; }
+  const stage = document.querySelector('.stage'), b = document.getElementById('book'); if (!stage || !b) return;
+  if (!el) {
+    el = document.createElement('div'); el.id = 'xmSnow';
+    el.innerHTML = '<svg viewBox="0 0 100 20" preserveAspectRatio="none"><path class="xmPile" d="M0 20 L0 13 Q4 6 9 10 Q14 2 21 8 Q27 3 33 9 Q39 1 46 7 Q52 3 57 9 Q63 4 69 10 Q74 7 78 13 L80 20 Z" fill="#fff" stroke="#cfe3f5" stroke-width=".6" vector-effect="non-scaling-stroke"/><path d="M6 13 Q14 9 22 12 M36 11 Q44 8 52 12" stroke="#d6e9fb" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/></svg>';
+    el.querySelector('.xmPile').addEventListener('click', xmSnowman);
+    stage.appendChild(el);
+  }
+  const h = xmSnowH();
+  el.style.cssText = `left:${b.offsetLeft - 6}px;width:${b.offsetWidth + 12}px;height:${h}px;top:${b.offsetTop + b.offsetHeight - Math.round(h * 0.3)}px`;
+  el.title = `⛄ Day ${Math.min(25, xmDay())} of the snow pile. Tap it!`;
+}
+function xmSnowman(e) {
+  e.stopPropagation();
+  const el = document.getElementById('xmSnow'); if (!el || el.querySelectorAll('.xmMan').length >= 3) return;
+  const r = el.getBoundingClientRect(), x = Math.max(4, Math.min(r.width * 0.74, e.clientX - r.left - 22));
+  const m = document.createElement('div'); m.className = 'xmMan'; m.style.left = x + 'px';
+  m.innerHTML = '<svg viewBox="0 0 60 80" width="46" height="61"><g class="xmArm"><path d="M42 44 L56 30 M52 34 L57 36 M53 33 L52 27" stroke="#6d4c22" stroke-width="3" stroke-linecap="round"/></g><path d="M18 46 L6 38" stroke="#6d4c22" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="62" r="17" fill="#fff" stroke="#b0c4de" stroke-width="2"/><circle cx="30" cy="34" r="13" fill="#fff" stroke="#b0c4de" stroke-width="2"/><rect x="19" y="8" width="22" height="14" rx="2" fill="#263238"/><rect x="14" y="20" width="32" height="5" rx="2" fill="#263238"/><rect x="19" y="16" width="22" height="3" fill="#e53935"/><circle cx="25" cy="32" r="2" fill="#263238"/><circle cx="35" cy="32" r="2" fill="#263238"/><path d="M30 36 L40 39 L30 39 Z" fill="#ff9800"/><path d="M24 41 Q30 45 36 41" stroke="#263238" stroke-width="1.6" fill="none"/><path d="M18 46 Q30 52 42 46 L44 50 Q30 56 16 50 Z" fill="#e53935"/><circle cx="30" cy="58" r="2" fill="#263238"/><circle cx="30" cy="66" r="2" fill="#263238"/></svg><span class="xmHi">Hi!</span>';
+  el.appendChild(m); r5Notes([784, 988, 1175], 0.1, 0.025, 'sine');
+  setTimeout(() => m.classList.add('bye'), 3400); setTimeout(() => m.remove(), 4200);
+}
+
+// ---- 📬 Letter to Santa Robo (a room). Letters are kept in localStorage.gfSantaLetters = { letters: [{ text, sent: 'YYYY-MM-DD', at }] }. The reply comes the NEXT calendar day. ----
+const XM_TOPICS = [   // [words to look for, what Santa Robo says about it]
+  [/\b(robots?|robo|robotic)\b/i, "You wrote about robots! Robots are my FAVORITE thing. (Okay, I might be a tiny bit biased.) Beep boop!"],
+  [/\b(cats?|kitty|kitties|kittens?|sammy)\b/i, "You wrote about cats! Sammy read that part over my shoulder and purred so loud my antenna wiggled."],
+  [/\b(dogs?|puppy|puppies|sparks)\b/i, "You wrote about dogs! Woof! Sparks wagged his tail so fast he swept the whole workshop floor."],
+  [/\b(legos?|blocks?|build|building)\b/i, "You love building things! My elves build all day long, and they say the best builders are the ones who never stop trying."],
+  [/\b(dino|dinos|dinosaurs?|t-?rex|raptors?)\b/i, "Dinosaurs! RAWR! I tried to give Sammy a dinosaur roar lesson, but it came out as a very small MEOW."],
+  [/\b(games?|video ?games?|ipad|switch|xbox|playstation|tablet)\b/i, "You wrote about games! I love games too. My high score in Robo Jump is a secret... because it is very, very low."],
+  [/\b(books?|read|reading|stories|story)\b/i, "Books! Reading is like a sleigh ride for your brain. Whoosh!"],
+  [/\b(bikes?|bicycles?|scooters?|skateboards?)\b/i, "Zoom zoom! I tried riding a bike once, but my wheels and my feet got very confused."],
+  [/\b(balls?|soccer|football|basketball|baseball|hockey)\b/i, "You like sports! Sammy and I play catch with snowballs at the North Pole. He mostly just pounces on them."],
+  [/\b(cars?|trucks?|race|racing|race ?cars?|trains?)\b/i, "Vroom vroom! My sleigh is fast, but it has never won a race against a real race car."],
+  [/\b(space|rockets?|planets?|astronauts?|stars?|moon)\b/i, "Space! When I fly high on Christmas Eve, I wave at the stars. I think one of them waved back!"],
+  [/\b(dragons?)\b/i, "A dragon! I hope it is a friendly dragon. Friendly dragons make the best toasty marshmallows."],
+  [/\b(unicorns?|rainbows?)\b/i, "Unicorns and rainbows! That is the sparkliest thing anyone has written to me all year."],
+  [/\b(candy|cookies?|chocolate|treats?|cake|ice ?cream|cocoa)\b/i, "Yum! Cookies are my favorite fuel. Sammy says I leave crumbs all over the sleigh. He is right."],
+  [/\b(snow|snowman|snowmen|sled|sledding|snowballs?)\b/i, "Snow! I LOVE snow. Did you see the snow piling up at the bottom of your book? It grows every day!"],
+  [/\b(art|paint|painting|draw|drawing|markers?|crayons?|colors?)\b/i, "You like art! The North Pole fridge is FULL of drawings. There is always room for one more."],
+  [/\b(music|songs?|sing|singing|guitar|piano|drums?)\b/i, "Music! Sammy and I sing every night. He sings the meows and I do the beep boops."],
+  [/\b(mom|dad|mommy|daddy|brother|sister|family|grandma|grandpa|nana|papa)\b/i, "You wrote about your family. That is the warmest, coziest part of any letter. Give them a big hug from me!"],
+  [/\b(slime|goo|gloop)\b/i, "Slime! Squishy, gooey, wonderful slime. King Gloop says hello!"],
+  [/\b(stuffy|stuffies|stuffed|plush|teddy|bear)\b/i, "A cuddly friend! Stuffies are the best at keeping secrets and giving hugs."],
+  [/\b(puzzles?|riddles?|mystery|secrets?)\b/i, "Puzzles and secrets! Psst... this book has LOTS of secrets hiding in it."],
+  [/\b(magic|wizard|spells?)\b/i, "Magic! I can't do real magic, but I CAN make a cookie disappear in one second."],
+  [/\b(fish|aquarium|ocean|shark|whale|dolphin)\b/i, "You wrote about sea creatures! I sometimes drop a fish into your Aquarium from my sleigh. Keep watching the sky!"],
+];
+const XM_REPLIES = [
+  "Dear {NAME},\n\nHo ho ho and BEEP BOOP! Your letter landed in my mailbox with a happy little THUNK.\n\n{T}\n\nSammy says hi. His nose is extra glowy today!\n\nMerry Christmas,\nSanta Robo",
+  "Dear {NAME},\n\nI read your letter three times! The first time with my eyes, the second time with my antenna, and the third time out loud to Sammy.\n\n{T}\n\nStay cozy and kind!\nSanta Robo",
+  "Hello, {NAME}!\n\nBeep boop! My letter-reading lights turned bright green when your letter came in. That means it is a GREAT letter.\n\n{T}\n\nYour friend at the North Pole,\nSanta Robo",
+  "Dear {NAME},\n\nSammy found your letter first and sat on it to keep it warm. That's how cats say \"this one is special.\"\n\n{T}\n\nHo ho ho!\nSanta Robo (and Sammy)",
+  "Dear {NAME},\n\nThank you for your wonderful letter! I put it on the Very Important Letters shelf, right next to my oil can and my cocoa mug.\n\n{T}\n\nMerry Christmas from the North Pole!\nSanta Robo",
+  "Hi {NAME}!\n\nIt is snowing here at the North Pole, and I'm wearing my fuzzy hat over my antenna so it doesn't get cold.\n\n{T}\n\nBeep boop, with love,\nSanta Robo",
+  "Dear {NAME},\n\nWhen your letter came, I did my happy robot dance. Sammy watched and then went back to his nap.\n\n{T}\n\nHave a jolly, giggly day!\nSanta Robo",
+  "Dear {NAME},\n\nMy elves gave your letter five gold stars. That is the most stars they have!\n\n{T}\n\nKeep being awesome,\nSanta Robo",
+  "Greetings, {NAME}!\n\nThis is Santa Robo, reporting from my snowy workshop. Your letter made all my gears go round and round with joy.\n\n{T}\n\nMerry Christmas!\nSanta Robo",
+  "Dear {NAME},\n\nI read your letter by the light of Sammy's red nose. It is the best reading lamp in the whole world.\n\n{T}\n\nSee you in the sky!\nSanta Robo",
+  "Dear {NAME},\n\nBeep! Boop! Ho ho ho! (That's how robots laugh when they get a really good letter.)\n\n{T}\n\nWith a big metal hug,\nSanta Robo",
+  "Hello again, {NAME}!\n\nI keep a list of kind kids, and I noticed you spent time writing to a robot at the North Pole. That's a very kind thing to do!\n\n{T}\n\nMerry Christmas,\nSanta Robo",
+  "Dear {NAME},\n\nYour letter flew all the way here on the North Wind. It was a little chilly, so I warmed it up next to the fireplace.\n\n{T}\n\nStay warm!\nSanta Robo",
+  "Dear {NAME},\n\nSammy and I took a break from packing the sleigh to read your letter. He said \"Mrrrow!\" which means \"I like this kid.\"\n\n{T}\n\nHo ho ho,\nSanta Robo",
+  "Hi there, {NAME}!\n\nMy computer brain saved your letter in a special folder called \"Letters That Made Me Smile.\"\n\n{T}\n\nBeep boop, Merry Christmas!\nSanta Robo",
+  "Dear {NAME},\n\nGuess what? I practiced my sleigh flying today and only bumped into ONE cloud. Then your letter arrived and made it the best day ever!\n\n{T}\n\nYour pal,\nSanta Robo",
+  "Dear {NAME},\n\nThe North Pole Post Office rang a little bell when your letter came. Ding ding! That's the special-letter bell.\n\n{T}\n\nJingle jingle,\nSanta Robo",
+  "Dear {NAME},\n\nI wanted to write back right away, so I typed super fast with all ten of my robot fingers.\n\n{T}\n\nHave a magical December!\nSanta Robo",
+  "Hello {NAME}!\n\nThe reindeer were jealous that Sammy got to read your letter first. So I read it to them too. They cheered!\n\n{T}\n\nMerry Christmas from all of us,\nSanta Robo",
+  "Dear {NAME},\n\nI polished my shiny head and put on my best Santa hat just to write back to you.\n\n{T}\n\nWith love and a beep boop,\nSanta Robo",
+];
+const XM_STOP = new Set('about after again also because been before being could dear does doing from have here into just like love made make many more much please really robo santa some than thank thanks that their them then there these they thing things this very want wants what when where which while will wish wishes with would your yours christmas letter'.split(' '));
+function xmReply(text) {
+  const t = String(text || '');
+  const hits = XM_TOPICS.map(x => { const m = x[0].exec(t); return m ? [m.index, x[1]] : null; }).filter(Boolean).sort((a, b) => a[0] - b[0]).slice(0, 2).map(x => x[1]);
+  let T = hits.join(' ');
+  if (!T) {
+    const words = (t.toLowerCase().match(/[a-z]{5,12}/g) || []).filter(w => !XM_STOP.has(w) && w !== PN().toLowerCase());
+    T = words.length ? `You wrote the word "${words.sort((a, b) => b.length - a.length)[0]}" in your letter, and I think that's a wonderful word. My antenna wiggled when I read it!` : 'I read every single word of your letter, and my antenna wiggled the whole time!';
+  }
+  return XM_REPLIES[gRoboHash(t) % XM_REPLIES.length].replace(/\{NAME\}/g, PN()).replace('{T}', T);
+}
+let xmWriting = false, xmDraft = null;
+function xmLetters() { const s = xmGet('gfSantaLetters'); return Array.isArray(s.letters) ? s.letters.filter(l => l && typeof l.text === 'string' && typeof l.sent === 'string') : []; }
+function xmReady(l) { return xmKey() > l.sent; }
+function xmMailbox(up) {
+  return `<svg class="xmBox ${up ? 'up' : ''}" viewBox="0 0 120 150" width="120" height="150"><rect x="54" y="78" width="12" height="70" fill="#6d4c41"/><path d="M14 40 Q14 14 46 14 L84 14 Q106 14 106 40 L106 84 L14 84 Z" fill="#d32f2f" stroke="#7f0000" stroke-width="3"/>
+    <path d="M14 40 Q14 22 30 18 L30 84 L14 84 Z" fill="#b71c1c"/><rect x="40" y="38" width="44" height="8" rx="4" fill="#7f0000"/><path d="M10 40 Q10 8 46 8 L84 8 Q112 8 110 40 Q100 30 60 32 Q20 30 10 40 Z" fill="#fff"/>
+    <g class="xmFlag"><rect x="104" y="42" width="5" height="34" fill="#9e9e9e"/><rect x="104" y="42" width="16" height="11" fill="#ffd740" stroke="#f9a825"/></g><text x="60" y="72" font-size="13" text-anchor="middle" fill="#fff" font-family="Comic Sans MS,sans-serif" font-weight="bold">NORTH POLE</text></svg>`;
+}
+function xmRoomInner() {
+  const L = xmLetters(), last = L[L.length - 1];
+  const tag = XM_TEST ? '<div class="xmPeek">🧪 Peek mode: nothing gets saved</div>' : '';
+  if (!last || xmWriting) {
+    const def = `Dear Santa Robo,\n\n\n\nLove,\n${PN()}`;
+    return `<div class="xmRow"><div class="xmPaper"><textarea id="xmLetter" maxlength="700" aria-label="Your letter to Santa Robo">${xmEsc(xmDraft !== null ? xmDraft : def)}</textarea></div><div class="xmSide">${xmMailbox(false)}<div class="xmTip">Write your wishes!<br>Santa Robo writes back <b>tomorrow</b>. 🌙</div></div></div>
+      <div class="xmBtns"><span class="xmBtn go" data-xmsend="1">📮 Send it!</span><span class="xmBtn" data-xmprint="draft">🖨️ Print</span>${last ? '<span class="xmBtn" data-xmback="1">↩️ Back</span>' : ''}</div><div class="xmSay"></div>${tag}`;
+  }
+  const letter = `<div class="xmOld"><b>Your letter:</b><div>${xmEsc(last.text)}</div></div>`;
+  if (!xmReady(last)) return `<div class="xmRow"><div class="xmWait">📬 Your letter is in Santa Robo's mailbox!<br>He'll write back <b>tomorrow</b>.<br>Come back after you sleep! 🌙${letter}</div><div class="xmSide">${xmMailbox(true)}</div></div>
+      <div class="xmBtns"><span class="xmBtn" data-xmprint="last">🖨️ Print my letter</span><span class="xmBtn" data-xmnew="1">✏️ Write another letter</span></div>${tag}`;
+  return `<div class="xmReply"><div class="xmRHead">${xmRoboSVG(54)}<b>✉️ Santa Robo wrote back!</b>${xmSammySVG(70)}</div><div class="xmRText">${xmEsc(xmReply(last.text))}</div>${letter}</div>
+      <div class="xmBtns"><span class="xmBtn go" data-xmread="1">🔊 Read it to me</span><span class="xmBtn" data-xmprint="last">🖨️ Print letter + reply</span><span class="xmBtn" data-xmnew="1">✏️ New letter</span></div>${tag}`;
+}
+function santaHTML() {
+  const n = SANTA_PAGE() + 1;
+  if (!xmOn()) {
+    const d = xmNow(), days = Math.ceil((new Date(d.getFullYear(), 11, 1) - new Date(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5);
+    return `<div class="page xmRoom shut"><h2>📬 Santa Robo's Mailbox</h2><div class="xmShut">${xmMailbox(false)}<p>Santa Robo's mailbox opens in <b>December</b>! ⛄${days > 0 ? `<br>Only <b>${days} day${days === 1 ? '' : 's'}</b> to go!` : ''}</p></div><div class="pageNum">${n}</div></div>`;
+  }
+  return `<div class="page xmRoom" data-xmroom="1"><h2>📬 Letter to Santa Robo</h2><div class="xmIn">${xmRoomInner()}</div><div class="pageNum">${n}</div></div>`;
+}
+function xmRefresh() { const el = book.querySelector('.page.top .xmIn'); if (el) el.innerHTML = xmRoomInner(); }
+function xmSend() {
+  const ta = document.getElementById('xmLetter'); if (!ta) return;
+  const text = ta.value.replace(/\r/g, '').slice(0, 700), core = text.replace(/dear santa robo,?/i, '').replace(/love,?/i, '').replace(PN(), '').trim();
+  const say = book.querySelector('.xmSay');
+  if (core.length < 2) { if (say) say.textContent = '✏️ Write a wish first!'; beep(330, 0.1, 'sine', 0.04); return; }
+  const env = document.createElement('div'); env.className = 'xmEnv';
+  env.innerHTML = '<svg viewBox="0 0 60 40" width="60" height="40"><rect x="2" y="2" width="56" height="36" rx="4" fill="#fff8e1" stroke="#8d6e63" stroke-width="2"/><path d="M2 4 L30 24 L58 4" stroke="#8d6e63" stroke-width="2" fill="none"/><circle cx="30" cy="24" r="5" fill="#e53935"/></svg>';
+  const pg = book.querySelector('.page.top'), box = pg && pg.querySelector('.xmBox'); if (!pg || !box) return;
+  const pr = pg.getBoundingClientRect(), ar = ta.getBoundingClientRect(), br = box.getBoundingClientRect(), sc = pr.width / pg.offsetWidth || 1;
+  env.style.left = (ar.left - pr.left) / sc + ar.width / sc / 2 - 30 + 'px'; env.style.top = (ar.top - pr.top) / sc + 40 + 'px'; pg.appendChild(env);
+  ta.disabled = true;
+  requestAnimationFrame(() => requestAnimationFrame(() => { env.style.left = (br.left - pr.left) / sc + 30 + 'px'; env.style.top = (br.top - pr.top) / sc + 36 + 'px'; env.style.transform = 'scale(.4) rotate(-12deg)'; env.style.opacity = '.2'; }));
+  setTimeout(() => {
+    box.classList.add('up'); xmBells();
+    const s = xmGet('gfSantaLetters'), L = xmLetters(); L.push({ text, sent: xmKey(), at: Date.now() }); s.letters = L.slice(-20); xmPut('gfSantaLetters', s);
+    xmTrophy('dearSantaRobo', 'Dear Santa Robo');
+    xmWriting = false; xmDraft = null; speak('Your letter is on its way to Santa Robo! He will write back tomorrow!', 1.25, 0.95);
+  }, 1100);
+  setTimeout(() => { env.remove(); xmRefresh(); }, 2200);
+}
+function xmPrint(which) {
+  const L = xmLetters(), last = L[L.length - 1];
+  let text = '', reply = '';
+  if (which === 'draft') { const ta = document.getElementById('xmLetter'); text = ta ? ta.value : ''; }
+  else if (last) { text = last.text; if (xmReady(last)) reply = xmReply(last.text); }
+  xfPrint(`<div class="xmSheet"><div class="xmSheetIn"><div class="xmSTop">${xmRoboSVG(70)}<h1>A Letter to Santa Robo</h1>${xmSammySVG(90)}</div>
+    <div class="xmSLetter">${xmEsc(text)}</div>
+    ${reply ? `<h2>Santa Robo wrote back!</h2><div class="xmSReply">${xmEsc(reply)}</div>` : ''}
+    <div class="xmSFoot">The North Pole · December ${xmNow().getFullYear()}</div></div></div>`, '');
+}
+function xmClick(e) {
+  const t = e.target, d = k => t.closest('[data-' + k + ']');
+  if (d('xmshow')) { xmShowSing(); return true; }
+  if (d('xmsurprise')) { xmSurprise(); return true; }
+  const lp = d('xmlyrics'); if (lp) { xmLyricsPrint(+lp.dataset.xmlyrics); return true; }
+  if (!t.closest('.xmRoom')) return !!t.closest('.xmStage .xmBtn');
+  if (d('xmsend')) xmSend();
+  else if (d('xmprint')) xmPrint(d('xmprint').dataset.xmprint);
+  else if (d('xmnew')) { xmWriting = true; xmDraft = null; beep(880, 0.06); xmRefresh(); }
+  else if (d('xmback')) { xmWriting = false; xmDraft = null; beep(660, 0.06); xmRefresh(); }
+  else if (d('xmread')) { const L = xmLetters(), l = L[L.length - 1]; if (l) speak(xmReply(l.text).replace(/\n+/g, ' '), 1.15, 0.95); }
+  return true;   // taps inside the room never flip the page
+}
+book.addEventListener('input', e => { if (e.target && e.target.id === 'xmLetter') xmDraft = e.target.value; });
+
+// ---- 🎄 The Christmas Eve Show (Dec 24) and 🎁 the Merry Christmas surprise (Dec 25), right on the cover ----
+function xmCountTxt() {
+  const n = xmNow(); let goal;
+  if (XM_PEEK === 'xmaseve' && !(n.getMonth() === 11 && n.getDate() === 24)) { goal = new Date(n); goal.setDate(goal.getDate() + 1); goal.setHours(7, 0, 0, 0); }   // peeking: pretend today is Christmas Eve
+  else goal = new Date(n.getFullYear(), 11, 25, 7, 0, 0);
+  const m = Math.max(0, Math.round((goal - n) / 60000)), h = Math.floor(m / 60), mm = m % 60;
+  return m <= 0 ? '🎁 It\'s Christmas morning!' : `⏰ <b>${h}</b> hour${h === 1 ? '' : 's'} and <b>${mm}</b> minute${mm === 1 ? '' : 's'} until Christmas morning!`;
+}
+function xmCoverHTML() {
+  if (!xmOn()) return '';
+  if (xmEve()) return `<div class="xmStage"><div class="xmCurtain l"></div><div class="xmCurtain r"></div><div class="xmCast">${xmFriend('gf:pinkrobo', 46)}${xmRoboSVG(58)}${xmSammySVG(84)}${xmFriend('gf:sparks', 46)}${xmFriend('gf:dusty', 46)}</div>
+    <div class="xmStageTitle">🎄 The Christmas Eve Show! 🎄</div><div class="jbLyrics"></div><span class="xmBtn go" data-xmshow="1">🎤 Start the show!</span><div class="xmCount" data-xmcount="1">${xmCountTxt()}</div></div>`;
+  if (xmXday()) return `<div class="xmStage xmDayStage"><div class="xmCast wave">${xmFriend('gf:pinkrobo', 46)}${xmRoboSVG(58)}${xmSammySVG(84)}${xmFriend('gf:sparks', 46)}${xmFriend('gf:dusty', 46)}</div>
+    <div class="xmStageTitle">🎁 MERRY CHRISTMAS, ${PNUH()}! 🎁</div><span class="xmBtn go" data-xmsurprise="1">🎁 Open your surprise!</span></div>`;
+  const d = xmDay();
+  return d < 24 ? `<div class="xmSleeps">🎄 ${25 - d} sleep${25 - d === 1 ? '' : 's'} until Christmas!</div>` : '';
+}
+function xmSammyIdx() { return JUKE.findIndex(t => t.name === 'Sammy the Red-Nosed Reindeer'); }
+function xmShowSing() {
+  const id = 'g' + xmSammyIdx(); if (jb && jb.id === id) { jbStop(); return; }
+  voiceWake(); jbPlay(id);
+  const b = book.querySelector('[data-xmshow]'); if (b) b.textContent = '⏹ Stop the show';
+}
+function xmSurprise() {
+  if (document.querySelector('.xmParty')) return;
+  const P = document.createElement('div'); P.className = 'xmParty';
+  const C = ['#e53935', '#43a047', '#ffd740', '#fff', '#40c4ff', '#f48fb1'];
+  let conf = ''; for (let j = 0; j < 46; j++) conf += `<i style="left:${(j * 37) % 100}%;background:${C[j % C.length]};animation-duration:${7 + (j % 5)}s;animation-delay:-${(j * 0.6) % 7}s;transform:rotate(${j * 23}deg)"></i>`;
+  P.innerHTML = `<div class="xmConf">${conf}</div><div class="xmPCard"><h2>🎄 Merry Christmas, ${PNH()}! 🎁</h2><div class="xmPCast">${xmRoboSVG(60)}${xmSammySVG(86)}${xmFriend('gf:pinkrobo', 48)}${xmFriend('gf:sparks', 48)}${xmFriend('gf:dusty', 48)}</div>
+    <div class="xmMsgs"><div><b>🎅 Santa Robo:</b> Beep boop! Thank you for helping me all December. Merry Christmas!</div><div><b>🦌 Sammy:</b> Purr-ry Christmas! My nose is glowing just for you!</div>
+    <div><b>💗 Pink Robo:</b> I hope your day is full of hugs and giggles!</div><div><b>🐶 Sparks:</b> Woof woof! Best. Christmas. EVER!</div><div><b>🧹 Dusty:</b> I made the whole book sparkly-clean for you. Merry Christmas!</div>
+    <div><b>🤖 Mini Robo:</b> From all your Game Factory friends: we love you!</div></div><span class="xmBtn go">Merry Christmas! 🎉</span></div>`;
+  P.addEventListener('click', e => { if (e.target.closest('.xmBtn') || e.target === P) P.remove(); });
+  document.body.appendChild(P); xmBells(0.025);
+  speak(`Merry Christmas, ${PN()}! From Santa Robo, Sammy, and all your Game Factory friends!`, 1.25, 0.95);
+}
+function xmAfterShow(i) {
+  xmSnowPlace();
+  if (i === 0 && xmXday() && !backMode && !endMode) {
+    const s = xmGet('gfXmasSurprise'), y = String(xmNow().getFullYear());
+    if (s.seen !== y) { s.seen = y; xmPut('gfXmasSurprise', s); setTimeout(() => { if (cur === 0 && !player.classList.contains('open')) xmSurprise(); }, 1500); }
+  }
+}
+
+// ---- 🎶 Christmas Carols (public domain words + melodies) and 🐱 Feliz Navimeow (Ben's own song), in the Jukebox only in December ----
+// mel strings: "G4:2 E4:2 -:2" = note : how many steps (a step is an eighth note). The steps after a note hold it (0); '-' is a rest (-1).
+function xmMel(str) {
+  const out = []; str.trim().split(/\s+/).forEach(tk => {
+    const [n, l] = tk.split(':'), len = +l || 1, m = /^([A-G])(#|b)?(\d)$/.exec(n);
+    if (!m) { for (let k = 0; k < len; k++) out.push(-1); return; }
+    out.push(12 * (+m[3] + 1) + { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }[m[1]] + (m[2] === '#' ? 1 : m[2] === 'b' ? -1 : 0));
+    for (let k = 1; k < len; k++) out.push(0);
+  });
+  return out;
+}
+const XM_JB = {
+  jb1: 'G3:2 E4:2 D4:2 C4:2 G3:4 -:2 G3:2', jb2: 'G3:2 E4:2 D4:2 C4:2 A3:6 A3:2', jb3: 'A3:2 F4:2 E4:2 D4:2 B3:8', jb4: 'G4:2 G4:2 F4:2 D4:2 E4:6 G3:2',
+  jb5: 'G3:2 E4:2 D4:2 C4:2 G3:6 G3:2', jb7: 'A3:2 F4:2 E4:2 D4:2 G4:2 G4:2 G4:2 G4:2', jb8: 'A4:2 G4:2 F4:2 D4:2 C4:4 G4:4',
+  ch1: 'E4:2 E4:2 E4:4 E4:2 E4:2 E4:4', ch2: 'E4:2 G4:2 C4:3 D4:1 E4:8', ch3: 'F4:2 F4:2 F4:3 F4:1 F4:2 E4:2 E4:2 E4:1 E4:1', ch4: 'E4:2 D4:2 D4:2 E4:2 D4:4 G4:4', ch8: 'G4:2 G4:2 F4:2 D4:2 C4:8' };
+const XM_DH = { a: 'G4:3 F4:1 E4:2 D4:2 C4:2 D4:2 E4:2 C4:2', fa: 'D4:1 E4:1 F4:1 D4:1 E4:3 D4:1 C4:2 B3:2 C4:4', don: 'D4:3 E4:1 F4:2 D4:2 E4:3 F4:1 G4:2 D4:2',
+  fa2: 'E4:1 F#4:1 G4:2 A4:1 B4:1 C5:2 B4:2 A4:2 G4:4', fa3: 'A4:1 A4:1 A4:1 A4:1 G4:3 F4:1 E4:2 D4:2 C4:4' };
+const XM_WW = ['D4:2 G4:2 G4:1 A4:1 G4:1 F#4:1 E4:2 E4:2', 'E4:2 A4:2 A4:1 B4:1 A4:1 G4:1 F#4:2 D4:2', 'D4:2 B4:2 B4:1 C5:1 B4:1 A4:1 G4:2 E4:2', 'D4:1 D4:1 E4:2 A4:2 F#4:2 G4:4',
+  'D4:2 G4:2 G4:2 G4:2 F#4:4', 'F#4:2 G4:2 F#4:2 E4:2 D4:4', 'A4:2 B4:2 A4:1 A4:1 G4:1 G4:1 D5:2 D4:2', 'D4:1 D4:1 E4:2 A4:2 F#4:2 G4:4'];
+const XM_UH = { up: 'G4:2 G4:1 A4:1 G4:2 E4:1 D4:1 C4:2 E4:2 G4:4', out: 'A4:2 A4:2 G4:2 E4:2 D4:2 G4:2 G4:4', all: 'A4:2 A4:1 A4:1 G4:2 E4:1 E4:1 D4:2 G4:2 C4:4',
+  ho1: 'F4:2 F4:2 A4:4 G4:2 G4:1 G4:1 E4:4', ho2: 'D4:2 F4:2 F4:4 E4:2 G4:1 G4:1 C4:2 E4:2', click: 'G4:2 G4:1 A4:1 G4:2 E4:2 F4:2 G4:2 A4:4', nick: 'G4:2 G4:1 A4:1 G4:2 E4:1 E4:1 D4:2 G4:2 C4:4' };
+// 🐱 Feliz Navimeow: an ORIGINAL bouncy Latin-pop tune in G major (not the real "Feliz Navidad" melody), 120 bpm, strummed nylon guitar + bass + shaker
+const XM_FN = { a1: '-:2 D4:1 G4:1 B4:2 D5:2 E5:4 C5:2 -:2', a2: '-:2 D4:1 F#4:1 A4:2 C5:2 B4:4 G4:2 -:2', a3: '-:2 E4:1 G4:1 B4:2 E5:2 E5:2 D5:1 C5:1 G4:2 -:2',
+  a4: 'A4:1 A4:1 F#4:1 A4:1 D5:2 C5:2 B4:2 A4:1 G4:1 G4:4', v5: 'G4:1 G4:1 B4:1 D5:1 D5:2 B4:2 C5:1 C5:1 E5:1 C5:1 G4:4', v6: 'A4:1 A4:1 A4:1 F#4:1 A4:1 C5:1 B4:1 A4:1 G4:1 G4:1 B4:1 D5:1 D5:2 G4:2',
+  a7: '-:2 E4:1 G4:1 B4:2 D5:2 E5:4 C5:2 -:2', m8: 'D5:2 -:2 C5:2 -:2 B4:2 A4:2 G4:4', t13: 'B4:1 B4:1 A4:1 G4:1 B4:1 D5:1 D5:2 C5:1 C5:1 C5:1 E5:1 D5:1 C5:1 A4:2',
+  t14: 'A4:1 A4:1 A4:1 C5:1 B4:1 A4:1 F#4:2 G4:1 B4:1 D5:2 B4:2 G4:2', e16: 'A4:1 A4:1 B4:1 C5:1 D5:2 F#4:2 B4:2 D5:2 G5:2 -:2' };
+const XM_CAROLS = [
+  { icon: '🔔', name: 'Jingle Bells', carol: 1, legato: 1, step: 0.15, wave: 'triangle', vol: 0.05,
+    words: ['Dashing through the snow,', 'In a one-horse open sleigh,', "O'er the fields we go,", 'Laughing all the way!', 'Bells on bobtail ring,', 'Making spirits bright,', 'What fun it is to ride and sing', 'A sleighing song tonight! Oh!',
+      'Jingle bells, jingle bells,', 'Jingle all the way!', 'Oh, what fun it is to ride', 'In a one-horse open sleigh, hey!', 'Jingle bells, jingle bells,', 'Jingle all the way!', 'Oh, what fun it is to ride', 'In a one-horse open sleigh!'],
+    mel: xmMel([XM_JB.jb1, XM_JB.jb2, XM_JB.jb3, XM_JB.jb4, XM_JB.jb5, XM_JB.jb2, XM_JB.jb7, XM_JB.jb8, XM_JB.ch1, XM_JB.ch2, XM_JB.ch3, XM_JB.ch4, XM_JB.ch1, XM_JB.ch2, XM_JB.ch3, XM_JB.ch8].join(' ')) },
+  { icon: '🎄', name: 'Deck the Halls', carol: 1, legato: 1, step: 0.2, wave: 'triangle', vol: 0.05,
+    words: ['Deck the halls with boughs of holly,', 'Fa la la la la, la la la la.', "'Tis the season to be jolly,", 'Fa la la la la, la la la la.', 'Don we now our gay apparel,', 'Fa la la, la la la, la la la.', 'Troll the ancient Yuletide carol,', 'Fa la la la la, la la la la.'],
+    mel: xmMel([XM_DH.a, XM_DH.fa, XM_DH.a, XM_DH.fa, XM_DH.don, XM_DH.fa2, XM_DH.a, XM_DH.fa3].join(' ')) },
+  { icon: '🎁', name: 'We Wish You a Merry Christmas', carol: 1, legato: 1, step: 0.21, lineSteps: 12, wave: 'triangle', vol: 0.05,
+    words: ['We wish you a merry Christmas,', 'We wish you a merry Christmas,', 'We wish you a merry Christmas,', 'And a happy New Year!', 'Good tidings we bring', 'To you and your kin;', 'Good tidings for Christmas', 'And a happy New Year!'],
+    mel: xmMel(XM_WW.join(' ')) },
+  { icon: '🏠', name: 'Up on the Housetop', carol: 1, legato: 1, step: 0.2, wave: 'triangle', vol: 0.05,
+    words: ['Up on the housetop, reindeer pause,', 'Out jumps good old Santa Claus;', 'Down through the chimney with lots of toys,', "All for the little ones' Christmas joys.", "Ho, ho, ho! Who wouldn't go?", "Ho, ho, ho! Who wouldn't go?", 'Up on the housetop, click, click, click,', 'Down through the chimney with good Saint Nick!'],
+    mel: xmMel([XM_UH.up, XM_UH.out, XM_UH.up, XM_UH.all, XM_UH.ho1, XM_UH.ho2, XM_UH.click, XM_UH.nick].join(' ')) },
+  { icon: '🐱', name: 'Feliz Navimeow', carol: 1, legato: 1, step: 0.25, wave: 'triangle', vol: 0.05, guitar: 1,
+    strum: [[43, 47, 50, 55, 59, 67], [48, 52, 55, 60, 64], [50, 57, 62, 66], [43, 47, 50, 55, 59, 67], [40, 47, 52, 55, 59, 64], [48, 52, 55, 60, 64], [50, 57, 62, 66], [43, 47, 50, 55, 59, 67]],
+    strumBass: [31, 36, 38, 31, 28, 36, 38, 31],
+    words: ['Feliz Navimeow!', 'Feliz Navimeow!', 'Feliz Navimeow!', 'A happy cat Christmas to you!', 'Snow on my whiskers, a bow on my tail,', "I'm playing in the wrapping paper, purring without fail!", 'Feliz Navimeow!', 'Meow, meow, meow!',
+      'Hang up the stockings, but leave one for me,', "I'll take a cozy nap beneath the twinkly tree!", 'Feliz Navimeow!', 'Feliz Navimeow!', 'Tuna for dinner and cookies for Santa Robo,', 'Sammy and Robo say "¡Feliz Navidad!"', 'Feliz Navimeow!', 'Meowy Christmas, everyone! MEOW!'],
+    mel: xmMel([XM_FN.a1, XM_FN.a2, XM_FN.a3, XM_FN.a4, XM_FN.v5, XM_FN.v6, XM_FN.a7, XM_FN.m8, XM_FN.v5, XM_FN.v6, XM_FN.a3, XM_FN.a2, XM_FN.t13, XM_FN.t14, XM_FN.a3, XM_FN.e16].join(' ')) },
+];
+if (xmOn()) { JUKE.push(...XM_CAROLS); JOKES.push(...XM_JOKES); }   // 🎶 December only (and 😂 the Joke Machine knows Christmas jokes too)
+// 🎸 a strummed nylon guitar for songs with guitar: 1 (each string a few ms apart, through a soft lowpass), a soft bass on beat 1, a light shaker
+let xmNoise = null;
+function xmPluck(a, m, at, v, dur) {
+  try {
+    const f = a.createBiquadFilter(), g = a.createGain(); f.type = 'lowpass'; f.frequency.value = 1700; f.Q.value = 0.6;
+    g.gain.setValueAtTime(0.0001, at); g.gain.linearRampToValueAtTime(v, at + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    f.connect(g); g.connect(a.destination);
+    [['triangle', 1], ['sawtooth', 0.35]].forEach(([w, lv]) => { const o = a.createOscillator(), og = a.createGain(); o.type = w; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12); og.gain.value = lv; o.connect(og); og.connect(f); o.start(at); o.stop(at + dur + 0.05); });
+  } catch (_) {}
+}
+function xmShaker(a, at, v) {
+  try {
+    if (!xmNoise) { xmNoise = a.createBuffer(1, Math.floor(a.sampleRate * 0.08), a.sampleRate); const d = xmNoise.getChannelData(0); for (let k = 0; k < d.length; k++) d[k] = Math.random() * 2 - 1; }
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = xmNoise; f.type = 'highpass'; f.frequency.value = 6500;
+    g.gain.setValueAtTime(v, at); g.gain.exponentialRampToValueAtTime(0.0001, at + 0.06); s.connect(f); f.connect(g); g.connect(a.destination); s.start(at); s.stop(at + 0.08);
+  } catch (_) {}
+}
+function xmGuitar(T, k, at, stepDur) {   // k = which step (2 steps a beat, 8 steps a bar): down strum on every beat, a quick soft up strum on the "and"
+  const a = audio(); if (!a) return;
+  const bar = Math.floor(k / 8) % T.strum.length, ch = T.strum[bar];
+  if (k % 2 === 0) ch.forEach((m, s) => xmPluck(a, m, at + s * 0.012, 0.016, stepDur * 2.2));
+  else ch.slice(-4).reverse().forEach((m, s) => xmPluck(a, m, at + s * 0.008, 0.009, stepDur * 1.2));
+  if (k % 8 === 0) jbNote(T.strumBass[bar], at, stepDur * 3.5, 'sine', 0.09);
+  xmShaker(a, at, k % 2 ? 0.018 : 0.01);
+}
+
+// ---- 🖨️ Print lyrics: a one-page lyric sheet for every Jukebox song with words ----
+function xmLyricsPrint(i) {
+  const T = JUKE[i]; if (!T || !T.words) return;
+  const n = T.words.length, two = n > 10;
+  xfPrint(`<div class="xmSheet xmLyr"><div class="xmSheetIn"><div class="xmLTop">${xmSammyFace(two ? 150 : 180)}<div><h1>${xmEsc(T.name)}</h1><div class="xmSing">Sing along!</div></div></div>
+    <div class="xmLWords ${two ? 'two' : ''}">${T.words.map(w => `<p>${xmEsc(w)}</p>`).join('')}</div>
+    <div class="xmSFoot">From the Jukebox in The Game Factory · Merry Christmas!</div></div></div>`, '');
+}
+function xmLyricsRow() {
+  const list = JUKE.map((t, i) => [t, i]).filter(([t]) => t.words); if (!list.length) return '';
+  return `<div class="xmLyrRow"><span class="xmLyrLbl">🖨️ Print lyrics:</span>${list.map(([t, i]) => `<span class="xmLyrBtn" data-xmlyrics="${i}" title="Print the words: ${xmEsc(t.name)}">${t.icon}</span>`).join('')}</div>`;
+}
+
+// ---- 🎄 styles ----
+(() => {
+  const st = document.createElement('style');
+  st.textContent = `
+  .xmSleigh { position: fixed; left: 0; z-index: 9000; cursor: pointer; animation: xmFly 16s linear forwards; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
+  .xmSleigh svg { display: block; }
+  #player.open ~ .xmSleigh { display: none; }
+  @keyframes xmFly { 0% { transform: translate(-320px, 0) } 25% { transform: translate(calc(25vw - 240px), -14px) } 50% { transform: translate(calc(50vw - 160px), 8px) } 75% { transform: translate(calc(75vw - 80px), -10px) } 100% { transform: translate(calc(100vw + 40px), 0) } }
+  .xmGift { position: fixed; z-index: 9001; transition: transform 1.2s cubic-bezier(.45,.05,.6,1); pointer-events: none; }
+  .xmGiftCard { position: fixed; inset: 0; z-index: 9002; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.25); }
+  .xmGIn { background: linear-gradient(160deg, #fff, #ffebee); border: 6px solid #c62828; outline: 4px dashed #2e7d32; outline-offset: -14px; border-radius: 24px; padding: 18px 26px; max-width: 360px; text-align: center; font: 18px "Comic Sans MS", "Chalkboard SE", sans-serif; color: #333; animation: pop .4s; }
+  .xmGIn b { display: block; font-size: 22px; color: #c62828; margin: 4px 0; } .xmGIn small { display: block; margin: 8px 0; color: #777; } .xmGBig { font-size: 40px; }
+  .xmGPunch { margin-top: 6px; font-weight: bold; color: #2e7d32; }
+  .xmBtn { display: inline-block; margin: 4px; padding: 7px 14px; border-radius: 999px; background: #fff; color: #b71c1c; border: 3px solid #c62828; font-weight: bold; font-size: 16px; cursor: pointer; user-select: none; }
+  .xmBtn.go { background: linear-gradient(135deg, #e53935, #2e7d32); color: #fff; border-color: #fff; }
+  #xmSnow { position: absolute; z-index: 5; pointer-events: none; }
+  body:has(#xmSnow) #tocBtn { position: relative; z-index: 2; }   /* the 📖 button stays on top of the snow */
+  #xmSnow svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 -1px 2px rgba(120,160,200,.4)); }
+  #xmSnow .xmPile { pointer-events: visiblePainted; cursor: pointer; }
+  .xmMan { position: absolute; bottom: 30%; animation: xmPop .5s ease-out; pointer-events: none; transition: transform .7s, opacity .7s; }
+  .xmMan.bye { transform: translateY(40px); opacity: 0; }
+  .xmMan .xmArm { transform-origin: 42px 44px; animation: xmWave .5s ease-in-out 6 alternate; }
+  .xmHi { position: absolute; left: 40px; top: -4px; background: #fff; border: 2px solid #90caf9; border-radius: 10px; padding: 0 6px; font-size: 13px; color: #1565c0; }
+  @keyframes xmPop { from { transform: translateY(46px); opacity: 0 } }
+  @keyframes xmWave { from { transform: rotate(-14deg) } to { transform: rotate(16deg) } }
+  .page.xmRoom { background: radial-gradient(circle at 50% 0, #fff, #ffebee 60%, #ffcdd2); padding: 3% 5%; justify-content: flex-start; border: 8px solid transparent; border-image: repeating-linear-gradient(45deg, #c62828 0 10px, #fff 10px 20px, #2e7d32 20px 30px, #fff 30px 40px) 8; }
+  .xmRoom h2 { margin: 2px 0 6px; color: #b71c1c; font-size: 28px; }
+  .xmIn { width: 100%; flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .xmRow { display: flex; gap: 10px; align-items: center; flex: 1; min-height: 0; }
+  .xmPaper { flex: 1; align-self: stretch; display: flex; }
+  #xmLetter { flex: 1; resize: none; font: 18px/1.5 "Comic Sans MS", "Chalkboard SE", sans-serif; padding: 10px 14px; border-radius: 12px; border: 3px solid #2e7d32; color: #333; background: repeating-linear-gradient(#fffdf5 0 26px, #c5e1a5 26px 27px); background-attachment: local; min-height: 210px; }
+  .xmSide { width: 130px; text-align: center; font-size: 14px; color: #555; }
+  .xmBox .xmFlag { transform-origin: 106px 76px; transform: rotate(90deg); transition: transform .6s; } .xmBox.up .xmFlag { transform: rotate(0deg); }
+  .xmBtns { margin-top: 6px; } .xmSay { color: #b71c1c; font-weight: bold; min-height: 20px; }
+  .xmPeek { font-size: 12px; color: #888; }
+  .xmEnv { position: absolute; z-index: 6; transition: left 1s ease-in-out, top 1s ease-in-out, transform 1s, opacity 1s; pointer-events: none; }
+  .xmWait { flex: 1; font-size: 18px; color: #333; align-self: stretch; overflow: auto; }
+  .xmOld { margin-top: 8px; text-align: left; font-size: 14px; background: #fffdf5; border: 2px dashed #a5d6a7; border-radius: 10px; padding: 6px 10px; max-height: 120px; overflow: auto; }
+  .xmOld div { white-space: pre-wrap; }
+  .xmReply { flex: 1; min-height: 0; overflow: auto; }
+  .xmRHead { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 20px; color: #2e7d32; }
+  .xmRText { white-space: pre-wrap; text-align: left; font-size: 16px; line-height: 1.45; background: #fffdf5; border: 3px solid #c62828; border-radius: 14px; padding: 8px 14px; color: #333; }
+  .xmShut { color: #555; font-size: 20px; }
+  .xmStage { position: relative; width: 92%; margin: 6px auto 2px; padding: 6px 8px 8px; border-radius: 16px; background: linear-gradient(#3e1a5c, #1a0d33 70%, #6d4c41 70%, #4e342e); border: 3px solid #ffd740; overflow: hidden; color: #fff; }
+  .xmCurtain { position: absolute; top: 0; bottom: 0; width: 15%; background: repeating-linear-gradient(90deg, #b71c1c 0 8px, #8e0000 8px 14px); }
+  .xmCurtain.l { left: 0; border-radius: 0 0 40px 0; } .xmCurtain.r { right: 0; border-radius: 0 0 0 40px; }
+  .xmCast { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 4px; }
+  .xmCast svg { transition: transform .3s; }
+  .xmStage.singing .xmCast svg, .xmCast.wave svg { animation: xmBob 1.2s ease-in-out infinite alternate; }
+  .xmCast svg:nth-child(2n) { animation-delay: -.6s !important; }
+  @keyframes xmBob { from { transform: translateY(0) rotate(-3deg) } to { transform: translateY(-5px) rotate(3deg) } }
+  .xmStageTitle { position: relative; font-size: 18px; font-weight: bold; color: #ffd740; text-shadow: 2px 2px 0 #000; }
+  .xmStage .jbLyrics { position: relative; margin: 4px auto; font-size: 15px; color: #fff; }
+  .xmCount { position: relative; font-size: 14px; margin-top: 2px; }
+  .xmStage .xmBtn { position: relative; font-size: 15px; padding: 4px 12px; }
+  .cover:has(.xmStage) .icons { display: none; }
+  .xmSleeps { display: inline-block; margin: 2px 0; padding: 2px 12px; border-radius: 999px; background: rgba(255,255,255,.18); font-size: 16px; }
+  .xmParty { position: fixed; inset: 0; z-index: 9003; display: flex; align-items: center; justify-content: center; background: rgba(10,30,15,.55); overflow: hidden; }
+  .xmConf i { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px; opacity: .85; animation: xmConfFall linear infinite; }
+  @keyframes xmConfFall { from { top: -20px } to { top: 105vh; margin-left: 30px } }
+  .xmPCard { position: relative; background: linear-gradient(160deg, #fff, #fff8e1); border: 8px solid #c62828; outline: 5px dashed #2e7d32; outline-offset: -18px; border-radius: 26px; padding: 18px 26px; max-width: 560px; width: 90vw; text-align: center; font: 16px "Comic Sans MS", "Chalkboard SE", sans-serif; color: #333; animation: pop .5s; }
+  .xmPCard h2 { color: #c62828; margin: 4px 0; font-size: 28px; }
+  .xmPCast { display: flex; justify-content: center; align-items: flex-end; gap: 6px; } .xmPCast svg { animation: xmBob 1.3s ease-in-out infinite alternate; }
+  .xmMsgs { text-align: left; margin: 8px 0; } .xmMsgs div { margin: 4px 0; }
+  .xmLyrRow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; width: 100%; margin-top: 3px; } .xmLyrLbl { font-size: 13px; color: #ce93d8; }
+  .xmLyrBtn { background: rgba(255,255,255,.12); border: 2px dashed #ffd740; border-radius: 12px; padding: 1px 7px; font-size: 15px; cursor: pointer; }
+  .nowPlaying .xmLyrBtn { font-size: 12px; margin-left: 6px; }
+  @media (prefers-reduced-motion: reduce) { .xmCast svg, .xmPCast svg, .xmMan .xmArm { animation: none !important; } .xmConf i { animation-duration: 20s !important; } }
+  #xfPrint .xmSheet { width: 7.3in; min-height: 9.6in; margin: 0 auto; box-sizing: border-box; border: 16px solid #c62828; border-image: repeating-linear-gradient(45deg, #c62828 0 14px, #fff 14px 28px, #2e7d32 28px 42px, #fff 42px 56px) 16; -webkit-print-color-adjust: exact; print-color-adjust: exact; break-inside: avoid; }
+  #xfPrint .xmSheetIn { border: 3px dashed #2e7d32; margin: 8px; padding: 14px 22px; min-height: 9in; box-sizing: border-box; position: relative; }
+  #xfPrint .xmSTop, #xfPrint .xmLTop { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  #xfPrint .xmSTop h1 { color: #c62828; font-size: 32px; }
+  #xfPrint .xmSLetter, #xfPrint .xmSReply { white-space: pre-wrap; font-size: 18px; line-height: 1.6; padding: 10px 16px; border-radius: 14px; }
+  #xfPrint .xmSLetter { background: repeating-linear-gradient(#fff 0 28px, #c8e6c9 28px 29px); border: 2px solid #a5d6a7; }
+  #xfPrint .xmSReply { border: 3px solid #c62828; background: #fff8f8; }
+  #xfPrint h2 { color: #2e7d32; text-align: center; }
+  #xfPrint .xmSFoot { text-align: center; color: #888; font-size: 13px; margin-top: 12px; }
+  #xfPrint .xmLTop h1 { color: #c62828; font-size: 38px; margin: 0; text-align: left; }
+  #xfPrint .xmSing { font-size: 24px; color: #2e7d32; font-weight: bold; }
+  #xfPrint .xmLWords { margin-top: 10px; font-size: 24px; line-height: 1.35; text-align: center; }
+  #xfPrint .xmLWords p { margin: 0 0 8px; }
+  #xfPrint .xmLWords.two { column-count: 2; column-gap: 28px; font-size: 19px; text-align: left; }
+  #xfPrint .xmLWords.two p { break-inside: avoid; }
+  @media print { .xmSleigh, .xmGiftCard, .xmParty, #xmSnow { display: none !important; } }`;
+  document.head.appendChild(st);
+})();
+function xmInit() {
+  if (!xmOn()) return;
+  xmSleighPlan(true);
+  addEventListener('resize', () => setTimeout(xmSnowPlace, 260)); setTimeout(xmSnowPlace, 400);
+  setInterval(() => {
+    const st = book.querySelector('.page.top .xmStage'); if (!st) return;
+    const on = !!(jb && jb.id === 'g' + xmSammyIdx()); st.classList.toggle('singing', on);
+    const b = st.querySelector('[data-xmshow]'); if (b && !on && b.textContent.startsWith('⏹')) b.textContent = '🎤 Start the show!';
+    const c = st.querySelector('[data-xmcount]'); if (c && Date.now() - (+c.dataset.t || 0) > 20000) { c.innerHTML = xmCountTxt(); c.dataset.t = Date.now(); }
+  }, 500);
+}
+xmInit();
+
+// ==== 🆕 WHAT'S NEW: when the book opens after an update, a pop-up shows everything new (new games since the last visit + update notes) ====
+const UPDATE_NOTES = [   // newest first; add a note here for each big update (the id must change)
+  { id: '2026-12-11', title: '🎄 The Christmas Update!', items: [
+    '🎅 Santa Robo\'s sleigh (pulled by Sammy the Red-Nosed Reindeer!) flies across the book. Tap it for a present!',
+    '📬 Write a Letter to Santa Robo, and he writes back the next day! (📖 Contents → 🎄 Christmas)',
+    '⛄ Snow piles up at the bottom of the book every day until Christmas. Tap it!',
+    '🎶 Christmas carols and Feliz Navimeow (with guitar!) in the Jukebox, with 🖨️ Print lyrics',
+    '🎷 The Christmas Jazz Lounge (December only)',
+    '🎄 The Christmas Eve Show on December 24 and a big surprise on Christmas morning',
+    '😂 12 Christmas jokes in the Joke Machine',
+    '🥽 New VR zones: Sports, Animals, Art, Print, Music and Science!',
+    '🥊 The Ultimate AI Rumble: a 40-page who-would-win book you can print'] },
+];
+function wnSeen() { const v = readSave('gfWhatsNew'); return v && typeof v === 'object' ? v : null; }
+function wnStart() {
+  if (/[?&](play|season|fakedate)=/.test(location.search)) return;   // not when a link opens a game, and never during peeks/tests
+  const seen = wnSeen(), files = GAMES.filter(g => !g.secret).map(g => g.file);
+  const note = UPDATE_NOTES[0];
+  const save = () => { try { localStorage.setItem('gfWhatsNew', JSON.stringify({ games: files, note: note ? note.id : '' })); } catch (_) {} };
+  const newGames = seen && Array.isArray(seen.games) ? GAMES.filter(g => !g.secret && !seen.games.includes(g.file)) : [];
+  const showNote = note && (!seen || seen.note !== note.id);
+  if (!newGames.length && !showNote) { if (!seen) save(); return; }
+  setTimeout(() => wnShow(showNote ? note : null, newGames, save), 1200);
+}
+function wnShow(note, newGames, save) {
+  document.querySelectorAll('.wnBox').forEach(x => x.remove());
+  const O = document.createElement('div'); O.className = 'wordBox wnBox';
+  const games = newGames.slice(-40).reverse().map(g => `<span class="wnGame" data-wngo="${GAMES.indexOf(g)}" title="${escHTML(g.name)}">${g.icon} ${escHTML(g.name)}</span>`).join('');
+  O.innerHTML = `<div class="wnCard"><div style="font-size:46px">🆕✨</div><h2 style="margin:0 0 4px">NEW UPDATE!</h2>
+    ${note ? `<h3 style="margin:4px 0 6px;color:#ffd740">${note.title}</h3><ul class="wnList">${note.items.map(t => `<li>${escHTML(t)}</li>`).join('')}</ul>` : ''}
+    ${newGames.length ? `<h3 style="margin:8px 0 4px;color:#80deea">🎮 ${newGames.length} new game${newGames.length > 1 ? 's' : ''}! Tap one to go to its page:</h3><div class="wnGames">${games}</div>` : ''}
+    <span class="fBtn" data-wnok="1" style="font-size:24px;margin-top:10px">🚀 Let's go!</span></div>`;
+  document.body.appendChild(O);
+  [523, 659, 784, 1046].forEach((f, k) => setTimeout(() => beep(f, 0.12, 'sine', 0.05), k * 110));
+  O.addEventListener('click', e => {
+    const gb = e.target.closest('[data-wngo]');
+    if (gb) { save(); O.remove(); const i = +gb.dataset.wngo; if (typeof backMode !== 'undefined' && (backMode || endMode)) goContents(); setTimeout(() => flipTo(i + 2), 300); return; }
+    if (e.target.closest('[data-wnok]') || e.target === O) { save(); O.remove(); }
+  });
+}
+seasonStart(); birthdayStart(); goldenStart(); weatherStart(); nightCheck(); wnStart();
 buddyStart();   // 🤖 MINI ROBO in the corner (Ben named him!)
 // 🔗 arcade.html?play=dragonrace.html opens the book right on that game and starts it (so new games open here, not in a new tab)
 (() => {
