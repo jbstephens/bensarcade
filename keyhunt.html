@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>🔑 Wally's Key Hunt</title>
+<script src="touchpad.js?v=12"></script>
+<style>
+  * { box-sizing: border-box; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: "Comic Sans MS", "Chalkboard SE", system-ui, sans-serif; color: #fff;
+    background: radial-gradient(circle at 50% 20%, #6a3fd1, #1d0f4a 75%); }
+  #top { position: fixed; top: 0; left: 0; right: 0; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px;
+    background: #0005; font-size: 24px; z-index: 5; }
+  #top b { color: #ffd54f; }
+  #find { font-size: 22px; }
+  #find span { font-size: 40px; vertical-align: middle; }
+  #field { position: fixed; top: 64px; left: 0; right: 0; bottom: 0; }
+  .k { position: absolute; cursor: pointer; line-height: 1; transition: transform .15s; filter: drop-shadow(0 3px 0 #0006); }
+  .k:active { transform: scale(1.2); }
+  .k.no { animation: no .35s; }
+  @keyframes no { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-25deg) } 75% { transform: rotate(25deg) } }
+  .k.yes { animation: yes .6s forwards; z-index: 3; }
+  @keyframes yes { to { transform: scale(3) rotate(360deg); opacity: 0; } }
+  .drift { animation: drift var(--d) ease-in-out infinite alternate; }
+  @keyframes drift { from { translate: 0 0 } to { translate: var(--x) var(--y) } }
+  .scr { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    background: radial-gradient(circle at 50% 30%, #7c4dff, #1d0f4a 80%); z-index: 10; padding: 20px; }
+  .scr h1 { font-size: clamp(38px, 7vw, 72px); margin: 0 0 6px; text-shadow: 0 5px 0 #0008; }
+  .scr p { font-size: clamp(19px, 3vw, 26px); margin: 8px 0; max-width: 760px; }
+  .big { font-size: clamp(70px, 14vw, 140px); line-height: 1.1; }
+  button { font: inherit; font-size: 30px; font-weight: bold; color: #3a1a00; background: linear-gradient(#ffe36b, #ffb300); border: 4px solid #fff;
+    border-radius: 99px; padding: 14px 42px; margin: 14px 8px 0; box-shadow: 0 7px 0 #8a5a00; cursor: pointer; }
+  button:active { transform: translateY(4px); box-shadow: 0 3px 0 #8a5a00; }
+  .door { font-size: clamp(120px, 24vw, 220px); animation: pop .5s; }
+  @keyframes pop { from { transform: scale(.3) } to { transform: scale(1) } }
+  .stars { font-size: 54px; letter-spacing: 6px; }
+  .hide { display: none !important; }
+  #say { position: fixed; left: 50%; bottom: 18px; translate: -50% 0; background: #fff; color: #311b92; font-size: 22px; font-weight: bold;
+    padding: 10px 20px; border-radius: 20px; z-index: 6; opacity: 0; transition: opacity .2s; pointer-events: none; white-space: nowrap; }
+  #snd { position: fixed; top: 10px; right: 10px; z-index: 20; font-size: 26px; background: #0006; border: 3px solid #fff; border-radius: 50%;
+    width: 48px; height: 48px; padding: 0; margin: 0; box-shadow: none; color: #fff; }
+  #top { padding-right: 70px; }
+</style>
+</head>
+<body>
+<div id="top"><div>Door <b id="lv">1</b>/10</div><div id="find">Find the <span>🗝️</span></div><div>⏱️ <b id="tm">0</b></div></div>
+<div id="field"></div>
+<div id="say"></div>
+<button id="snd" title="Sound">🔊</button>
+
+<div id="title" class="scr">
+  <div class="big">🔑🗝️🔑</div>
+  <h1>Wally's Key Hunt</h1>
+  <p>Wind-Up Wally dropped <b>ALL his keys</b>! 🔑🔑🔑</p>
+  <p>Only <b>ONE</b> is the magic <span style="font-size:44px">🗝️</span> old key. <b>Tap it</b> to open the door!</p>
+  <p>10 doors. What's behind the last one? 👑</p>
+  <button id="go">▶ Play!</button>
+</div>
+
+<div id="win" class="scr hide">
+  <div class="door" id="prize">🎁</div>
+  <h1 id="wt">Door open!</h1>
+  <p id="wd"></p>
+  <div class="stars" id="st"></div>
+  <button id="next">Next door ➡️</button>
+</div>
+
+<div id="end" class="scr hide">
+  <div class="big">👑🐱🍗</div>
+  <h1>The Royal Treat Vault!</h1>
+  <p>Behind door 10 is <b>King Sammy</b>, sitting on a mountain of treats! 🍗🐟🧀</p>
+  <p>"Thank you for finding my key, loyal subject. Now... bring me ONE treat every morning." 😼📜</p>
+  <div class="stars" id="tot"></div>
+  <p id="best"></p>
+  <button id="again">🔁 Play again</button>
+</div>
+
+<script>
+const LEVELS = [
+  { n: 12,  fake: [],             prize: '🍪', say: 'A cookie! Wally says thanks!' },
+  { n: 20,  fake: [],             prize: '🧸', say: 'A teddy bear room!' },
+  { n: 30,  fake: ['🔒'],         prize: '🎈', say: 'A room full of balloons!' },
+  { n: 42,  fake: ['🔒'],         prize: '🍕', say: 'Runaway Pizza was hiding in here!' },
+  { n: 56,  fake: ['🔒', '🔐'],    prize: '🐙', say: 'Kraken King! HONK!' },
+  { n: 70,  fake: ['🔒', '🔐'],    prize: '🦖', say: 'A friendly dinosaur says hi!', drift: true },
+  { n: 90,  fake: ['🔒', '🔐'],    prize: '🚀', say: 'A rocket ship to the Moon!', drift: true },
+  { n: 110, fake: ['🔒', '🔐', '🪝'], prize: '🌈', say: 'A rainbow slide!', drift: true },
+  { n: 130, fake: ['🔒', '🔐', '🪝'], prize: '🤖', say: 'Robo was locked in! Beep boop, thanks!', drift: true },
+  { n: 150, fake: ['🔒', '🔐', '🪝'], prize: '👑', say: '', drift: true },
+];
+const $ = id => document.getElementById(id);
+let lv = 0, t0 = 0, timer = null, oops = 0, stars = [], playing = false;
+
+// ---- sound (soft WebAudio) ----
+let ac = null, muted = false;
+function tone(f, d = .12, type = 'triangle', v = .12, when = 0) {
+  if (muted) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + when;
+    o.type = type; o.frequency.value = f; o.connect(g); g.connect(ac.destination);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+    o.start(t); o.stop(t + d + .02);
+  } catch (e) {}
+}
+const jingle = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .18, 'triangle', .12, i * .09));
+const clink = () => { tone(1400, .06, 'square', .04); tone(1900, .08, 'triangle', .05, .04); };
+$('snd').onclick = () => { muted = !muted; $('snd').textContent = muted ? '🔇' : '🔊'; };
+
+function say(s) { const e = $('say'); e.textContent = s; e.style.opacity = 1; clearTimeout(say.t); say.t = setTimeout(() => e.style.opacity = 0, 1300); }
+const NOPE = ['Not that one!', 'Nope! 🔑', 'Keep looking!', 'Wrong key!', 'Click... nope!', 'So close!'];
+
+function build() {
+  const L = LEVELS[lv], f = $('field');
+  f.innerHTML = '';
+  $('lv').textContent = lv + 1;
+  const W = f.clientWidth, H = f.clientHeight;
+  // jittered grid so keys never pile on top of each other
+  const cols = Math.ceil(Math.sqrt(L.n * W / H)), rows = Math.ceil(L.n / cols);
+  const cw = W / cols, ch = H / rows, size = Math.max(26, Math.min(80, Math.min(cw, ch) * .62));
+  const cells = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) cells.push([c, r]);
+  cells.sort(() => Math.random() - .5);
+  const magic = Math.floor(Math.random() * L.n);
+  for (let i = 0; i < L.n; i++) {
+    const [c, r] = cells[i], k = document.createElement('div');
+    const isMagic = i === magic;
+    k.className = 'k';
+    k.textContent = isMagic ? '🗝️' : (L.fake.length && Math.random() < .3 ? L.fake[Math.floor(Math.random() * L.fake.length)] : '🔑');
+    k.style.fontSize = size + 'px';
+    k.style.left = (c * cw + (cw - size) / 2 + (Math.random() - .5) * cw * .25) + 'px';
+    k.style.top = (r * ch + (ch - size) / 2 + (Math.random() - .5) * ch * .25) + 'px';
+    k.style.rotate = (Math.random() * 70 - 35) + 'deg';
+    if (L.drift) {
+      k.classList.add('drift');
+      k.style.setProperty('--d', (2 + Math.random() * 2) + 's');
+      k.style.setProperty('--x', (Math.random() - .5) * cw * .35 + 'px');
+      k.style.setProperty('--y', (Math.random() - .5) * ch * .35 + 'px');
+    }
+    k.onpointerdown = e => { e.preventDefault(); tap(k, isMagic); };
+    f.appendChild(k);
+  }
+  oops = 0; t0 = performance.now(); playing = true;
+  clearInterval(timer);
+  timer = setInterval(() => $('tm').textContent = Math.floor((performance.now() - t0) / 1000), 200);
+}
+
+function tap(k, isMagic) {
+  if (!playing) return;
+  if (!isMagic) {
+    oops++; clink(); say(NOPE[Math.floor(Math.random() * NOPE.length)]);
+    k.classList.remove('no'); void k.offsetWidth; k.classList.add('no');
+    return;
+  }
+  playing = false; clearInterval(timer);
+  const secs = (performance.now() - t0) / 1000;
+  const s = secs < 6 && oops < 3 ? 3 : secs < 15 ? 2 : 1;
+  stars[lv] = s;
+  k.classList.remove('drift'); k.classList.add('yes'); jingle();
+  setTimeout(() => lv === LEVELS.length - 1 ? finish() : showWin(secs, s), 650);
+}
+
+function showWin(secs, s) {
+  const L = LEVELS[lv];
+  $('prize').textContent = '🚪' ; $('prize').style.animation = 'none'; void $('prize').offsetWidth; $('prize').style.animation = '';
+  setTimeout(() => { $('prize').textContent = L.prize; tone(880, .2); }, 450);
+  $('wt').textContent = 'Door ' + (lv + 1) + ' is open!';
+  $('wd').textContent = L.say + ' (' + Math.round(secs) + ' seconds)';
+  $('st').textContent = '⭐'.repeat(s) + '☆'.repeat(3 - s);
+  $('win').classList.remove('hide');
+}
+
+function finish() {
+  const total = stars.reduce((a, b) => a + b, 0);
+  $('tot').textContent = '⭐ ' + total + ' / 30';
+  let best = 0;
+  try { best = +localStorage.getItem('keyHuntBest') || 0; if (total > best) { localStorage.setItem('keyHuntBest', total); best = total; } } catch (e) {}
+  $('best').textContent = 'Best ever: ⭐ ' + best + ' / 30';
+  trophy('keyHunt');
+  $('end').classList.remove('hide');
+  [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, .22, 'triangle', .12, i * .13));
+}
+
+function trophy(id) {
+  try { const t = JSON.parse(localStorage.getItem('gfTrophies') || '{}'); if (!t[id]) { t[id] = Date.now(); localStorage.setItem('gfTrophies', JSON.stringify(t)); } } catch (e) {}
+}
+
+function start() { lv = 0; stars = []; ['title', 'win', 'end'].forEach(i => $(i).classList.add('hide')); build(); }
+$('go').onclick = start;
+$('again').onclick = start;
+$('next').onclick = () => { $('win').classList.add('hide'); lv++; build(); };
+addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  if (!$('title').classList.contains('hide')) start();
+  else if (!$('win').classList.contains('hide')) $('next').click();
+  else if (!$('end').classList.contains('hide')) start();
+});
+addEventListener('resize', () => { if (playing) { const keep = t0; build(); t0 = keep; } });
+</script>
+</body>
+</html>
