@@ -1483,6 +1483,578 @@ function bellShape(x, y, s, cl) { return `<path class="${cl} o" d="M${x - s},${y
   PAGES.push({ id: 'coupon', name: '🎟️ Gift Coupons', svg: page('coupon', 'CHRISTMAS GIFT COUPONS', b) });
 })();
 
+// ---------- 10 NEWER decorations ----------
+// 1. Christmas Bingo (2 cards)
+(() => {
+  const ICONS = [(x, y) => star(x, y, 30), (x, y) => tree(x, y + 34, 60), (x, y) => flake(x, y, 28), (x, y) => gift(x, y + 4, 46, 'red', 'gold'), (x, y) => cane(x - 12, y - 34, 70), (x, y) => bellShape(x, y, 30, 'gold'),
+    (x, y) => FR('robo')(x, y + 10, 16), (x, y) => FR('sammy')(x, y + 8, 14), (x, y) => FR('dusty')(x, y + 10, 15), (x, y) => FR('gloop')(x, y + 8, 15), (x, y) => FR('karate')(x, y + 12, 15), (x, y) => FR('sparks')(x, y + 8, 12), (x, y) => holly(x, y, 30)];
+  let b = '';
+  [0, 1].forEach(k => { const y0 = 80 + k * 500;
+    b += `<rect class="${k ? 'green' : 'red'} o" x="95" y="${y0}" width="660" height="470" rx="18"/>`;
+    'BINGO'.split('').forEach((L, i) => b += `<text class="mid white" style="font-size:46px" x="${160 + i * 132}" y="${y0 + 56}" text-anchor="middle">${L}</text>`);
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { const x = 110 + c * 132, y = y0 + 75 + r * 97;
+      b += `<rect class="white o" x="${x}" y="${y}" width="120" height="88" rx="8"/>`;
+      if (r === 1 && c === 2) b += TXT(x + 60, y + 52, 'FREE', 24); else b += ICONS[(r * 5 + c + k * 7) % ICONS.length](x + 60, y + 44); } });
+  b += TXT(425, 1085, 'Call out a picture, cover it with a coin or button. 4 in a row wins!', 18);
+  PAGES.push({ id: 'bingo', name: '🎯 Christmas Bingo', svg: page('bingo', 'CHRISTMAS BINGO', b) });
+})();
+// 2. Friend stick puppets
+(() => {
+  let b = '';
+  [['robo', 230, 330], ['sammy', 620, 330], ['karate', 230, 820], ['gloop', 620, 820]].forEach(([id, x, y], i) => {
+    b += `<circle class="cut" cx="${x}" cy="${y - 40}" r="190"/><circle class="${cols6[i]} o" cx="${x}" cy="${y - 40}" r="178"/><circle class="white o" cx="${x}" cy="${y - 40}" r="160"/>` + hatted(id, x, y + 50, 82);
+    b += `<rect x="${x - 18}" y="${y + 150}" width="36" height="70" rx="6" fill="#e0e0e0" stroke="#222" stroke-width="2"/>`; });
+  b += TXT(425, 1085, 'Cut out each friend, tape a pencil or straw to the gray tab, and put on a puppet show!', 18);
+  PAGES.push({ id: 'masks', name: '🎭 Friend Stick Puppets', svg: page('masks', 'FRIEND STICK PUPPETS', b) });
+})();
+// 3. Maze: help Sammy find the treats
+(() => {
+  const G = ['1111111111111', '1000100000001', '1110101110101', '1000100010101', '1011101110101', '1000101000101', '1110111011101', '1010100010001', '1010101110111', '1000101010101', '1011101010101', '1000001000001', '1111111111111'];
+  let b = '';
+  G.forEach((row, r) => [...row].forEach((v, c) => { if (v === '1') b += `<rect class="green o" style="stroke-width:1" x="${100 + c * 50}" y="${150 + r * 50}" width="50" height="50"/>`; }));
+  b += `<rect class="white" x="100" y="200" width="50" height="50"/><rect class="white" x="700" y="700" width="50" height="50"/>`;
+  b += FR('sammy')(62, 262, 26) + `<text x="755" y="742" style="font-size:44px">🍗</text>`;
+  b += TXT(425, 120, 'Help Sammy get to his Christmas treats!', 28) + TXT(425, 860, 'Start at Sammy. Draw a line to the treats!', 22);
+  b += hatted('robo', 220, 1000, 30) + hatted('dusty', 630, 1005, 28);
+  PAGES.push({ id: 'maze', name: '🧩 Sammy\'s Treat Maze', svg: page('maze', "SAMMY'S TREAT MAZE", b) });
+})();
+// 4. Dot-to-dot star
+(() => {
+  let b = TXT(425, 110, 'Connect the dots from 1 to 10 to make the tree topper!', 24);
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 140 : 330, x = 425 + Math.cos(a) * r, y = 520 + Math.sin(a) * r;
+    b += `<circle cx="${x}" cy="${y}" r="9" fill="#222"/>` + TXT(x + (Math.cos(a) * 34), y + (Math.sin(a) * 34) + 8, i + 1, 26); }
+  b += FR('robo')(160, 1000, 40) + FR('sparks')(700, 1000, 32);
+  PAGES.push({ id: 'dots', name: '✏️ Dot-to-Dot Star', svg: page('dots', 'DOT-TO-DOT', b) });
+})();
+// 5. Countdown paper chain (numbers)
+(() => {
+  let b = '';
+  for (let i = 0; i < 25; i++) { const c = i % 2, r = Math.floor(i / 2), x = 40 + c * 395, y = 75 + r * 78;
+    if (i === 24) { b += `<rect class="gold o" x="${x}" y="${y}" width="770" height="64" rx="6"/>` + TXT(425, y + 42, 'DECEMBER 25: CHRISTMAS! ★', 30); continue; }
+    b += `<rect class="${cols6[i % 6]} o" x="${x}" y="${y}" width="375" height="64" rx="6"/><rect class="white o" x="${x + 140}" y="${y + 8}" width="95" height="48" rx="8"/>` + TXT(x + 187, y + 42, i + 1, 32); }
+  b += TXT(425, 1085, 'Make a paper chain. Tear off one link every night. When it\'s gone... CHRISTMAS!', 17);
+  PAGES.push({ id: 'cchain', name: '⛓️ Countdown Chain', svg: page('cchain', 'CHRISTMAS COUNTDOWN CHAIN', b) });
+})();
+// 6. Thank-you cards
+(() => {
+  let b = '';
+  [['robo', 'red'], ['sammy', 'green']].forEach(([id, cl], i) => { const y = 75 + i * 505;
+    b += `<rect class="cut" x="30" y="${y - 6}" width="790" height="482"/><line x1="425" y1="${y - 6}" x2="425" y2="${y + 476}" style="stroke:#999;stroke-width:2;stroke-dasharray:3 8"/>`;
+    b += `<rect class="white o" x="50" y="${y + 14}" width="355" height="442" rx="12"/>` + TXT(227, y + 80, 'Thank you for', 28);
+    for (let k = 0; k < 4; k++) b += `<line class="ln" style="stroke:#bbb" x1="80" y1="${y + 150 + k * 60}" x2="380" y2="${y + 150 + k * 60}"/>`;
+    b += TXT(130, y + 420, 'Love,', 26) + `<line class="ln" x1="180" y1="${y + 423}" x2="380" y2="${y + 423}"/>`;
+    b += `<rect class="${cl} o" x="445" y="${y + 14}" width="355" height="442" rx="12"/><rect class="white o" x="465" y="${y + 34}" width="315" height="402" rx="10"/>`;
+    b += `<text class="mid ${cl}" style="font-size:54px" x="622" y="${y + 110}" text-anchor="middle">THANK</text><text class="mid ${cl}" style="font-size:54px" x="622" y="${y + 170}" text-anchor="middle">YOU!</text>`;
+    b += hatted(id, 622, y + 330, 44) + star(500, y + 230, 16) + star(745, y + 240, 20); });
+  b += TXT(425, 1085, 'After Christmas, fold these and say thank you for your presents!', 18);
+  PAGES.push({ id: 'thanks', name: '💌 Thank-You Cards', svg: page('thanks', 'THANK-YOU CARDS', b) });
+})();
+// 7. Wrapping paper: candy stripes + snowflakes
+(() => {
+  let b = `<rect class="white" x="0" y="0" width="850" height="1100"/>`;
+  for (let k = -12; k < 20; k++) b += `<path class="red" d="M${k * 80},0 l60,0 l-500,1100 l-60,0z"/>`;
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) { const x = 110 + c * 210 + (r % 2) * 105, y = 100 + r * 185; if (x < 830) b += `<circle class="white o" cx="${x}" cy="${y}" r="58"/>` + (r % 2 ? FR(ALL6[(r + c) % 6])(x, y + 16, 22) : flake(x, y, 44)); }
+  PAGES.push({ id: 'wrap3', name: '🎁 Candy Stripe Wrapping Paper', svg: `<svg viewBox="0 0 850 1100" xmlns="http://www.w3.org/2000/svg"><rect width="850" height="1100" fill="#fff"/>${b}</svg>` });
+})();
+// 8. My Christmas memory page
+(() => {
+  let b = `<rect class="gold o" x="30" y="70" width="790" height="1000" rx="20"/><rect class="white o" x="55" y="95" width="740" height="950" rx="14"/>`;
+  b += `<text class="mid red" style="font-size:50px" x="425" y="165" text-anchor="middle">MY CHRISTMAS 2026</text>`;
+  [['My favorite present:', 220], ['The yummiest food:', 470], ['The funniest thing that happened:', 720]].forEach(([t, y]) => { b += `<text class="lbl" style="font-weight:bold" x="90" y="${y}">${t}</text><rect x="90" y="${y + 18}" width="670" height="190" rx="12" fill="#fff" stroke="#bbb" stroke-width="3" stroke-dasharray="10 6"/>`; });
+  b += TXT(425, 1000, '(Draw or write in the boxes!)', 22) + hatted('robo', 740, 1005, 22) + hatted('sammy', 110, 1005, 20);
+  PAGES.push({ id: 'memory', name: '📸 My Christmas Memory Page', svg: page('memory', '', b) });
+})();
+// 9. Stand-up friends (fold-under tabs)
+(() => {
+  let b = '';
+  ALL6.forEach((id, i) => { const x = 160 + (i % 3) * 265, y = 120 + Math.floor(i / 3) * 470;
+    b += `<rect class="cut" x="${x - 115}" y="${y}" width="230" height="420" rx="10"/><line x1="${x - 115}" y1="${y + 330}" x2="${x + 115}" y2="${y + 330}" style="stroke:#999;stroke-width:2;stroke-dasharray:3 8"/>`;
+    b += `<rect class="${cols6[i]} o" x="${x - 105}" y="${y + 10}" width="210" height="310" rx="12"/><rect class="white o" x="${x - 92}" y="${y + 24}" width="184" height="250" rx="10"/>`;
+    b += hatted(id, x, y + 210, 44) + `<text class="lbl" style="font-size:20px;font-weight:bold" x="${x}" y="${y + 302}" text-anchor="middle">${NM6[id]}</text>`;
+    b += `<rect x="${x - 105}" y="${y + 335}" width="210" height="75" rx="8" fill="#e0e0e0" stroke="#222" stroke-width="2"/>` + TXT(x, y + 380, 'fold back', 18); });
+  b += TXT(425, 1085, 'Cut out each friend, fold the gray tab back, and stand them up on a shelf!', 18);
+  PAGES.push({ id: 'standup', name: '🧍 Stand-Up Friends', svg: page('standup', 'STAND-UP FRIENDS', b) });
+})();
+// 10. Bedroom door sign: Elves welcome
+(() => {
+  let b = `<rect class="cut" x="30" y="70" width="790" height="1000" rx="30"/><rect class="green o" x="45" y="85" width="760" height="970" rx="24"/><rect class="white o" x="75" y="115" width="700" height="910" rx="18"/>`;
+  b += `<text class="big red" style="font-size:96px" x="425" y="260" text-anchor="middle">ELVES</text><text class="big green" style="font-size:96px" x="425" y="370" text-anchor="middle">WELCOME!</text>`;
+  b += TXT(425, 440, '(Please wipe your tiny feet.)', 28);
+  b += hatted('sammy', 260, 780, 90) + hatted('robo', 600, 780, 80) + star(150, 520, 30) + star(700, 520, 30) + flake(425, 560, 50);
+  b += `<text class="mid gold" style="font-size:46px" x="425" y="960" text-anchor="middle">COOKIES INSIDE</text><text class="lbl" x="425" y="1000" text-anchor="middle">(maybe)</text>`;
+  PAGES.push({ id: 'elves', name: '🧝 "Elves Welcome" Sign', svg: page('elves', '', b) });
+})();
+
+// ---------- 30 BRAND-NEW decorations ----------
+{
+const TIP = t => `<text class="tiny" x="425" y="1085" text-anchor="middle">${t}</text>`;
+// cut line a little outside any straight-edged shape
+function OFF(pts, e) {
+  const n = pts.length; let A = 0;
+  for (let i = 0; i < n; i++) { const [x1, y1] = pts[i], [x2, y2] = pts[(i + 1) % n]; A += x1 * y2 - x2 * y1; }
+  const sg = A > 0 ? 1 : -1, out = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n];
+    const d1 = [p1[0] - p0[0], p1[1] - p0[1]], d2 = [p2[0] - p1[0], p2[1] - p1[1]], l1 = Math.hypot(...d1), l2 = Math.hypot(...d2);
+    d1[0] /= l1; d1[1] /= l1; d2[0] /= l2; d2[1] /= l2;
+    const n1 = [d1[1] * sg, -d1[0] * sg], n2 = [d2[1] * sg, -d2[0] * sg];
+    const ax = p1[0] + n1[0] * e, ay = p1[1] + n1[1] * e, bx = p1[0] + n2[0] * e, by = p1[1] + n2[1] * e;
+    const den = d1[0] * d2[1] - d1[1] * d2[0];
+    if (Math.abs(den) < 1e-6) { out.push([ax, ay]); continue; }
+    const t = ((bx - ax) * d2[1] - (by - ay) * d2[0]) / den;
+    let x = ax + d1[0] * t, y = ay + d1[1] * t;
+    const m = Math.hypot(x - p1[0], y - p1[1]); if (m > e * 3) { x = p1[0] + (x - p1[0]) * e * 3 / m; y = p1[1] + (y - p1[1]) * e * 3 / m; }
+    out.push([x, y]);
+  }
+  return out.map(p => p.map(v => +v.toFixed(1)));
+}
+const CUTP = (pts, e = 10) => `<polygon class="cut" points="${P(OFF(pts, e))}"/>`;
+const GRAY = 'fill:#e0e0e0;stroke:#222;stroke-width:3';
+const FOLD = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="stroke:#999;stroke-width:2;stroke-dasharray:3 8"/>`;
+const midFR = (id, cx, cy, s) => FR(id)(cx, cy + s * .33, id === 'sparks' ? s * .82 : s);   // friend centered on cx, cy
+const LTXT = (x, y, t, size = 24) => `<text class="lbl" style="font-size:${size}px;font-weight:bold" x="${x}" y="${y}">${t}</text>`;
+const starPts = (cx, cy, r, k = .6) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * k : r; return [+(cx + Math.cos(a) * rr).toFixed(1), +(cy + Math.sin(a) * rr).toFixed(1)]; });
+
+// 1. Friend face flags
+(() => {
+  let b = '';
+  ALL6.forEach((id, i) => { const x = 50 + (i % 3) * 270, y = 80 + Math.floor(i / 3) * 490, w = 240, h = 450, cx = x + w / 2;
+    const pts = [[x, y], [x + w, y], [x + w, y + h], [cx, y + h - 80], [x, y + h]];
+    b += CUTP(pts, 8) + `<polygon class="${cols6[i]} o" points="${P(pts)}"/><rect x="${x}" y="${y}" width="${w}" height="50" style="${GRAY}"/>` + TXT(cx, y + 32, 'fold over string', 17);
+    b += `<circle class="white o" cx="${cx}" cy="${y + 200}" r="95"/>` + midFR(id, cx, y + 200, 40);
+    b += `<text class="mid white" style="font-size:30px" x="${cx}" y="${y + 340}" text-anchor="middle">${NM6[id]}</text>`; });
+  b += TIP('Cut out the flags. Fold the gray top over a string and tape it. Hang your friends!');
+  PAGES.push({ id: 'flagfaces', name: '🚩 Friend Face Flags', svg: page('flagfaces', 'FRIEND FACE FLAGS', b) });
+})();
+
+// 2. 3D fold-up tree (two pieces slot together)
+(() => {
+  let b = '';
+  const tp = cx => { const r = [[cx, 110], [cx + 110, 330], [cx + 50, 330], [cx + 150, 560], [cx + 70, 560], [cx + 190, 880], [cx + 40, 880], [cx + 40, 980]];
+    return r.concat(r.slice(1).reverse().map(([x, y]) => [2 * cx - x, y])); };
+  [[220, 'top'], [630, 'bottom']].forEach(([cx, slot], k) => {
+    const pts = tp(cx); pts.splice(8, 1);  // drop the duplicate middle point at the trunk
+    b += CUTP(pts, 10) + `<polygon class="green o" points="${P(pts)}"/><rect class="brown o" x="${cx - 40}" y="880" width="80" height="100"/>`;
+    b += slot === 'top' ? `<rect x="${cx - 4}" y="110" width="8" height="440" fill="#222"/>` + `<text class="tiny" transform="rotate(90 ${cx + 16} 330)" x="${cx + 16}" y="330" text-anchor="middle">cut slot</text>`
+                        : `<rect x="${cx - 4}" y="545" width="8" height="435" fill="#222"/>` + `<text class="tiny" transform="rotate(90 ${cx + 16} 760)" x="${cx + 16}" y="760" text-anchor="middle">cut slot</text>`;
+    [[-60, 470, 'red'], [60, 450, 'gold'], [-110, 700, 'blue'], [110, 680, 'purple'], [-40, 290, 'gold'], [40, 300, 'red']].forEach(([dx, y, c]) => b += `<circle class="${c} o" cx="${cx + dx}" cy="${y}" r="16"/>`);
+    if (k) b += star(cx, 230, 30);
+    b += FR(k ? 'dusty' : 'robo')(cx - 105, 850, 16) + FR(k ? 'karate' : 'sammy')(cx + 105, 850, 16);
+    b += TXT(cx, 1030, 'TREE ' + (k + 1), 22); });
+  b += TIP('Cut out both trees and their slots. Slide the slots together so the tree stands up!');
+  PAGES.push({ id: 'tree3d', name: '🎄 3D Stand-Up Tree', svg: page('tree3d', '3D STAND-UP TREE', b) });
+})();
+
+// 3. Gingerbread friends
+(() => {
+  let b = '';
+  ALL6.forEach((id, i) => { const x = 150 + (i % 3) * 275, y = 320 + Math.floor(i / 3) * 480;
+    b += `<rect class="cut" x="${x - 125}" y="${y - 232}" width="250" height="455" rx="20"/>`;
+    b += `<path class="brown o" d="M${x - 55},${y - 95} H${x + 55} L${x + 120},${y - 60} L${x + 110},${y - 15} L${x + 55},${y - 35} V${y + 40} L${x + 95},${y + 150} L${x + 50},${y + 170} L${x},${y + 80} L${x - 50},${y + 170} L${x - 95},${y + 150} L${x - 55},${y + 40} V${y - 35} L${x - 110},${y - 15} L${x - 120},${y - 60} Z"/>`;
+    b += `<circle class="brown o" cx="${x}" cy="${y - 150}" r="70"/><circle class="white o" cx="${x}" cy="${y - 150}" r="56"/>` + midFR(id, x, y - 150, 22);
+    b += `<path d="M${x + 95},${y - 58} l8,14 l8,-14 M${x - 111},${y - 58} l8,14 l8,-14 M${x + 62},${y + 148} l10,10 l10,-6 M${x - 82},${y + 148} l10,10 l10,-6" style="fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round"/>`;
+    [-50, -5, 40].forEach(dy => b += `<circle class="${cols6[(i + 2) % 6]} o" cx="${x}" cy="${y + dy}" r="12"/>`);
+    b += TXT(x, y + 210, NM6[id], 20); });
+  b += TIP('Cut out the gingerbread friends. Add icing with crayons and hang them up!');
+  PAGES.push({ id: 'gbfriends', name: '🍪 Gingerbread Friends', svg: page('gbfriends', 'GINGERBREAD FRIENDS', b) });
+})();
+
+// 4. Reindeer Sammy coloring page
+(() => {
+  let b = `<path class="white o" d="M40,880 Q230,800 425,850 T810,840 V1040 H40Z"/>`;
+  const ant = f => { const x = 425 + f * 55, y = 580;
+    return `<path class="brown o" d="M${x},${y} C${x + 10 * f},${y - 90} ${x + 30 * f},${y - 150} ${x + 70 * f},${y - 230} L${x + 95 * f},${y - 218} C${x + 70 * f},${y - 170} ${x + 62 * f},${y - 150} ${x + 58 * f},${y - 130} C${x + 100 * f},${y - 150} ${x + 130 * f},${y - 170} ${x + 150 * f},${y - 200} L${x + 172 * f},${y - 185} C${x + 140 * f},${y - 140} ${x + 100 * f},${y - 110} ${x + 48 * f},${y - 90} C${x + 40 * f},${y - 50} ${x + 36 * f},${y - 25} ${x + 34 * f},${y} Z"/>`; };
+  b += ant(-1) + ant(1);
+  b += FR('sammy')(425, 700, 250) + `<circle class="red o" cx="405" cy="694" r="22"/><circle cx="398" cy="687" r="6" fill="#fff"/>`;
+  [[110, 170], [740, 190], [120, 520], [740, 560], [250, 120], [600, 130]].forEach(([x, y], k) => b += k % 2 ? star(x, y, 26) : flake(x, y, 28));
+  b += TXT(425, 1032, 'Sammy is a reindeer this year!', 30);
+  b += TIP('Color in Reindeer Sammy and his antlers. Do not forget his shiny red nose!');
+  PAGES.push({ id: 'reindeer', name: '🦌 Reindeer Sammy', svg: page('reindeer', 'REINDEER SAMMY', b) });
+})();
+
+// 5. Santa's sleigh path maze (real maze, checked with BFS)
+(() => {
+  const R = 14, C = 13, S = 48, x0 = 170, y0 = 140;
+  const H = Array.from({ length: R + 1 }, () => Array(C).fill(true)), V = Array.from({ length: R }, () => Array(C + 1).fill(true));
+  let seed = 2026; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const seen = Array.from({ length: R }, () => Array(C).fill(false)), st = [[0, 0]]; seen[0][0] = true;
+  while (st.length) { const [r, c] = st[st.length - 1];
+    const nb = [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]].filter(([a, d]) => a >= 0 && a < R && d >= 0 && d < C && !seen[a][d]);
+    if (!nb.length) { st.pop(); continue; }
+    const [a, d] = nb[Math.floor(rnd() * nb.length)];
+    if (a !== r) H[Math.max(a, r)][c] = false; else V[r][Math.max(d, c)] = false;
+    seen[a][d] = true; st.push([a, d]); }
+  V[0][0] = false; H[R][C - 1] = false;
+  // BFS check: start cell (0,0) to end cell (R-1, C-1)
+  const dist = Array.from({ length: R }, () => Array(C).fill(-1)), q = [[0, 0]]; dist[0][0] = 0;
+  while (q.length) { const [r, c] = q.shift();
+    [[r - 1, c, !H[r][c]], [r + 1, c, !H[r + 1][c]], [r, c - 1, !V[r][c]], [r, c + 1, !V[r][c + 1]]].forEach(([a, d, open]) => { if (open && a >= 0 && a < R && d >= 0 && d < C && dist[a][d] < 0) { dist[a][d] = dist[r][c] + 1; q.push([a, d]); } }); }
+  let d = '';
+  for (let r = 0; r <= R; r++) for (let c = 0; c < C; c++) if (H[r][c]) d += `M${x0 + c * S},${y0 + r * S}h${S}`;
+  for (let r = 0; r < R; r++) for (let c = 0; c <= C; c++) if (V[r][c]) d += `M${x0 + c * S},${y0 + r * S}v${S}`;
+  let b = `<rect class="sky" x="${x0}" y="${y0}" width="${C * S}" height="${R * S}"/><path d="${d}" style="fill:none;stroke:#222;stroke-width:6;stroke-linecap:round"/>`;
+  b += TXT(425, 105, 'Help Robo fly the sleigh to the chimney!', 28);
+  b += `<path class="red o" d="M40,185 Q35,140 70,140 H130 Q150,140 150,165 V185Z"/><path d="M30,198 H150 Q168,198 165,180" style="fill:none;stroke:#222;stroke-width:6;stroke-linecap:round"/>` + FR('robo')(92, 160, 14) + TXT(95, 235, 'START', 20);
+  const hx = x0 + (C - 1) * S + S / 2;
+  b += `<rect class="red o" x="${hx - 55}" y="900" width="110" height="80"/><polygon class="brown o" points="${P([[hx - 70, 900], [hx, 850], [hx + 70, 900]])}"/><rect class="dark o" x="${hx - 25}" y="826" width="26" height="40"/><rect class="gold o" x="${hx - 15}" y="935" width="30" height="45"/>`;
+  b += TXT(hx - 150, 905, 'FINISH!', 22) + hatted('sammy', 160, 1000, 26) + hatted('dusty', 440, 1005, 24);
+  b += TIP('Draw a line from the sleigh to the house. Do not cross any walls!');
+  PAGES.push({ id: 'sleighmaze', name: '🛷 Sleigh Path Maze', svg: page('sleighmaze', "SANTA'S SLEIGH MAZE", b), ok: dist[R - 1][C - 1] > 0 });
+})();
+
+// 6. Spot the difference (5 differences, all shapes so they work in Ink Saver too)
+(() => {
+  const scene = (y0, v) => { let g = `<rect class="sky o" x="75" y="${y0}" width="700" height="400" rx="14"/>`;
+    if (!v) g += `<circle class="gold o" cx="700" cy="${y0 + 70}" r="32"/>`;                                    // 1. moon
+    g += `<path class="white o" d="M75,${y0 + 300} Q300,${y0 + 260} 425,${y0 + 290} T775,${y0 + 280} V${y0 + 386} Q775,${y0 + 400} 761,${y0 + 400} H89 Q75,${y0 + 400} 75,${y0 + 386}Z"/>`;
+    let t = tree(220, y0 + 340, 230); if (v) t = t.replace(/<polygon class="gold o"[^>]*\/>/, '');               // 2. tree star
+    g += t;
+    let gf = gift(375, y0 + 345, 60, 'red', 'gold'); if (v) gf = gf.replace(/<ellipse[^>]*\/>/g, '');             // 3. bow
+    g += gf + FR(v ? 'dusty' : 'robo')(475, y0 + 335, 22);                                                       // 4. Robo / Dusty
+    g += `<circle class="white o" cx="600" cy="${y0 + 320}" r="50"/><circle class="white o" cx="600" cy="${y0 + 245}" r="34"/><circle cx="588" cy="${y0 + 238}" r="4" fill="#222"/><circle cx="612" cy="${y0 + 238}" r="4" fill="#222"/><polygon class="orange o" points="${P([[600, y0 + 246], [600, y0 + 256], [628, y0 + 251]])}"/>`;
+    if (!v) g += `<rect class="dark o" x="570" y="${y0 + 205}" width="60" height="9"/><rect class="dark o" x="580" y="${y0 + 172}" width="40" height="34"/>`; // 5. hat
+    g += flake(130, y0 + 70, 24) + flake(400, y0 + 70, 24);
+    return g; };
+  let b = scene(80, 0) + scene(520, 1);
+  b += TXT(425, 970, 'Find 5 differences! Circle them in the bottom picture.', 26);
+  for (let k = 0; k < 5; k++) b += `<circle class="white o" cx="${265 + k * 80}" cy="1025" r="26"/>` + TXT(265 + k * 80, 1035, k + 1, 26);
+  b += TIP('Color a number each time you find one!');
+  PAGES.push({ id: 'spotdiff', name: '🔍 Spot the Difference', svg: page('spotdiff', 'SPOT THE DIFFERENCE', b), diffs: 5 });
+})();
+
+// 7. Tic-tac-toe with friend pieces
+(() => {
+  let b = `<rect class="green o" x="145" y="70" width="560" height="560" rx="22"/><rect class="white o" x="165" y="90" width="520" height="520" rx="12"/>`;
+  [1, 2].forEach(k => b += `<line class="ln" style="stroke-width:10" x1="${165 + k * 173.3}" y1="110" x2="${165 + k * 173.3}" y2="590"/><line class="ln" style="stroke-width:10" x1="185" y1="${90 + k * 173.3}" x2="665" y2="${90 + k * 173.3}"/>`);
+  b += TXT(425, 675, 'TEAM ROBO (top) vs TEAM SAMMY (bottom)', 24);
+  [['robo', 'red', 760], ['sammy', 'blue', 920]].forEach(([id, cl, y]) => { for (let k = 0; k < 5; k++) { const x = 105 + k * 160;
+    b += `<circle class="cut" cx="${x}" cy="${y}" r="70"/><circle class="${cl} o" cx="${x}" cy="${y}" r="62"/><circle class="white o" cx="${x}" cy="${y}" r="50"/>` + midFR(id, x, y, 24); } });
+  b += TIP('Cut out the pieces. Take turns putting them on the board. Get 3 in a row to win!');
+  PAGES.push({ id: 'ttt', name: '⭕ Friends Tic-Tac-Toe', svg: page('ttt', 'FRIENDS TIC-TAC-TOE', b) });
+})();
+
+// 8. Mini gift bag (fold pattern)
+(() => {
+  const out = [[95, 130], [715, 130], [715, 140], [755, 160], [755, 540], [715, 560], [715, 650], [95, 650]];
+  let b = `<polygon class="cut" points="${P(OFF(out, 8))}"/>`;
+  [[95, 220, 'red'], [315, 90, 'green'], [405, 220, 'red'], [625, 90, 'green']].forEach(([x, w, c]) => b += `<rect class="${c} o" x="${x}" y="130" width="${w}" height="430"/><rect x="${x}" y="560" width="${w}" height="90" style="${GRAY}"/>`);
+  b += `<polygon points="${P([[715, 140], [755, 160], [755, 540], [715, 560]])}" style="${GRAY}"/>`;
+  b += `<rect class="white o" x="95" y="130" width="620" height="60"/>` + TXT(405, 170, 'fold this top band down inside', 20);
+  [315, 405, 625].forEach(x => b += `<line class="cut" x1="${x}" y1="560" x2="${x}" y2="650"/>`);
+  [315, 405, 625, 715].forEach(x => b += FOLD(x, 190, x, 560)); b += FOLD(95, 560, 715, 560) + FOLD(95, 190, 715, 190);
+  b += `<rect class="white o" x="120" y="215" width="170" height="320" rx="12"/>` + hatted('sammy', 205, 440, 30) + TXT(205, 510, 'FOR YOU!', 24);
+  b += star(515, 330, 60) + flake(515, 470, 40);
+  [360, 670].forEach(x => b += star(x, 300, 18) + star(x, 420, 18, 'white'));
+  b += TXT(205, 612, 'fold under', 18) + TXT(515, 612, 'fold under', 18);
+  [700, 770].forEach(y => b += `<rect class="cut" x="88" y="${y - 7}" width="414" height="54"/><rect class="gold o" x="95" y="${y}" width="400" height="40"/>` + TXT(295, y + 28, 'handle', 18));
+  b += `<rect class="cut" x="560" y="680" width="240" height="150" rx="16"/><rect class="red o" x="568" y="688" width="224" height="134" rx="12"/><rect class="white o" x="580" y="700" width="200" height="110" rx="10"/><circle cx="600" cy="720" r="8" fill="#fff" stroke="#222" stroke-width="3"/>` + LTXT(600, 760, 'To:', 22) + LTXT(600, 800, 'From:', 22);
+  b += FR('robo')(220, 990, 30) + FR('sparks')(640, 995, 26) + TXT(425, 975, 'Put a tiny treat inside!', 26);
+  b += TIP('Cut around the outside. Fold on the dotted lines, tape the gray tab, and add the handles!');
+  PAGES.push({ id: 'bags', name: '🛍️ Mini Gift Bag', svg: page('bags', 'MINI GIFT BAG', b) });
+})();
+
+// 9. Napkin rings
+(() => {
+  let b = '';
+  ALL6.forEach((id, i) => { const y = 85 + i * 165;
+    b += `<rect class="cut" x="30" y="${y - 6}" width="790" height="132" rx="8"/><rect class="${cols6[i]} o" x="36" y="${y}" width="778" height="120" rx="6"/><rect class="white o" x="50" y="${y + 12}" width="680" height="96" rx="8"/>`;
+    b += midFR(id, 120, y + 60, 24) + `<text class="mid ${cols6[(i + 1) % 6]}" style="font-size:40px" x="430" y="${y + 74}" text-anchor="middle">MERRY CHRISTMAS!</text>` + holly(680, y + 60, 34);
+    b += `<rect x="744" y="${y}" width="70" height="120" style="${GRAY}"/>` + TXT(779, y + 66, 'glue', 18); });
+  b += TIP('Cut out each strip, roll it into a ring, glue the gray end, and slide a napkin inside!');
+  PAGES.push({ id: 'napkin', name: '🍽️ Friends Napkin Rings', svg: page('napkin', 'NAPKIN RINGS', b) });
+})();
+
+// 10. Cupcake toppers
+(() => {
+  let b = '';
+  const items = ['robo', 'sammy', 'dusty', 'star', 'tree', 'yum', 'sparks', 'gloop', 'karate'];
+  items.forEach((it, i) => { const x = 150 + (i % 3) * 275, y = 190 + Math.floor(i / 3) * 230;
+    b += `<circle class="cut" cx="${x}" cy="${y}" r="104"/><circle class="${cols6[i % 6]} o" cx="${x}" cy="${y}" r="95"/><circle class="white o" cx="${x}" cy="${y}" r="78"/>`;
+    if (it === 'star') b += star(x, y, 60); else if (it === 'tree') b += tree(x, y + 62, 120); else if (it === 'yum') b += `<text class="mid red" style="font-size:52px" x="${x}" y="${y + 18}" text-anchor="middle">YUM!</text>`;
+    else b += hatted(it, x, y + 22, it === 'sparks' ? 17 : 20); });
+  b += TXT(425, 790, 'Paper sticks: roll each one up tight and tape it.', 22);
+  for (let k = 0; k < 9; k++) b += `<rect class="white o" x="${50 + k * 85}" y="815" width="60" height="215"/><path d="M${50 + k * 85},860 l60,-30 M${50 + k * 85},920 l60,-30 M${50 + k * 85},980 l60,-30" style="stroke:#e53935;stroke-width:6"/>`;
+  b += TIP('Cut out the toppers, tape each one to a paper stick, and poke it in a cupcake!');
+  PAGES.push({ id: 'cupcake', name: '🧁 Cupcake Toppers', svg: page('cupcake', 'CUPCAKE TOPPERS', b) });
+})();
+
+// 11. Window snowflake friends
+(() => {
+  let b = '';
+  ALL6.forEach((id, i) => { const x = 230 + (i % 2) * 390, y = 240 + Math.floor(i / 2) * 335;
+    const pts = Array.from({ length: 24 }, (_, k) => { const a = -Math.PI / 2 + k * Math.PI / 12, r = k % 2 ? 108 : 145; return [+(x + Math.cos(a) * r).toFixed(1), +(y + Math.sin(a) * r).toFixed(1)]; });
+    b += CUTP(pts, 9) + `<polygon class="sky o" points="${P(pts)}"/>`;
+    for (let k = 0; k < 12; k++) { const a = -Math.PI / 2 + k * Math.PI / 6; b += `<circle class="white o" cx="${x + Math.cos(a) * 120}" cy="${y + Math.sin(a) * 120}" r="7"/>`; }
+    b += `<circle class="white o" cx="${x}" cy="${y}" r="78"/>` + midFR(id, x, y, 30); });
+  b += TIP('Cut out the snowflake friends and tape them on a window!');
+  PAGES.push({ id: 'winflake', name: '❄️ Window Snowflake Friends', svg: page('winflake', 'WINDOW SNOWFLAKE FRIENDS', b) });
+})();
+
+// 12. Family Nice List check-off
+(() => {
+  let b = TXT(425, 100, 'Check a box when someone is extra nice!', 26);
+  const cols = [['Helped', 'out'], ['Shared', ''], ['Said', 'thank you'], ['Gave a', 'hug']];
+  b += `<rect class="gold o" x="50" y="125" width="760" height="90"/>` + TXT(190, 180, 'NAME', 26);
+  cols.forEach(([a, c], k) => { const x = 330 + k * 120; b += `<line class="ln" x1="${x}" y1="125" x2="${x}" y2="880"/>` + TXT(x + 60, c ? 162 : 178, a, 20) + (c ? TXT(x + 60, 190, c, 20) : ''); });
+  for (let r = 0; r < 7; r++) { const y = 215 + r * 95;
+    b += `<line class="ln" x1="50" y1="${y + 95}" x2="810" y2="${y + 95}"/><line x1="75" y1="${y + 65}" x2="305" y2="${y + 65}" style="stroke:#bbb;stroke-width:3"/>`;
+    for (let k = 0; k < 4; k++) b += `<rect class="white o" x="${370 + k * 120}" y="${y + 27}" width="40" height="40" rx="6"/>`; }
+  b += `<rect x="50" y="125" width="760" height="755" fill="none" stroke="#222" stroke-width="4"/>`;
+  b += hatted('robo', 130, 1010, 26) + hatted('sammy', 720, 1015, 24) + TXT(425, 980, 'Everybody on this list', 26) + TXT(425, 1015, 'gets a big hug!', 26);
+  b += TIP('Write each person in your family, then check boxes all through Christmas week!');
+  PAGES.push({ id: 'famnice', name: '✅ Family Nice List', svg: page('famnice', 'FAMILY NICE LIST', b) });
+})();
+
+// 13. Wreath kit (build your own)
+(() => {
+  let b = `<circle class="cut" cx="300" cy="370" r="265"/><circle class="green o" cx="300" cy="370" r="255"/>`;
+  for (let k = 0; k < 18; k++) { const a = k / 18 * Math.PI * 2, x = 300 + Math.cos(a) * 195, y = 370 + Math.sin(a) * 195; b += `<ellipse class="lgreen o" cx="${x}" cy="${y}" rx="34" ry="16" transform="rotate(${a * 57.3 + 60} ${x} ${y})"/>`; }
+  b += `<circle class="white o" cx="300" cy="370" r="135"/><circle class="cut" cx="300" cy="370" r="125"/>` + TXT(300, 378, 'cut this hole', 20);
+  b += `<rect class="cut" x="600" y="110" width="220" height="200" rx="14"/><path class="red o" d="M710,200 l-80,-50 l0,90z M710,200 l80,-50 l0,90z M710,200 l-35,90 l28,-6 l7,-84z M710,200 l35,90 l-28,-6 l-7,-84z"/><circle class="red o" cx="710" cy="200" r="22"/>` + TXT(710, 140, 'bow', 18);
+  [[660, 390], [770, 390], [715, 510]].forEach(([x, y]) => b += `<circle class="cut" cx="${x}" cy="${y}" r="48"/>` + [[-12, -8], [12, -8], [0, 12]].map(([dx, dy]) => `<circle class="red o" cx="${x + dx}" cy="${y + dy}" r="14"/>`).join(''));
+  b += TXT(715, 590, 'berries', 18);
+  ALL6.forEach((id, k) => { const x = 95 + k * 132;
+    b += `<circle class="cut" cx="${x}" cy="740" r="68"/><circle class="${cols6[k]} o" cx="${x}" cy="740" r="60"/><circle class="white o" cx="${x}" cy="740" r="50"/>` + midFR(id, x, 740, 16);
+    b += `<circle class="cut" cx="${x}" cy="910" r="66"/>` + (k % 2 ? holly(x, 915, 50) : star(x, 910, 50, k % 4 ? 'gold' : 'orange')); });
+  b += TIP('Cut out the ring and all the pieces. Glue them on to make your own wreath!');
+  PAGES.push({ id: 'wreathkit', name: '🎀 Build-a-Wreath Kit', svg: page('wreathkit', 'BUILD-A-WREATH KIT', b) });
+})();
+
+// 14. Thankful chain
+(() => {
+  let b = '';
+  for (let k = 0; k < 10; k++) { const y = 75 + k * 98, cl = ['red', 'green', 'gold', 'blue', 'purple'][k % 5];
+    b += `<rect class="cut" x="34" y="${y - 6}" width="782" height="92"/><rect class="${cl} o" x="40" y="${y}" width="770" height="80" rx="6"/>` + TXT(75, y + 47, 'glue', 16);
+    b += `<rect class="white o" x="115" y="${y + 10}" width="600" height="60" rx="8"/>` + LTXT(130, y + 48, 'I am thankful for', 22) + `<line class="ln" x1="345" y1="${y + 52}" x2="700" y2="${y + 52}"/>`;
+    b += k % 2 ? star(760, y + 40, 26, 'white') : midFR(ALL6[(k / 2) % 6], 762, y + 40, 13); }
+  b += TIP('Write something you are thankful for on each strip, then loop them into a chain!');
+  PAGES.push({ id: 'thankchain', name: '🙏 Thankful Chain', svg: page('thankchain', 'THANKFUL CHAIN', b) });
+})();
+
+// 15. Pinwheel
+(() => {
+  const L = 145, T = 100, Rr = 705, Bt = 660, cx = 425, cy = 380;
+  let b = `<rect class="cut" x="${L - 9}" y="${T - 9}" width="578" height="578"/>`;
+  [[[L, T], [Rr, T], 'red'], [[Rr, T], [Rr, Bt], 'green'], [[Rr, Bt], [L, Bt], 'gold'], [[L, Bt], [L, T], 'blue']].forEach(([a, c, cl]) => b += `<polygon class="${cl} o" points="${P([a, c, [cx, cy]])}"/>`);
+  [[L, T], [Rr, T], [Rr, Bt], [L, Bt]].forEach(([x, y]) => b += `<line x1="${x}" y1="${y}" x2="${x + (cx - x) * .65}" y2="${y + (cy - y) * .65}" style="stroke:#222;stroke-width:5;stroke-dasharray:14 7"/>`);
+  [[185, 116], [690, 140], [665, 645], [160, 620]].forEach(([x, y]) => b += `<circle cx="${x}" cy="${y}" r="12" fill="#222"/>`);
+  b += `<circle class="white o" cx="${cx}" cy="${cy}" r="34"/><circle cx="${cx}" cy="${cy}" r="12" fill="#222"/>`;
+  b += star(270, 260, 26, 'white') + star(580, 500, 26, 'white') + flake(560, 250, 28) + flake(290, 510, 28);
+  b += `<circle class="cut" cx="210" cy="830" r="88"/><circle class="purple o" cx="210" cy="830" r="80"/><circle class="white o" cx="210" cy="830" r="66"/>` + midFR('sammy', 210, 830, 20) + TXT(210, 945, 'middle cap', 18);
+  [750, 850, 950].forEach(y => b += `<rect class="cut" x="383" y="${y - 7}" width="424" height="64"/><rect class="white o" x="390" y="${y}" width="410" height="50"/>` + TXT(595, y + 33, 'stick: roll it up tight', 18));
+  b += TIP('Cut on the dashed lines. Fold each dot to the middle, tape, add the cap and a stick!');
+  PAGES.push({ id: 'pinwheel', name: '🌀 Christmas Pinwheel', svg: page('pinwheel', 'CHRISTMAS PINWHEEL', b) });
+})();
+
+// 16. Cut-and-build Robo's sleigh
+(() => {
+  const side = `M215,380 V200 Q215,185 230,185 H560 Q610,185 640,140 Q665,105 700,120 Q725,135 705,160 Q680,175 670,200 Q650,290 635,380 Z`;
+  const deco = `<rect class="gold o" x="215" y="260" width="425" height="26"/>` + star(300, 330, 20) + star(420, 330, 20) + star(540, 330, 20);
+  let b = `<rect class="cut" x="80" y="95" width="660" height="745" rx="16"/>`;
+  b += `<path class="red o" d="${side}"/>${deco}<g transform="matrix(1 0 0 -1 0 940)"><path class="red o" d="${side}"/>${deco}</g>`;
+  b += `<rect class="gold o" x="215" y="380" width="420" height="180"/>` + TXT(425, 480, 'ROBO SITS HERE', 26);
+  b += `<rect class="green o" x="95" y="380" width="120" height="180"/>` + star(155, 470, 30);
+  b += `<polygon points="${P([[95, 380], [115, 350], [195, 350], [215, 380]])}" style="${GRAY}"/><polygon points="${P([[95, 560], [115, 590], [195, 590], [215, 560]])}" style="${GRAY}"/>`;
+  b += FOLD(215, 380, 635, 380) + FOLD(215, 560, 635, 560) + FOLD(215, 380, 215, 560) + FOLD(95, 380, 215, 380) + FOLD(95, 560, 215, 560);
+  b += TXT(160, 335, 'glue tab', 16) + TXT(160, 620, 'glue tab', 16);
+  [['robo', 200], ['sparks', 420]].forEach(([id, x]) => { b += `<rect class="cut" x="${x - 95}" y="860" width="190" height="200" rx="10"/><rect class="white o" x="${x - 88}" y="867" width="176" height="140" rx="8"/>` + hatted(id, x, 975, id === 'sparks' ? 20 : 24);
+    b += `<rect x="${x - 88}" y="1012" width="176" height="40" style="${GRAY}"/>` + TXT(x, 1039, 'fold back', 16); });
+  b += `<rect class="cut" x="545" y="880" width="120" height="130" rx="10"/>` + gift(605, 960, 70, 'blue', 'gold') + `<rect class="cut" x="680" y="890" width="110" height="120" rx="10"/>` + gift(735, 965, 60, 'green', 'gold');
+  b += TIP('Cut out the big box, then the black outline. Fold up the sides and back, glue the tabs!');
+  PAGES.push({ id: 'robosleigh', name: "🛷 Build Robo's Sleigh", svg: page('robosleigh', "BUILD ROBO'S SLEIGH", b) });
+})();
+
+// 17. Word scramble
+(() => {
+  const W = [['STAR', 'TRAS', (x, y) => star(x, y, 32)], ['TREE', 'ERTE', (x, y) => tree(x, y + 34, 62)], ['SNOW', 'WOSN', (x, y) => flake(x, y, 30)], ['GIFT', 'FIGT', (x, y) => gift(x, y + 6, 44, 'red', 'gold')],
+    ['BELL', 'LEBL', (x, y) => bellShape(x, y - 4, 28, 'gold')], ['CANE', 'ENCA', (x, y) => cane(x - 12, y - 32, 64)], ['ROBO', 'OBOR', (x, y) => FR('robo')(x, y + 10, 17)], ['SAMMY', 'MYMAS', (x, y) => FR('sammy')(x, y + 8, 16)]];
+  let b = TXT(425, 100, 'Unscramble the letters to spell Christmas words!', 26);
+  W.forEach(([w, s, ic], k) => { const y = 160 + k * 102;
+    b += `<circle class="white o" cx="90" cy="${y}" r="44"/>` + ic(90, y);
+    [...s].forEach((ch, j) => b += `<rect class="${cols6[(k + j) % 6]} o" x="${160 + j * 58}" y="${y - 26}" width="52" height="52" rx="8"/><rect class="white" x="${168 + j * 58}" y="${y - 18}" width="36" height="36" rx="6"/>` + TXT(186 + j * 58, y + 12, ch, 30));
+    b += TXT(475, y + 12, '=', 36) + `<line class="ln" x1="520" y1="${y + 18}" x2="800" y2="${y + 18}"/>`; });
+  b += `<text class="tiny" transform="rotate(180 425 990)" x="425" y="990" text-anchor="middle">Answers: STAR, TREE, SNOW, GIFT, BELL, CANE, ROBO, SAMMY</text>`;
+  b += midFR('karate', 90, 1000, 18) + midFR('gloop', 760, 1000, 18);
+  b += TIP('Stuck? Turn the page upside down to see the answers!');
+  PAGES.push({ id: 'scramble', name: '🔤 Christmas Word Scramble', svg: page('scramble', 'CHRISTMAS WORD SCRAMBLE', b) });
+})();
+
+// 18. Coloring postcards
+(() => {
+  let b = '';
+  const T = ['HI FROM THE NORTH POLE!', 'MERRY CHRISTMAS!', 'LET IT SNOW!', 'HO HO HO!'], W = ['robo', 'sammy', 'karate', 'gloop'];
+  T.forEach((t, k) => { const y = 75 + k * 248;
+    b += `<rect class="cut" x="34" y="${y - 6}" width="782" height="240" rx="10"/><rect class="${cols6[k]} o" x="40" y="${y}" width="385" height="228" rx="8"/><rect class="white o" x="54" y="${y + 14}" width="357" height="200" rx="6"/>`;
+    b += TXT(232, y + 46, t, 22) + hatted(W[k], 140, y + 180, 26) + tree(320, y + 212, 118);
+    b += `<rect class="white o" x="425" y="${y}" width="385" height="228" rx="8"/><rect x="720" y="${y + 16}" width="74" height="84" fill="#fff" stroke="#222" stroke-width="3" stroke-dasharray="6 4"/>` + star(757, y + 58, 26);
+    b += LTXT(450, y + 60, 'Dear', 22) + `<line class="ln" x1="510" y1="${y + 62}" x2="700" y2="${y + 62}"/>`;
+    [115, 160].forEach(dy => b += `<line x1="450" y1="${y + dy}" x2="790" y2="${y + dy}" style="stroke:#bbb;stroke-width:3"/>`);
+    b += LTXT(450, y + 205, 'Love,', 22) + `<line class="ln" x1="520" y1="${y + 207}" x2="790" y2="${y + 207}"/>`; });
+  b += TIP('Cut out the postcards, color the pictures, and write a note to someone you love!');
+  PAGES.push({ id: 'postcard', name: '📮 Coloring Postcards', svg: page('postcard', 'CHRISTMAS POSTCARDS', b) });
+})();
+
+// 19. Christmas dinner menu
+(() => {
+  let b = `<rect class="green o" x="40" y="70" width="770" height="990" rx="24"/><rect class="white o" x="65" y="95" width="720" height="940" rx="16"/>`;
+  b += `<text class="mid red" style="font-size:54px" x="425" y="175" text-anchor="middle">CHRISTMAS DINNER</text><text class="mid gold" style="font-size:54px" x="425" y="240" text-anchor="middle">MENU</text>`;
+  [['To start:', 320], ['Main dish:', 460], ['On the side:', 600], ['Dessert:', 740], ['To drink:', 880]].forEach(([t, y]) => {
+    b += LTXT(105, y, t, 28) + `<line x1="105" y1="${y + 50}" x2="540" y2="${y + 50}" style="stroke:#bbb;stroke-width:3"/><line x1="105" y1="${y + 100}" x2="540" y2="${y + 100}" style="stroke:#bbb;stroke-width:3"/>`; });
+  b += hatted('sammy', 670, 450, 34) + TXT(670, 520, 'Chef Sammy', 22) + hatted('robo', 670, 790, 34) + TXT(670, 860, 'Waiter Robo', 22);
+  b += holly(120, 995, 40) + holly(730, 995, 40) + TXT(425, 1005, 'Yum! Enjoy your Christmas dinner!', 24);
+  b += TIP('Ask what is for dinner, then write or draw it on the menu. Put it on the table!');
+  PAGES.push({ id: 'menu', name: '📋 Christmas Dinner Menu', svg: page('menu', '', b) });
+})();
+
+// 20. Santa's cookie plate placemat
+(() => {
+  let b = `<rect class="green o" x="30" y="70" width="790" height="990" rx="30"/><rect class="white o" x="50" y="90" width="750" height="950" rx="20"/>`;
+  b += `<circle class="red o" cx="310" cy="390" r="240"/><circle class="white o" cx="310" cy="390" r="205"/>`;
+  b += `<text class="mid green" style="font-size:40px" x="310" y="300" text-anchor="middle">COOKIES</text><text class="mid green" style="font-size:40px" x="310" y="350" text-anchor="middle">FOR SANTA</text>` + TXT(310, 440, '(put them here!)', 24);
+  [[240, 520], [380, 520]].forEach(([x, y]) => b += `<circle class="brown o" cx="${x}" cy="${y}" r="40"/><circle cx="${x - 12}" cy="${y - 8}" r="6" fill="#222"/><circle cx="${x + 14}" cy="${y + 4}" r="6" fill="#222"/><circle cx="${x - 2}" cy="${y + 18}" r="6" fill="#222"/>`);
+  b += `<circle class="sky o" cx="660" cy="280" r="110"/><circle class="white o" cx="660" cy="280" r="85"/>` + TXT(660, 275, 'MILK', 34) + TXT(660, 310, 'HERE', 26);
+  b += `<rect class="orange o" x="565" y="440" width="200" height="190" rx="16"/><rect class="white o" x="580" y="455" width="170" height="160" rx="10"/>` + TXT(665, 485, 'CARROTS FOR', 18) + TXT(665, 508, 'THE REINDEER', 18);
+  [610, 665, 720].forEach(x => b += `<polygon class="orange o" points="${P([[x - 14, 530], [x + 14, 530], [x, 600]])}"/><path class="lgreen o" d="M${x},530 l-12,-14 l12,6 l12,-6z"/>`);
+  b += `<rect class="white o" x="90" y="680" width="670" height="230" rx="14" style="stroke-dasharray:10 6"/>` + LTXT(120, 730, 'Dear Santa,', 30);
+  [790, 860].forEach(y => b += `<line x1="120" y1="${y}" x2="730" y2="${y}" style="stroke:#bbb;stroke-width:3"/>`);
+  b += hatted('robo', 130, 1005, 24) + hatted('sammy', 720, 1010, 22) + TXT(425, 990, 'Thank you, Santa!', 30);
+  b += TIP('Put it on the table on Christmas Eve with cookies, milk and carrots!');
+  PAGES.push({ id: 'cookieplate', name: "🥛 Santa's Cookie Placemat", svg: page('cookieplate', "SANTA'S COOKIE PLATE", b) });
+})();
+
+// 21. Count the ornaments (math)
+(() => {
+  let b = `<polygon class="green o" points="105,820 745,820 425,500"/><polygon class="green o" points="165,600 685,600 425,340"/><polygon class="green o" points="245,400 605,400 425,170"/><rect class="brown o" x="385" y="820" width="80" height="60"/>`;
+  const balls = [[390, 330], [330, 500], [520, 470], [270, 720], [560, 720], [420, 760]], stars = [[425, 165, 40], [450, 250, 24], [380, 560, 24], [600, 560, 24], [330, 790, 24]],
+    bells = [[400, 430], [500, 640], [200, 780]], canes = [[470, 360], [300, 540], [620, 730]], gifts = [[230, 895, 70, 'blue'], [640, 900, 60, 'purple'], [530, 910, 50, 'red']];
+  balls.forEach(([x, y]) => b += `<circle class="red o" cx="${x}" cy="${y}" r="20"/>`);
+  stars.forEach(([x, y, r]) => b += star(x, y, r));
+  bells.forEach(([x, y]) => b += bellShape(x, y, 22, 'gold'));
+  canes.forEach(([x, y]) => b += cane(x, y, 50));
+  gifts.forEach(([x, y, s, c]) => b += gift(x, y, s, c, 'gold'));
+  b += FR('sparks')(110, 330, 28) + FR('robo')(750, 330, 28);
+  const ans = [['balls', (x, y) => `<circle class="red o" cx="${x}" cy="${y}" r="14"/>`], ['stars', (x, y) => star(x, y, 17)], ['bells', (x, y) => bellShape(x, y - 3, 14, 'gold')], ['canes', (x, y) => cane(x - 8, y - 18, 34)], ['gifts', (x, y) => gift(x, y + 4, 26, 'blue', 'gold')]];
+  ans.forEach(([t, ic], k) => { const x = 95 + k * 165; b += ic(x - 30, 1010) + `<rect class="white o" x="${x}" y="988" width="56" height="48" rx="8"/>` + TXT(x + 28, 978, t, 16); });
+  b += TIP('How many of each can you find? Write the number in the box!');
+  PAGES.push({ id: 'countorn', name: '🔢 Count the Ornaments', svg: page('countorn', 'COUNT THE ORNAMENTS', b), counts: { balls: balls.length, stars: stars.length, bells: bells.length, canes: canes.length, gifts: gifts.length } });
+})();
+
+// 22. What comes next? (patterns)
+(() => {
+  const I = { S: (x, y) => star(x, y, 36), T: (x, y) => tree(x, y + 40, 76), G: (x, y) => gift(x, y + 6, 54, 'red', 'gold'), B: (x, y) => bellShape(x, y - 4, 32, 'gold'), F: (x, y) => flake(x, y, 34), C: (x, y) => cane(x - 14, y - 38, 76),
+    s: (x, y) => star(x, y, 20), R: (x, y) => FR('robo')(x, y + 12, 20), M: (x, y) => FR('sammy')(x, y + 10, 18), D: (x, y) => FR('dusty')(x, y + 12, 19), K: (x, y) => FR('karate')(x, y + 12, 18) };
+  const rows = ['STSTS', 'RMRMR', 'GGBGG', 'FCSFC', 'sSsSs', 'DKKDK'];
+  let b = TXT(425, 100, 'What comes next? Draw it in the empty box!', 28);
+  rows.forEach((r, k) => { const y = 180 + k * 135;
+    b += `<rect class="${cols6[k]} o" x="40" y="${y - 58}" width="770" height="116" rx="14"/><rect class="white o" x="52" y="${y - 48}" width="600" height="96" rx="10"/>`;
+    [...r].forEach((c, j) => b += I[c](110 + j * 120, y));
+    b += `<rect x="672" y="${y - 48}" width="124" height="96" rx="10" fill="#fff" stroke="#222" stroke-width="3" stroke-dasharray="10 6"/>` + TXT(734, y + 14, '?', 44); });
+  b += hatted('robo', 160, 1010, 24) + hatted('gloop', 690, 1012, 22) + TXT(425, 1000, 'Pattern power!', 30);
+  b += TIP('Look at the pictures. What should come next in each row?');
+  PAGES.push({ id: 'pattern', name: '🧠 What Comes Next?', svg: page('pattern', 'WHAT COMES NEXT?', b) });
+})();
+
+// 23-25. Three new wrapping papers
+const WRAP = (id, name, b) => PAGES.push({ id, name, svg: `<svg viewBox="0 0 850 1100" xmlns="http://www.w3.org/2000/svg"><rect width="850" height="1100" fill="#fff"/>${b}</svg>` });
+(() => {
+  let b = `<rect class="green" x="0" y="0" width="850" height="1100"/>`;
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 5; c++) { const x = 110 + c * 210 + (r % 2) * 105 - (r % 2 ? 210 : 0), y = 100 + r * 185;
+    if (x < -60 || x > 910) continue;
+    b += `<circle class="white o" cx="${x}" cy="${y}" r="70"/>` + hatted(ALL6[(r * 2 + c) % 6], x, y + 26, 22) + star(x + 105, y, 20, 'gold'); }
+  WRAP('wrap4', '🎁 Santa Hat Wrapping Paper', b);
+})();
+(() => {
+  let b = `<rect class="dark" x="0" y="0" width="850" height="1100"/>`;
+  let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  for (let k = 0; k < 90; k++) b += `<circle class="white" cx="${(rnd() * 850).toFixed(0)}" cy="${(rnd() * 1100).toFixed(0)}" r="${(3 + rnd() * 5).toFixed(1)}" style="stroke:#222;stroke-width:1"/>`;
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 3; c++) { const x = 150 + c * 275 + (r % 2 ? 137 : 0), y = 120 + r * 220;
+    if (x > 800) { b += `<circle class="white o" cx="${x - 825}" cy="${y}" r="62"/>` + flake(x - 825, y, 50); continue; }
+    b += `<circle class="sky o" cx="${x}" cy="${y}" r="62"/>` + midFR(ALL6[(r + c * 2) % 6], x, y, 27);
+    b += `<circle class="white o" cx="${x + 137}" cy="${y + 110}" r="40"/>` + flake(x + 137, y + 110, 32); }
+  WRAP('wrap5', '🎁 Snowy Night Wrapping Paper', b);
+})();
+(() => {
+  let b = `<rect class="gold" x="0" y="0" width="850" height="1100"/>`;
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 5; c++) { const x = 85 + c * 170, y = 95 + r * 155;
+    b += (r + c) % 2 ? gift(x, y + 10, 76, cols6[(r + c * 3) % 6 === 2 ? 0 : (r + c * 3) % 6], 'white') : FR(ALL6[(r * 3 + c) % 6])(x, y + 14, 26);
+    b += star(x + 85, y + 78, 12, 'red'); }
+  WRAP('wrap6', '🎁 Present Pile Wrapping Paper', b);
+})();
+
+// 26. Color by number
+(() => {
+  const K = [['1', 'green', 'green'], ['2', 'red', 'red'], ['3', 'yellow', 'gold'], ['4', 'brown', 'brown'], ['5', 'blue', 'blue'], ['6', 'purple', 'purple']];
+  let b = '';
+  K.forEach(([n, w, cl], k) => { const x = 30 + k * 132; b += `<rect class="${cl} o" x="${x}" y="80" width="40" height="40" rx="6"/>` + LTXT(x + 46, 108, `${n} ${w}`, 18); });
+  const W = 'fill:#fff;stroke:#222;stroke-width:3;stroke-linejoin:round', N = (x, y, n, s = 26) => TXT(x, y + s * .35, n, s);
+  b += `<polygon style="${W}" points="110,820 550,820 330,500"/><polygon style="${W}" points="160,640 500,640 330,360"/><polygon style="${W}" points="210,470 450,470 330,250"/><rect style="${W}" x="300" y="820" width="60" height="60"/>`;
+  b += N(330, 420, 1) + N(330, 600, 1) + N(330, 780, 1) + N(330, 850, 4);
+  [[270, 440, 2], [400, 560, 2], [230, 760, 2], [390, 440, 5], [250, 590, 5], [430, 760, 5]].forEach(([x, y, n]) => b += `<circle style="${W}" cx="${x}" cy="${y}" r="22"/>` + N(x, y, n, 22));
+  b += `<polygon style="${W}" points="${P(starPts(330, 240, 50, .45))}"/>` + N(330, 244, 3, 22);
+  b += `<rect style="${W}" x="560" y="740" width="140" height="140"/><rect style="${W}" x="615" y="740" width="30" height="140"/><rect style="${W}" x="560" y="795" width="140" height="30"/>`;
+  [[587, 767], [673, 767], [587, 852], [673, 852]].forEach(([x, y]) => b += N(x, y, 5, 22));
+  b += N(630, 810, 2, 18);
+  b += `<rect style="${W}" x="720" y="790" width="90" height="90"/><rect style="${W}" x="755" y="790" width="20" height="90"/>` + N(737, 835, 6, 20) + N(793, 835, 6, 20) + N(765, 835, 3, 15);
+  b += FR('robo')(650, 520, 50);
+  b += TXT(425, 960, 'Color each space with the color of its number!', 26);
+  b += TIP('Use crayons to color by number. Then color Robo any way you like!');
+  PAGES.push({ id: 'colornum', name: '🖍️ Color by Number', svg: page('colornum', 'COLOR BY NUMBER', b) });
+})();
+
+// 27. Star gift tags
+(() => {
+  let b = '';
+  for (let i = 0; i < 6; i++) { const x = 230 + (i % 2) * 390, y = 250 + Math.floor(i / 2) * 335, pts = starPts(x, y, 160);
+    b += CUTP(pts, 9) + `<polygon class="${cols6[i]} o" points="${P(pts)}"/><circle class="white o" cx="${x}" cy="${y + 6}" r="80"/><circle cx="${x}" cy="${y - 118}" r="9" fill="#fff" stroke="#222" stroke-width="3"/>`;
+    b += LTXT(x - 64, y - 6, 'To:', 20) + `<line class="ln" x1="${x - 24}" y1="${y - 4}" x2="${x + 62}" y2="${y - 4}"/>` + LTXT(x - 64, y + 44, 'From:', 20) + `<line class="ln" x1="${x}" y1="${y + 46}" x2="${x + 62}" y2="${y + 46}"/>`; }
+  b += TIP('Cut out the star tags, punch the hole, write the names, and tie them on presents!');
+  PAGES.push({ id: 'startags', name: '⭐ Star Gift Tags', svg: page('startags', 'STAR GIFT TAGS', b) });
+})();
+
+// 28. Pop-up card
+(() => {
+  let b = `<rect class="cut" x="69" y="74" width="712" height="632" rx="10"/><rect class="white o" x="75" y="80" width="700" height="620" rx="8"/>` + TXT(425, 112, '(the inside of your card)', 18);
+  b += `<text class="mid red" style="font-size:46px" x="425" y="210" text-anchor="middle">MERRY CHRISTMAS!</text>` + holly(130, 150, 40) + holly(720, 150, 40) + star(200, 280, 22) + star(650, 280, 22);
+  b += FOLD(75, 390, 365, 390) + FOLD(485, 390, 775, 390) + FOLD(365, 320, 485, 320) + FOLD(365, 460, 485, 460) + TXT(220, 380, 'fold', 16) + TXT(630, 380, 'fold', 16);
+  [365, 485].forEach(x => b += `<line x1="${x}" y1="320" x2="${x}" y2="460" style="stroke:#222;stroke-width:6"/>`);
+  b += TXT(425, 345, 'cut', 16) + TXT(425, 400, 'step', 18) + TXT(425, 445, 'cut', 16);
+  b += LTXT(110, 580, 'To:', 24) + `<line class="ln" x1="160" y1="582" x2="340" y2="582"/>` + LTXT(510, 580, 'From:', 24) + `<line class="ln" x1="585" y1="582" x2="740" y2="582"/>`;
+  b += star(300, 650, 18) + star(550, 650, 18) + flake(425, 640, 26);
+  [['robo', 175, 'red'], ['sammy', 425, 'green'], ['karate', 675, 'blue']].forEach(([id, x, cl]) => b += `<circle class="cut" cx="${x}" cy="850" r="104"/><circle class="${cl} o" cx="${x}" cy="850" r="95"/><circle class="white o" cx="${x}" cy="850" r="80"/>` + hatted(id, x, 880, 24));
+  b += TXT(425, 990, 'Glue one friend on the front of the pop-up step!', 24);
+  b += TIP('Fold the card in half, cut the 2 black lines, unfold, and push the step forward. Pop!');
+  PAGES.push({ id: 'popup', name: '🎉 Pop-Up Card', svg: page('popup', 'POP-UP CHRISTMAS CARD', b) });
+})();
+
+// 29. Elf hat & ears headband (wearable)
+(() => {
+  let b = '';
+  [85, 210].forEach((y, k) => { b += `<rect class="cut" x="30" y="${y - 6}" width="790" height="102" rx="10"/><rect class="green o" x="36" y="${y}" width="778" height="90" rx="8"/>`;
+    for (let i = 0; i < 7; i++) b += i % 2 ? star(90 + i * 112, y + 45, 24, 'gold') : `<circle class="red o" cx="${90 + i * 112}" cy="${y + 45}" r="16"/>`;
+    b += TXT(425, y + 110, `headband strip ${k + 1}: tape the strips together to fit your head`, 16); });
+  b += `<rect class="cut" x="40" y="350" width="470" height="650" rx="16"/>`;
+  b += `<path class="green o" d="M80,900 Q200,640 290,460 Q360,340 455,385 Q410,395 370,470 Q300,650 470,900 Z"/><circle class="gold o" cx="462" cy="384" r="28"/>`;
+  b += `<rect class="red o" x="60" y="890" width="430" height="80" rx="16"/>`;
+  for (let i = 0; i < 6; i++) b += `<circle class="white o" cx="${100 + i * 70}" cy="930" r="13"/>`;
+  b += star(275, 780, 46) + midFR('dusty', 275, 655, 22);
+  const ear = (f, y) => { const x = 680; return `<path class="pink o" d="M${x - 70 * f},${y + 100} Q${x - 120 * f},${y - 20} ${x + 110 * f},${y - 110} Q${x + 50 * f},${y + 10} ${x + 70 * f},${y + 100} Z"/><path d="M${x - 40 * f},${y + 80} Q${x - 70 * f},${y} ${x + 70 * f},${y - 70}" style="fill:none;stroke:#222;stroke-width:3"/><rect x="${x - 70}" y="${y + 100}" width="140" height="34" style="${GRAY}"/>` + TXT(x, y + 124, 'tape tab', 16); };
+  b += `<rect class="cut" x="545" y="360" width="275" height="300" rx="16"/><rect class="cut" x="545" y="690" width="275" height="300" rx="16"/>` + ear(-1, 490) + ear(1, 820);
+  b += TIP('Cut out the band, the hat and the ears. Tape them on the band and be an elf!');
+  PAGES.push({ id: 'elfhat', name: '🧝 Elf Hat & Ears', svg: page('elfhat', 'ELF HAT AND EARS', b) });
+})();
+
+// 30. Christmas job badges (wearable)
+(() => {
+  const J = [['OFFICIAL', 'ELF'], ['COOKIE', 'TESTER'], ['TREE', 'DECORATOR'], ['GIFT', 'WRAPPER'], ['SNOW', 'CHIEF'], ['REINDEER', 'FEEDER'], ['HUG', 'GIVER'], ['SANTA', 'HELPER'], ['NICE LIST', 'MEMBER']];
+  let b = '';
+  J.forEach(([a, c], i) => { const x = 155 + (i % 3) * 270, y = 215 + Math.floor(i / 3) * 310;
+    b += `<circle class="cut" cx="${x}" cy="${y}" r="133"/><circle class="${cols6[i % 6]} o" cx="${x}" cy="${y}" r="125"/><circle class="white o" cx="${x}" cy="${y}" r="105"/>`;
+    b += midFR(ALL6[i % 6], x, y - 38, 23) + TXT(x, y + 42, a, 22) + TXT(x, y + 72, c, 20); });
+  b += TIP('Cut out a badge and tape it on your shirt. Now that is your Christmas job!');
+  PAGES.push({ id: 'badges', name: '🏅 Christmas Job Badges', svg: page('badges', 'CHRISTMAS JOB BADGES', b) });
+})();
+}
+
 // ---------- the store ----------
 ['wrapf', 'friends'].forEach(id => { const i = PAGES.findIndex(p => p.id === id); PAGES.unshift(PAGES.splice(i, 1)[0]); });
 const META = {
@@ -1531,8 +2103,48 @@ const META = {
   flower:  { cat: 'deco', tag: null, ink: 3, stars: 4, n: 31, rev: ['Prism Robo', 'Red and green and gold! Gorgeous!'] },
   cocoa:   { cat: 'friends', tag: ['COZY', 'new'], ink: 2, stars: 5, n: 76, rev: ['Frosty Bot', 'H-h-hot cocoa? I might melt. Worth it.'] },
   coupon:  { cat: 'tags', tag: ['GIFT IDEA', 'gold'], ink: 2, stars: 5, n: 150, rev: ['Sammy', 'I accept the I WILL FEED THE CAT coupon. Daily.'] },
+  bingo:   { cat: 'cards', tag: ['GAME!', 'new'], ink: 2, stars: 5, n: 61, rev: ['Polly Bolt', 'BINGO! BINGO! BINGO!'] },
+  masks:   { cat: 'friends', tag: ['WEAR IT!', 'gold'], ink: 2, stars: 5, n: 88, rev: ['Mirror Robo', 'A puppet show! I play Robo. Wait, I always do.'] },
+  maze:    { cat: 'cards', tag: ['PUZZLE', 'new'], ink: 1, stars: 5, n: 47, rev: ['Sammy', 'Easy. I always find the treats.'] },
+  dots:    { cat: 'cards', tag: null, ink: 1, stars: 4, n: 30, rev: ['Wind-Up Wally', 'One... two... three... *click*'] },
+  cchain:  { cat: 'deco', tag: ['NEW!', 'new'], ink: 2, stars: 5, n: 57, rev: ['Chatterbot', 'Only 9 links left! I counted!'] },
+  thanks:  { cat: 'cards', tag: ['POLITE', 'gold'], ink: 1, stars: 5, n: 42, rev: ['Fancy Fred', 'Thank-you notes! Most proper, good sir!'] },
+  wrap3:   { cat: 'wrap', tag: ['NEW!', 'new'], ink: 3, stars: 5, n: 70, rev: ['Runaway Pizza', 'Candy stripes! I mean... stripes!'] },
+  memory:  { cat: 'cards', tag: ['KEEP IT', 'gold'], ink: 1, stars: 5, n: 39, rev: ['Robo', 'My favorite present: more bolts. Beep boop.'] },
+  standup: { cat: 'friends', tag: ['NEW!', 'new'], ink: 3, stars: 5, n: 91, rev: ['Karate Cat', 'Standing tall and brave! HI-YA!'] },
+  elves:   { cat: 'deco', tag: ['FUNNY', 'gold'], ink: 2, stars: 5, n: 66, rev: ['Mini Max', '*psst* I wiped my tiny feet!'] },
+  flagfaces:  { cat: 'friends', tag: ['NEW!', 'new'], ink: 3, stars: 5, n: 58, rev: ['Karate Cat', 'My face on a flag! I am flying! HI-YA!'] },
+  tree3d:     { cat: 'deco', tag: ['3D!', 'gold'], ink: 2, stars: 5, n: 71, rev: ['Brick Robo', 'TREE STANDS UP! LIKE A BUILDING!'] },
+  gbfriends:  { cat: 'friends', tag: ['NEW!', 'new'], ink: 2, stars: 5, n: 64, rev: ['Runaway Pizza', 'Gingerbread friends? Finally someone who runs away too!'] },
+  reindeer:   { cat: 'friends', tag: ['COLOR ME', 'gold'], ink: 2, stars: 5, n: 112, rev: ['Sammy', 'I have antlers now. Please bow.'] },
+  sleighmaze: { cat: 'cards', tag: ['PUZZLE', 'new'], ink: 1, stars: 5, n: 49, rev: ['Robo', 'Beep boop! I only bonked into 3 walls!'] },
+  spotdiff:   { cat: 'cards', tag: ['PUZZLE', 'new'], ink: 2, stars: 5, n: 53, rev: ['Dusty', 'Hey! Why am I in the second picture?'] },
+  ttt:        { cat: 'cards', tag: ['GAME!', 'new'], ink: 2, stars: 5, n: 66, rev: ['Sammy', 'Team Sammy wins. Team Sammy always wins.'] },
+  bags:       { cat: 'tags', tag: ['NEW!', 'new'], ink: 3, stars: 4, n: 34, rev: ['Mini Max', '*psst* I can fit inside it...'] },
+  napkin:     { cat: 'deco', tag: null, ink: 2, stars: 5, n: 28, rev: ['Fancy Fred', 'A napkin ring! How terribly fancy, good sir!'] },
+  cupcake:    { cat: 'deco', tag: ['YUMMY', 'gold'], ink: 3, stars: 5, n: 61, rev: ['King Gloop', 'I AM ON TOP OF THE CUPCAKE! WHERE KINGS BELONG!'] },
+  winflake:   { cat: 'deco', tag: ['NEW!', 'new'], ink: 2, stars: 5, n: 47, rev: ['Frosty Bot', 'F-f-friends inside s-s-snowflakes! Perfect!'] },
+  famnice:    { cat: 'cards', tag: ['FAMILY', 'gold'], ink: 1, stars: 5, n: 82, rev: ['Chatterbot', 'I checked every box! Twice! Three times!'] },
+  wreathkit:  { cat: 'deco', tag: ['BUILD IT', 'gold'], ink: 3, stars: 5, n: 39, rev: ['Ribbit Rex', 'So much green! Ribbit ribbit!'] },
+  thankchain: { cat: 'deco', tag: ['KIND', 'new'], ink: 2, stars: 5, n: 44, rev: ['Boo-Boo', 'I am thankful for... BOO! Hee hee. And hugs.'] },
+  pinwheel:   { cat: 'deco', tag: null, ink: 3, stars: 4, n: 31, rev: ['Wind-Up Wally', 'Spin... spin... *click*... spin...'] },
+  robosleigh: { cat: 'friends', tag: ['BUILD IT', 'gold'], ink: 3, stars: 5, n: 95, rev: ['Robo', 'Beep boop! My very own sleigh! Sparks, MUSH!'] },
+  scramble:   { cat: 'cards', tag: ['BRAIN!', 'new'], ink: 1, stars: 5, n: 38, rev: ['Glitch Robo', 'O-B-O-R... I mean ROBO! *bzzt*'] },
+  postcard:   { cat: 'cards', tag: null, ink: 2, stars: 5, n: 42, rev: ['Polly Bolt', 'HI FROM THE NORTH POLE! HI! HI!'] },
+  menu:       { cat: 'cards', tag: ['DINNER', 'gold'], ink: 1, stars: 5, n: 36, rev: ['Sammy', 'Chef Sammy recommends: everything. With extra turkey.'] },
+  cookieplate:{ cat: 'cards', tag: ['SANTA PICK', 'gold'], ink: 2, stars: 5, n: 104, rev: ['Runaway Pizza', 'Cookies for Santa? Psst... pizza for Santa next year?'] },
+  countorn:   { cat: 'cards', tag: ['MATH!', 'new'], ink: 2, stars: 5, n: 45, rev: ['Brick Robo', 'I COUNTED ALL THE BALLS! THEN I COUNTED AGAIN!'] },
+  pattern:    { cat: 'cards', tag: ['BRAIN!', 'new'], ink: 2, stars: 5, n: 33, rev: ['Prism Robo', 'Star, tree, star, tree... I LOVE patterns!'] },
+  wrap4:      { cat: 'wrap', tag: ['NEW!', 'new'], ink: 3, stars: 5, n: 67, rev: ['Melody Bot', 'Everyone in Santa hats! La-la-laaa!'] },
+  wrap5:      { cat: 'wrap', tag: ['NEW!', 'new'], ink: 3, stars: 5, n: 55, rev: ['Kraken King', 'Dark and snowy. Like the deep sea! I approve.'] },
+  wrap6:      { cat: 'wrap', tag: null, ink: 3, stars: 5, n: 48, rev: ['Dusty', 'Presents on presents! I am IN the wrapping paper!'] },
+  colornum:   { cat: 'cards', tag: ['COLOR ME', 'gold'], ink: 1, stars: 5, n: 59, rev: ['Prism Robo', 'Number 3 is yellow! My favorite number AND color!'] },
+  startags:   { cat: 'tags', tag: ['NEW!', 'new'], ink: 2, stars: 5, n: 40, rev: ['Mirror Robo', 'A star tag! It looks just like... a star.'] },
+  popup:      { cat: 'cards', tag: ['POP!', 'gold'], ink: 2, stars: 5, n: 76, rev: ['Boo-Boo', 'POP! Ha! I scared myself!'] },
+  elfhat:     { cat: 'cards', tag: ['WEAR IT!', 'gold'], ink: 2, stars: 5, n: 69, rev: ['Mini Max', '*psst* I am an elf now. A tiny one.'] },
+  badges:     { cat: 'tags', tag: ['WEAR IT!', 'gold'], ink: 2, stars: 5, n: 88, rev: ['Sparks', 'Woof! I am the COOKIE TESTER! Beep!'] },
 };
-const PRICES = { advent: '2.99', scene: '1.99', sweater: '1.99', cookies: '1.49', bells: '1.99', canes: '1.49', sleigh: '2.99', labels: '1.49', words: '0.99', math: '0.99', santalet: '0.99', nice: '1.99', flower: '1.99', cocoa: '1.49', coupon: '0.99', hats: '3.99', wreath: '2.99', box: '2.49', hanger: '1.99', crown: '2.99', place: '1.49', mat: '1.99', lantern: '1.99', garland: '3.49', cutflake: '0.99', ban1: '2.99', ban2: '2.99', stock: '3.49', cards: '2.49', globe: '1.99', ginger: '1.99', antler: '2.99', topper: '2.49', book: '1.49', snowman: '1.99', friends: '3.99', wrapf: '5.99', chain: '2.99', orn: '3.49', flakes: '1.99', tags: '1.49', door: '2.49', tree: '1.99', wrap1: '4.99', wrap2: '4.99' };
+const PRICES = { flagfaces: '2.99', tree3d: '2.49', gbfriends: '1.99', reindeer: '1.49', sleighmaze: '0.99', spotdiff: '0.99', ttt: '1.99', bags: '2.49', napkin: '1.99', cupcake: '1.99', winflake: '2.49', famnice: '0.99', wreathkit: '2.99', thankchain: '1.49', pinwheel: '1.99', robosleigh: '3.49', scramble: '0.99', postcard: '1.49', menu: '0.99', cookieplate: '1.99', countorn: '0.99', pattern: '0.99', wrap4: '4.99', wrap5: '4.99', wrap6: '4.99', colornum: '0.99', startags: '1.49', popup: '2.49', elfhat: '2.99', badges: '1.99', bingo: '1.99', masks: '2.49', maze: '0.99', dots: '0.99', cchain: '1.99', thanks: '1.49', wrap3: '4.99', memory: '0.99', standup: '2.99', elves: '1.99', advent: '2.99', scene: '1.99', sweater: '1.99', cookies: '1.49', bells: '1.99', canes: '1.49', sleigh: '2.99', labels: '1.49', words: '0.99', math: '0.99', santalet: '0.99', nice: '1.99', flower: '1.99', cocoa: '1.49', coupon: '0.99', hats: '3.99', wreath: '2.99', box: '2.49', hanger: '1.99', crown: '2.99', place: '1.49', mat: '1.99', lantern: '1.99', garland: '3.49', cutflake: '0.99', ban1: '2.99', ban2: '2.99', stock: '3.49', cards: '2.49', globe: '1.99', ginger: '1.99', antler: '2.99', topper: '2.49', book: '1.49', snowman: '1.99', friends: '3.99', wrapf: '5.99', chain: '2.99', orn: '3.49', flakes: '1.99', tags: '1.49', door: '2.49', tree: '1.99', wrap1: '4.99', wrap2: '4.99' };
 const CATS = [['all', '⭐ All'], ['friends', '🤖 Game Factory Friends'], ['wrap', '🎁 Wrapping Paper'], ['deco', '🎄 Decorations'], ['tags', '🏷️ Gift Tags'], ['cards', '💌 Cards & Crafts']];
 let cart = [], view = 'shop', shelf = 'all', color = true;
 const $ = id => document.getElementById(id);
