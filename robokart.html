@@ -99,7 +99,7 @@
     <button class="btn gray sm" id="sndBtn" data-f>🔊</button>
   </div>
   <div class="note">⬅️➡️ steer • ⬇️ brake • hold <b>Z</b> (🎮 B) while turning = DRIFT ✨ • hold <b>Z</b> going straight, let go = 🦘 CHARGE JUMP<br>
-  <b>SPACE</b> (🎮 A) item 🎁 • <b>X</b> (🎮 X) boost 🔥 • drive along a glowing 🟧 rail = 🛹 RAIL GRIND • hug a blue 🟦 wall = 🧱 WALL RIDE • ENTER/START pause</div>
+  <b>SPACE</b> (🎮 A) item 🎁 • <b>X</b> (🎮 X) boost 🔥 • drive along a glowing 🟧 rail = 🛹 RAIL GRIND • hug a blue 🟦 wall = 🧱 WALL RIDE • ENTER/START pause • <b>R</b> (or ↩️) = back on the road</div>
 </div>
 
 <div id="chars" class="screen" hidden>
@@ -129,7 +129,7 @@
 
 <div id="hud" hidden>
   <div id="phuds"></div>
-  <div id="hudBtns"><button class="btn gray sm" id="sndBtn2">🔊</button><button class="btn gray sm" id="pauseBtn">⏸</button></div>
+  <div id="hudBtns"><button class="btn gray sm" id="sndBtn2">🔊</button><button class="btn gray sm" id="pauseBtn">⏸</button><button class="btn gray sm" id="resetBtn" title="Back on the road (R)">↩️</button></div>
   <canvas id="mini" width="160" height="160"></canvas>
 </div>
 <div id="msg"></div><div id="toast"></div>
@@ -138,7 +138,7 @@
   <h2>⏸ Paused</h2>
   <div class="note" id="pauseSub"></div>
   <div class="row"><button class="btn go big" id="resumeBtn" data-f>▶️ Keep going</button></div>
-  <div class="row"><button class="btn gray sm" id="quitBtn" data-f>🏠 Menu</button></div>
+  <div class="row"><button class="btn gray sm" id="unstuckBtn" data-f>↩️ Back on the road</button><button class="btn gray sm" id="quitBtn" data-f>🏠 Menu</button></div>
 </div>
 
 <div id="results" class="screen" hidden>
@@ -1742,13 +1742,51 @@ function zoneOf(x, z) {
   if (x < -230) return 'snow'; if (x > 250) return 'garden'; if (x * x + z * z < 190 * 190) return 'town'; return 'grass';
 }
 const ZONE_NAME = { beach: '🏖️ Sandy Beach', castle: '🏰 Goo Castle', city: '🏙️ Robo City', snow: '❄️ Snowy Peaks', garden: '🌻 Sunny Hills', town: '🏘️ Bolt Town', grass: '🌳 Meadow' };
-function addBlk(x, z, r) { const k = Math.floor(x / 25) + ',' + Math.floor(z / 25); let L = WORLD.blk.get(k); if (!L) WORLD.blk.set(k, L = []); L.push([x, z, r]); }
+function addBlk(x, z, r, hw, hd) { const k = Math.floor(x / 25) + ',' + Math.floor(z / 25); let L = WORLD.blk.get(k); if (!L) WORLD.blk.set(k, L = []); L.push(hw ? [x, z, Math.hypot(hw, hd), hw, hd] : [x, z, r]); }
 function blkHit(x, z, rad) {
   const ci = Math.floor(x / 25), cj = Math.floor(z / 25);
   for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const L = WORLD.blk.get((ci + a) + ',' + (cj + b)); if (L) for (const o of L) if ((o[0] - x) ** 2 + (o[1] - z) ** 2 < (o[2] + rad) ** 2) return o; }
   return null;
 }
-function worldBlocked(x, z) { if (Math.abs(x) > 538 || z < -538 || z > 412) return 'edge'; if (Hgt(x, z) < -1.1) return 'water'; return blkHit(x, z, 1.3) ? 'thing' : null; }
+// 🧱 solid things (fountains, pillars, towers, trees...): a kart is a circle (KART_R) and is always pushed OUT the shortest way
+const KART_R = 1.3;
+function solidsNear(x, z) {
+  if (!WORLD || !WORLD.blk) return [];
+  if (WORLD.arena) { const out = []; for (const L of WORLD.blk.values()) out.push(...L); return out; }
+  const ci = Math.floor(x / 25), cj = Math.floor(z / 25), out = [];
+  for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const L = WORLD.blk.get((ci + a) + ',' + (cj + b)); if (L) out.push(...L); }
+  return out;
+}
+// how far (and which way) to push a circle at x,z with radius rad out of solid o; null if not touching
+function solidPush(o, x, z, rad) {
+  const dx = x - o[0], dz = z - o[1];
+  if (dx * dx + dz * dz >= (o[2] + rad) ** 2) return null;
+  if (!o[3]) { const d = Math.hypot(dx, dz), pen = o[2] + rad - d; if (d < 1e-4) return { x: 0, z: -pen }; return { x: dx / d * pen, z: dz / d * pen }; }
+  const hw = o[3], hd = o[4], qx = clamp(dx, -hw, hw), qz = clamp(dz, -hd, hd);
+  if (qx !== dx || qz !== dz) { const ex = dx - qx, ez = dz - qz, d = Math.hypot(ex, ez); if (d >= rad) return null; return { x: ex / d * (rad - d), z: ez / d * (rad - d) }; }
+  const px = hw - Math.abs(dx), pz = hd - Math.abs(dz);   // inside the box: out through the nearest side
+  return px < pz ? { x: (dx < 0 ? -1 : 1) * (px + rad), z: 0 } : { x: 0, z: (dz < 0 ? -1 : 1) * (pz + rad) };
+}
+function solidAt(x, z, rad) { for (const o of solidsNear(x, z)) if (solidPush(o, x, z, rad)) return o; return null; }
+function pushOutSolids(c) {
+  if (!R || !R.open || !WORLD) return null;
+  let nx = 0, nz = 0, hit = false, small = false;
+  for (let it = 0; it < 5; it++) {
+    let any = false;
+    for (const o of solidsNear(c.x, c.z)) { const p = solidPush(o, c.x, c.z, KART_R); if (p) { if (!o[3] && o[2] < 1.5) small = true; c.x += p.x + Math.sign(p.x) * 0.01; c.z += p.z + Math.sign(p.z) * 0.01; nx += p.x; nz += p.z; any = hit = true; } }
+    if (!any) break;
+  }
+  if (!hit) return null;
+  if (edgeAt(c.x, c.z)) { unstick(c); return null; }   // squeezed out into the sea / off the map: poof to a clear spot instead
+  const L = Math.hypot(nx, nz) || 1; return { x: nx / L, z: nz / L, small };
+}
+// edge of the island / deep water (not solids)
+function edgeAt(x, z) { if (WORLD && WORLD.arena) return x * x + z * z > WORLD.R * WORLD.R ? 'edge' : null; if (Math.abs(x) > 538 || z < -538 || z > 412) return 'edge'; if (Hgt(x, z) < -1.1) return 'water'; return null; }
+function clearAt(x, z, m) {
+  if (WORLD && WORLD.arena) return x * x + z * z < (WORLD.R - 3) ** 2 && !solidAt(x, z, m);
+  return !edgeAt(x, z) && Hgt(x, z) > -0.6 && !solidAt(x, z, m);
+}
+function worldBlocked(x, z) { if (Math.abs(x) > 538 || z < -538 || z > 412) return 'edge'; if (Hgt(x, z) < -1.1) return 'water'; return solidAt(x, z, 1.3) ? 'thing' : null; }
 function placeAt(rnd, zone, minRd, r, box) {
   for (let t = 0; t < 60; t++) {
     const x = box[0] + rnd() * (box[1] - box[0]), z = box[2] + rnd() * (box[3] - box[2]);
@@ -1768,7 +1806,7 @@ function buildWorldDecor(G, opt) {
     part('box', mat(c), x, y + h / 2, z, w, h, d, G); part('box', mat(0x90a4ae), x, y + h + 0.6, z, w * 0.5, 1.2, d * 0.5, G);
     for (let f = 3; f < h - 1; f += 3.2) for (const s of [-1, 1]) { part('box', mat(0xbfe9ff), x, y + f, z + s * (d / 2 + 0.02), w * 0.8, 1.3, 0.06, win); part('box', mat(0xbfe9ff), x + s * (w / 2 + 0.02), y + f, z, 0.06, 1.3, d * 0.8, win); }
     if (rnd() < 0.3) { part('cl', M.hub, x, y + h + 3, z, 0.15, 5, 0.15, G); part('sl', glow(0xff1744, 0.9), x, y + h + 5.6, z, 0.4, 0.4, 0.4, G); }
-    addBlk(x, z, Math.max(w, d) * 0.62);
+    addBlk(x, z, 0, w / 2 + 0.1, d / 2 + 0.1);
   });
   // 🏘️ Bolt Town: houses along the four roads, a fountain, lamp posts
   const hc = [0xffccbc, 0xfff9c4, 0xc8e6c9, 0xbbdefb, 0xe1bee7, 0xffe0b2], rc = [0xe53935, 0x1e88e5, 0x43a047, 0x8e24aa, 0xff7043];
@@ -1784,7 +1822,7 @@ function buildWorldDecor(G, opt) {
       part('box', mat(0xffffff), 0, 0.5, -7.5, 9, 1, 0.2, g);
       addBlk(x, z, 6.6);
     }
-    for (let d = 40; d < s.L - 20; d += 30) for (const sd of [-1, 1]) { const x = ux * d + px * sd * 9, z = uz * d + pz * sd * 9; part('cl', M.seat, x, 3, z, 0.15, 6, 0.15, G); part('sl', glow(0xfff59d, 0.9), x, 6.2, z, 0.5, 0.5, 0.5, G); }
+    for (let d = 40; d < s.L - 20; d += 30) for (const sd of [-1, 1]) { const x = ux * d + px * sd * 9, z = uz * d + pz * sd * 9; part('cl', M.seat, x, 3, z, 0.15, 6, 0.15, G); part('sl', glow(0xfff59d, 0.9), x, 6.2, z, 0.5, 0.5, 0.5, G); addBlk(x, z, 0.35); }
   }
   part('c', mat(0xb0bec5), 0, 0.6, 0, 8, 1.2, 8, G); part('c', glow(0x4fc3f7, 0.7), 0, 1.25, 0, 7.2, 0.1, 7.2, G); part('c', mat(0xb0bec5), 0, 2.6, 0, 1.2, 3, 1.2, G);
   const st = makeRoboD(); st.scale.setScalar(2.4); st.position.set(0, 4, 0); G.add(st); addBlk(0, 0, 8.5);
@@ -1813,7 +1851,7 @@ function buildWorldDecor(G, opt) {
   // 🏖️ Sandy Beach: palm trees, umbrellas, a lighthouse, beach balls, a sandcastle
   many('beach', 55, 12, 1.5, (x, z, y) => { palm(G, x, z, 8 + rnd() * 5, y, (rnd() - 0.5) * 0.6); addBlk(x, z, 0.9); });
   const uc = [[0xff1744, 0xffffff], [0x2979ff, 0xffea00], [0x00c853, 0xffffff], [0xff9100, 0x7c4dff]];
-  many('beach', 18, 12, 2, (x, z, y) => { const c = uc[Math.floor(rnd() * 4)]; part('cl', mat(0xffffff), x, y + 2, z, 0.1, 4, 0.1, G); part('cone', mat(c[0]), x, y + 4.2, z, 2.6, 1, 2.6, G); part('cone', mat(c[1]), x, y + 4.5, z, 1.4, 0.6, 1.4, G); part('box', mat(c[1]), x + 1.8, y + 0.05, z, 1.4, 0.05, 2.6, G); });
+  many('beach', 18, 12, 2, (x, z, y) => { const c = uc[Math.floor(rnd() * 4)]; part('cl', mat(0xffffff), x, y + 2, z, 0.1, 4, 0.1, G); part('cone', mat(c[0]), x, y + 4.2, z, 2.6, 1, 2.6, G); part('cone', mat(c[1]), x, y + 4.5, z, 1.4, 0.6, 1.4, G); part('box', mat(c[1]), x + 1.8, y + 0.05, z, 1.4, 0.05, 2.6, G); addBlk(x, z, 0.3); });
   many('beach', 10, 12, 1, (x, z, y) => { part('s', mat(0xff4081), x, y + 0.6, z, 0.6, 0.6, 0.6, G); part('s', mat(0xffffff), x, y + 0.6, z, 0.62, 0.2, 0.62, G); });
   { const x = 470, z = 380, y = Hgt(x, z); for (let k = 0; k < 6; k++) part('c', mat(k % 2 ? 0xffffff : 0xe53935), x, y + 2 + k * 3, z, 2.6 - k * 0.2, 3, 2.6 - k * 0.2, G); part('c', glow(0xfff59d, 1), x, y + 20, z, 1.4, 2, 1.4, G); part('cone', mat(0x37474f), x, y + 22.5, z, 2, 3, 2, G); addBlk(x, z, 3); }
   { const p = placeAt(rnd, 'beach', 14, 5, box.beach); if (p) { const [x, z] = p, y = Hgt(x, z), sc = mat(0xe8c27a); part('box', sc, x, y + 1.2, z, 7, 2.4, 7, G); for (const [dx, dz] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) { part('c', sc, x + dx, y + 2.2, z + dz, 1.1, 4.4, 1.1, G); part('cone', sc, x + dx, y + 4.9, z + dz, 1.2, 1, 1.2, G); } part('box', mat(0xff1744), x, y + 6, z, 0.05, 0.8, 1.2, G); addBlk(x, z, 5); } }
@@ -1905,7 +1943,7 @@ function buildArena() {
   mountains(G, 0, 0, 420, rnd); clouds(G, 0, 0, rnd);
   bake(trackGroup, false, 130);
 }
-function arenaBlocked(x, z) { if (x * x + z * z > WORLD.R * WORLD.R) return 'edge'; for (const L of WORLD.blk.values()) for (const o of L) if ((o[0] - x) ** 2 + (o[1] - z) ** 2 < (o[2] + 1.3) ** 2) return 'thing'; return null; }
+function arenaBlocked(x, z) { if (x * x + z * z > WORLD.R * WORLD.R) return 'edge'; return solidAt(x, z, 1.3) ? 'thing' : null; }
 
 // ---------- 🎁 items (4 new: Magnet Pull, Bubble Trap, Donut Bumper, Kite Glide) ----------
 const ITEMS = {
@@ -2138,19 +2176,31 @@ function stepCar(c, dt) {
   c.h += turn * dt; c.steer = lerp(c.steer || 0, c.drift ? c.driftDir : steer, 0.2);
   const slip = c.drift ? c.driftDir * 0.25 : 0;
   c.px = c.x; c.pz = c.z;
-  c.x += Math.sin(c.h - slip) * c.sp * dt; c.z += Math.cos(c.h - slip) * c.sp * dt;
+  const mvx = Math.sin(c.h - slip) * c.sp * dt, mvz = Math.cos(c.h - slip) * c.sp * dt;
   let gy;
   if (R.open) {
-    const blk = R.arena ? arenaBlocked(c.x, c.z) : worldBlocked(c.x, c.z);
+    // small steps so fast karts can't skip through thin things; solids push you OUT and you slide along them
+    const n = Math.max(1, Math.ceil(Math.hypot(mvx, mvz) / 0.7)); let blk = null, nrm = null;
+    for (let st = 0; st < n; st++) {
+      const ox = c.x, oz = c.z; c.x += mvx / n; c.z += mvz / n;
+      const e = edgeAt(c.x, c.z); if (e && !edgeAt(ox, oz)) { c.x = ox; c.z = oz; blk = e; break; }
+      const p = pushOutSolids(c); if (p) nrm = p;
+    }
     if (blk) {
-      c.x = c.px; c.z = c.pz;
       if (Math.abs(c.sp) > 6) { if (c.bonkCd <= 0) { c.bonkCd = 0.7; if (snd) SFX.bonk(); popFor(c, blk === 'water' ? '🌊 Splash! Too wet! Turn around!' : '💥 Boing!', 0.8); puff(c.x + Math.sin(c.h) * 2, c.y + 0.5, c.z + Math.cos(c.h) * 2, blk === 'water' ? 0x80d8ff : 0xffe082, 8, 5, 3, 6); } }
       c.sp *= -0.3; if (c.cpu) c.h += 0.6;
+    } else if (nrm) {
+      const into = -(Math.sin(c.h) * nrm.x + Math.cos(c.h) * nrm.z) * Math.sign(c.sp || 1);   // 1 = straight into it, 0 = sliding past
+      if (into > 0.3 && Math.abs(c.sp) > 6 && c.bonkCd <= 0) { c.bonkCd = 0.7; if (snd) SFX.bonk(); popFor(c, '💥 Boing!', 0.8); puff(c.x - nrm.x * 1.5, c.y + 0.5, c.z - nrm.z * 1.5, 0xffe082, 8, 5, 3, 6); }
+      if (into > 0.75) c.sp *= Math.abs(c.sp) > 6 ? -0.3 : 0.5; else if (into > 0) c.sp *= Math.max(0, 1 - 6 * into * dt);
+      if (nrm.small && into > 0.5) { const sd = Math.sin(c.h) * -nrm.z + Math.cos(c.h) * nrm.x >= 0 ? 1 : -1; c.h += sd * 0.06; }   // poles + trees: glance off, never pinned
+      if (c.cpu && into > 0) { const tx = -nrm.z, tz = nrm.x, side = Math.sin(c.h) * tx + Math.cos(c.h) * tz >= 0 ? 1 : -1; c.h += angDiff(c.h, Math.atan2(tx * side, tz * side)) * 0.25; }
     }
     gy = groundAt(c.x, c.z);
     if (c.cpu && R.mode === 'free') updateProgress(c);
     if (!R.arena && Hgt(c.x, c.z) < -0.35 && Math.abs(c.sp) > 5 && Math.random() < 0.5) puff(c.x, c.y + 0.2, c.z, 0xb3e5fc, 2, 4, 3, 8, 0.5);
   } else {
+    c.x += mvx; c.z += mvz;
     updateProgress(c);
     const lim = TR.W / 2 - 1.2;
     if (Math.abs(c.lat) > lim) {
@@ -2181,8 +2231,15 @@ function stepCar(c, dt) {
     const th = Math.atan2(TR.T[c.idx].x, TR.T[c.idx].z);
     c.wrongT = Math.abs(angDiff(th, c.h)) > 2 && c.sp > 3 ? c.wrongT + dt : 0;
     if (c.wrongT > 1.2) popFor(c, '↩️ Turn around!', 0.5);
-    c.stuckT = Math.abs(c.sp) < 3 && !inp.brake ? c.stuckT + dt : 0;
-    if (c.stuckT > 4) respawn(c);
+  }
+  // 🪄 never stuck: trying to drive but barely moving for 1.5 s (players AND robots) = poof, back on the road
+  if (c.rsCd > 0) c.rsCd -= dt;
+  if (state === 'race') {
+    const trying = gas && c.spinT <= 0 && c.trapT <= 0 && c.kiteT <= 0 && !c.gd;
+    if (!c.stA) c.stA = { x: c.x, z: c.z, t: 0 };
+    if (!trying || (c.x - c.stA.x) ** 2 + (c.z - c.stA.z) ** 2 > 9) { c.stA.x = c.x; c.stA.z = c.z; c.stA.t = 0; }
+    else if ((c.stA.t += dt) > 1.5) unstick(c);
+    if (human && inp.reset && !(c.rsCd > 0)) unstick(c, true);
   }
 }
 function afterMove(c, dt, inp, snd) {
@@ -2234,10 +2291,29 @@ function exitGuide(c) {
   if (R.stats && !c.cpu) R.stats[kind === 'rail' ? 'grind' : 'wall'] = Math.max(R.stats[kind === 'rail' ? 'grind' : 'wall'] || 0, t);
   popFor(c, '✨ Nice ' + (kind === 'rail' ? 'grind' : 'wall ride') + '! Boost!', 0.9);
 }
-function respawn(c) {
-  if (R.open) { c.x = c.px || c.x; c.z = c.pz || c.z; c.sp = 0; return; }
-  const i = c.idx || 0; placeCar(c, i, 0); c.sp = 0; c.spinT = 0; c.drift = false; c.stuckT = 0; c.yv = 0; c.gd = null;
-  popFor(c, '🪄 Back on the track!'); if (window.__test) window.__test.respawns++;
+function respawn(c) { unstick(c); }
+// find a clear spot near the kart (open worlds): robots go back to their road, players to the nearest clear ground/road
+function clearSpot(c, manual) {
+  const m = KART_R + 1.2, aheadOk = (x, z, h) => { for (let d = 3; d <= 9; d += 3) if (!clearAt(x + Math.sin(h) * d, z + Math.cos(h) * d, KART_R + 0.3)) return false; return true; };
+  const face = (x, z, h0) => { for (let k = 0; k <= 12; k++) { const h = h0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.52; if (aheadOk(x, z, h)) return h; } return h0; };
+  if (!R.arena && c.cpu) { const j0 = nearestIdx(c, true); for (let k = 0; k < 30; k++) for (const lat of [0, 4, -4, 7, -7]) { const j = TR.at(j0 + k), p = TR.P[j], s = TR.S[j], x = p.x + s.x * lat, z = p.z + s.z * lat; if (clearAt(x, z, m)) return { x, z, h: Math.atan2(TR.T[j].x, TR.T[j].z) }; } }
+  if (!R.arena && manual) { for (let r = 0; r <= 90; r += 3) for (let a = 0; a < 24; a++) { const an = a / 24 * 6.283, x = c.x + Math.sin(an) * r, z = c.z + Math.cos(an) * r; if (rdAt(x, z) <= 6 && clearAt(x, z, m)) return { x, z, h: face(x, z, c.h) }; } }
+  for (let r = 0; r <= 120; r += 2) for (let a = 0; a < 24; a++) {   // nearest clear spot, starting from where you came from
+    const an = c.h + Math.PI + (a % 2 ? 1 : -1) * Math.ceil(a / 2) * 0.2618, x = c.x + Math.sin(an) * r, z = c.z + Math.cos(an) * r;
+    if (clearAt(x, z, m)) return { x, z, h: face(x, z, c.h) };
+  }
+  return R.arena ? { x: 0, z: -60, h: 0 } : { x: 0, z: -48, h: Math.PI };
+}
+function unstick(c, manual) {
+  if (!R || c.out) return;
+  const fx = c.x, fz = c.z; puff(c.x, c.y + 1, c.z, 0xffffff, 12, 6, 3, 6, 0.7);
+  c.gd = null; c.sp = 0; c.spinT = 0; c.trapT = 0; c.drift = false; c.charge = 0; c.cj = 0; c.yv = 0; c.stuckT = 0; c.rsCd = 1;
+  if (!R.open) { placeCar(c, c.idx || 0, c.cpu ? clamp(c.lane, -4, 4) : 0); c.fi = c.idx; }
+  else { const p = clearSpot(c, manual); c.x = p.x; c.z = p.z; c.h = p.h; c.y = groundAt(c.x, c.z); c.lastGy = c.y; c.hy = 0; if (c.cpu && !R.arena) updateProgress(c); }
+  c.px = c.x; c.pz = c.z; c.stA = { x: c.x, z: c.z, t: 0 };
+  puff(c.x, c.y + 1.2, c.z, 0xfff176, 14, 5, 3, 5, 0.8); puff(c.x, c.y + 1.2, c.z, 0xff80ab, 8, 4, 3, 5, 0.8);
+  popFor(c, R.open ? '✨ Poof! All clear! Off you go!' : '🪄 Back on the track!'); if (humanSfx(c)) SFX.hop();
+  if (window.__test) { window.__test.respawns++; window.__test.unsticks = (window.__test.unsticks || 0) + 1; (window.__test.unLog = window.__test.unLog || []).push([Math.round(fx), Math.round(fz), c.cpu ? 1 : 0, manual ? 1 : 0]); }
 }
 function bumpCars() {
   const cs = R.cars;
@@ -2369,19 +2445,21 @@ function assignDevices(np) {
   return out;
 }
 function readInput(pl) {
-  const d = pl.dev, prev = pl.prev, o = { steer: 0, brake: false, drift: false, item: false, boost: false, dropHit: false };
+  const d = pl.dev, prev = pl.prev, o = { steer: 0, brake: false, drift: false, item: false, boost: false, dropHit: false, reset: false };
+  if (pl.wantReset) { pl.wantReset = false; o.reset = true; }
   if (!d.kb && d.pad == null) { const used = PLS.map(p => p.dev.pad), free = padList().find(i => !used.includes(i)); if (free != null) { d.pad = free; popFor(pl.car, '🎮 Controller connected! Go go go!', 1.5); } else { o.none = true; return o; } }
   const K = d.any ? keys : keysT, H = d.any ? hits : hitsT;
   let itemD = false, boostD = false, driftD = false;
   if (d.kb) {
     o.steer += (K.ArrowLeft || K.a ? 1 : 0) - (K.ArrowRight || K.d ? 1 : 0); o.brake = !!(K.ArrowDown || K.s); driftD = !!(K.z || K.Shift);
-    if (H.has(' ')) itemD = true; if (H.has('x')) boostD = true; if (H.has('z')) o.dropHit = true;
+    if (H.has(' ')) itemD = true; if (H.has('x')) boostD = true; if (H.has('z')) o.dropHit = true; if (H.has('r')) o.reset = true;
   }
   const gp = d.pad != null ? getPad(d.pad) : null;
   if (gp) {
     const ax = gp.axes[0] || 0; if (Math.abs(ax) > 0.25) o.steer -= ax; if (bt(gp, 14)) o.steer += 1; if (bt(gp, 15)) o.steer -= 1;
     if (bt(gp, 13) || (gp.axes[1] || 0) > 0.6) o.brake = true;
     const it = bt(gp, 0) || bt(gp, 4) || bt(gp, 6), dr = bt(gp, 1) || bt(gp, 5) || bt(gp, 7), bo = bt(gp, 2) || bt(gp, 3);
+    const rs = bt(gp, 10) || bt(gp, 11); if (rs && !prev.rs) o.reset = true; prev.rs = rs;
     if (it && !prev.it) itemD = true; if (bo && !prev.bo) boostD = true; if (dr && !prev.dr) o.dropHit = true; if (dr) driftD = true;
     prev.it = it; prev.bo = bo; prev.dr = dr;
   }
@@ -2564,7 +2642,7 @@ function raceFrame(dt) {
     if (now !== before && now < 4) { if (now > 0) { msg(String(now), 1); SFX.count(); } else { msg(R.mode === 'battle' ? 'POP! 🎈' : 'GO! 🏁', 1); SFX.go(); state = 'race'; } }
   } else {
     for (const c of R.cars) stepCar(c, dt);
-    bumpCars(); stepObjs(dt); rankCars();
+    bumpCars(); if (R.open) for (const c of R.cars) if (!c.out && !c.gd) pushOutSolids(c); stepObjs(dt); rankCars();
     if (R.mode === 'rally') rallyCheck();
     if (R.mode === 'battle') {
       R.battleT -= dt; if ((R.regen = (R.regen || 0) + dt) > 8) { R.regen = 0; for (const c of R.hum) c.turbos = Math.min(3, c.turbos + 1); }
@@ -2806,7 +2884,9 @@ $('wxBtn').onclick = () => { const L = ['surprise'].concat(WX_IDS); SET.weather 
 $('gfxBtn').onclick = () => { SET.gfx = SET.gfx === 'auto' ? 'fast' : SET.gfx === 'fast' ? 'fancy' : 'auto'; SET.autoFast = 0; saveSet(); FAST = SET.gfx === 'fast' || (SET.gfx === 'auto' && PI_LIKE); labels(); SFX.menu(); toast(SET.gfx === 'fast' ? '⚡ Fast mode: smooth on small computers (Raspberry Pi)' : SET.gfx === 'fancy' ? '✨ Fancy mode: all the shiny details!' : '🤖 Auto: picks Fast mode by itself if things get slow', 3.5); setTimeout(() => location.reload(), 900); };
 $('sndBtn').onclick = $('sndBtn2').onclick = () => { wakeAudio(); setMute(!SET.mute); };
 $('charBack').onclick = () => backFrom('chars'); $('kartBack').onclick = () => backFrom('karts'); $('kartGo').onclick = chooseKart; $('trackBack').onclick = () => backFrom('tracks');
-$('pauseBtn').onclick = () => pause(true); $('resumeBtn').onclick = () => pause(false); $('quitBtn').onclick = goTitle;
+$('pauseBtn').onclick = () => pause(true);
+$('resetBtn').onclick = e => { e.preventDefault(); if (PLS[0]) PLS[0].wantReset = true; };
+$('unstuckBtn').onclick = () => { const slow = PLS.filter(p => p.car && Math.abs(p.car.sp) < 12); (slow.length ? slow : PLS.slice(0, 1)).forEach(p => p.wantReset = true); pause(false); }; $('resumeBtn').onclick = () => pause(false); $('quitBtn').onclick = goTitle;
 $('cupMenu').onclick = goTitle; $('cupAgain').onclick = () => goChars('cup');
 // ---------- ⌨️ keys (touchpad.js sends the same keys from the on-screen pad and the game controllers) ----------
 addEventListener('keydown', e => {
@@ -2844,7 +2924,7 @@ function checkFps(dt) {
     if (fps < 38 && SET.gfx === 'auto' && !FAST) goFast();
     else if (fps < 24 && FAST && !window.__lowRes) { window.__lowRes = 1; renderer.setPixelRatio(pixelRatio() * 0.7); } }
 }
-window.__test = { get state() { return state; }, get R() { return R; }, get TR() { return TR; }, get PLS() { return PLS; }, get CUP() { return CUP; }, set CUP(v) { CUP = v; }, bot: false, fast: 1, used: {}, driftBoosts: 0, respawns: 0, chWon: 0, dayFast: 1,
+window.__test = { raceFrame: dt => raceFrame(dt), unstick, solidAt, edgeAt, get state() { return state; }, get R() { return R; }, get TR() { return TR; }, get PLS() { return PLS; }, get CUP() { return CUP; }, set CUP(v) { CUP = v; }, bot: false, fast: 1, used: {}, driftBoosts: 0, respawns: 0, chWon: 0, dayFast: 1,
   startRace, useItem, showResults, showCupEnd, give(it, i = 0) { const c = PLS[i].car; c.item = it; c.roll = 0; }, TRACKS, RACERS, BODIES, keys, startChallenge, knockOut, popBalloon, hitKart, goFast, get FAST() { return FAST; }, get info() { return { calls: renderer.info.render.calls, tris: renderer.info.render.triangles }; }, WORLD: () => WORLD, applyWx, WX, setMode(m) { mode = m; } };
 function frame(dt) {
   if (state === 'count' || state === 'race') { for (let i = 0; i < (window.__test.fast || 1) && (state === 'count' || state === 'race'); i++) raceFrame(dt); checkFps(dt); }
